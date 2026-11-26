@@ -9,4 +9,7 @@ Faciliter la création de **fleurs lexicales** par les enseignants (cœur = mot/
 - **Support :** ordinateur.
 - **Signature :** « Outil créé par A. D'ORIO, professeur des écoles. »
 - **Origine :** appli créée avec Claude Cowork, reprise avec Claude Code (itération 1 = import du code tel quel).
-- Objectifs et besoins d'amélioration : en cours de définition (voir `docs/IDEES.md`).
+- **Utilisateurs :** moi et mes collègues (cycles 1, 2, 3) → simplicité prioritaire.
+- **Usages :** projection, impression fleur complète, fleur à compléter, impression 2 fleurs par page ; contenu texte et images.
+- **Rien n'est figé** dans le code existant.
+- Plan des améliorations : à définir (voir `docs/IDEES.md`).

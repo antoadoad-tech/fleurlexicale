@@ -10,3 +10,13 @@
 - Pas de boutons d'aide (?).
 - Les boutons de la barre rapide sont minuscules (texte de 8 px).
 - Le panneau de gauche est très long (une quinzaine de sections).
+
+## Réponses aux questions de cadrage (26/11/2026)
+1. Utilisateurs : moi **et mes collègues** → appli simple à prendre en main.
+2. Usages : **tous** (projection, impression fleur complète, fleur à compléter) + **impression 2 fleurs par page**.
+3. Niveaux : **cycles 1, 2 et 3**. Contenu : de tout (surtout du vocabulaire), sous forme de **textes et d'images**.
+4. Défauts actuels : **mal centré, compliqué à comprendre, trop éparpillé**.
+5. Nouveautés voulues : modèles tout prêts, bibliothèque de fleurs, version différenciée, plusieurs fleurs par page… + autres idées à proposer par Claude.
+6. Panneau : **réorganiser** (onglets ou modes Simple / Avancé).
+7. Rien n'est figé : on peut tout modifier (première appli).
+8. Prochaine étape : **définir ensemble la liste des améliorations et un plan détaillé par étapes** avant tout codage.

@@ -31,3 +31,4 @@
 - 29/11/2026 : fonctions supprimées par la refonte (réglages individuels des pétales, Marelle…) → inventaire fait, A. D'ORIO choisit lesquelles reviennent (à intégrer à l'étape suivante).
 - 29/11/2026 : export PNG/PDF (html2canvas) aplatit un peu les courbes des pétales → envisager un rendu des formes en SVG, ou proposer « Imprimer → Enregistrer en PDF » (rendu exact).
 - 29/11/2026 : option « même taille de texte dans tous les pétales » (aujourd'hui chaque pétale s'ajuste seul) ; avec 7–8 pétales la fleur pourrait s'étirer en largeur (disposition en ellipse).
+- 29/11/2026 : glisser librement les pétales (et le cœur) à la souris sur la page, chevauchement autorisé → **très important**, prévu à l'étape E3.

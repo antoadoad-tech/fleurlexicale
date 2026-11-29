@@ -12690,7 +12690,24 @@ document.addEventListener(
         if (Date.now() - derniereActivite > INACTIVITE_MAX_MS) return;
         var gc = window.goatcounter;
         if (!gc || typeof gc.count !== 'function') return; // GoatCounter absent ou bloqué
-        gc.count({ path: '/temps/' + NOM_APPLI, event: true });
+        var vars = { path: '/temps/' + NOM_APPLI, event: true };
+
+        // Par défaut, GoatCounter ne compte un même chemin qu'une fois par
+        // visiteur et par session : toutes les minutes ne compteraient que
+        // pour 1. Le paramètre « ns=true » (no session) demande de compter
+        // chaque minute. On construit donc l'adresse nous-mêmes.
+        if (typeof gc.url === 'function' && typeof gc.filter === 'function') {
+          if (gc.filter()) return; // ex. désactivé avec #toggle-goatcounter
+          var url = gc.url(vars);
+          if (!url) return;
+          url += '&ns=true';
+          if (!navigator.sendBeacon || !navigator.sendBeacon(url)) {
+            var img = new Image();
+            img.src = url;
+          }
+        } else {
+          gc.count(vars);
+        }
       } catch (e) { /* ne jamais casser l'appli */ }
     }
 

@@ -18,3 +18,15 @@
   - Impression directe, PDF, PNG, projection plein écran, fichier `.generafleur` (enregistrer / ouvrir), sauvegarde automatique.
   - Annuler / rétablir, Ctrl+S, Ctrl+P, alerte avant fermeture, confirmation à 3 choix, aides (?), thème clair/sombre/auto, signature en bas à droite, `APP_VERSION`.
 - Pas encore repris de l'ancienne version : images, déplacement libre des pétales à la souris, ouverture des anciens fichiers (prévus en E3 et itération 4).
+
+## Itération 3 – étape E2 — 29/11/2026
+- Demande : rétablir en mode Avancé toutes les fonctions supprimées par la refonte, ajouter un bouton ✨ Optimiser par élément, texte libre et mis en forme dans les pétales, police Marelle (fichiers fournis).
+- Fait :
+  - Texte des pétales libre (mots, phrases, « / », listes) avec barre G / I / S / Surligner / Liste / Effacer ; collage en texte brut.
+  - « Réglages de ce pétale » (Avancé) : police, forme, alignement, interligne, couleur du texte, taille du texte et du titre (0 = auto), largeur, hauteur, rotation, position, devant/derrière, dupliquer, vider, ✨ Optimiser.
+  - Cœur (Avancé) : couleur, police, taille, taille du texte, position, devant/derrière, ✨ Optimiser.
+  - Tige : feuille gauche / droite séparées ; (Avancé) couleurs tige et feuilles, épaisseur, longueur, taille des feuilles, courbure (ondulée, droite, gauche, droite), position, devant/derrière, ✨ Optimiser.
+  - Général : ✨ Tout optimiser (barre du haut), interligne, aspect dessiné, déplacement de toute la fleur, champ Classe, Prénom/Date/Classe pré-remplissables.
+  - Polices Marelle (cursive) et Marelle bâton (script) intégrées (`fonts/`, licence SIL OFL jointe), Calibri Light.
+  - Pétales qui ne se chevauchent plus (texte jamais caché par le voisin).
+  - Les fleurs de l'étape E1 gardées dans le navigateur sont converties automatiquement.

@@ -15,6 +15,9 @@
   src:url("https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-400-normal.woff2") format("woff2");}
 @font-face{font-family:"OpenDyslexic";font-weight:700;font-display:swap;
   src:url("https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-700-normal.woff2") format("woff2");}
+/* Marelle : © Ministère de l'Éducation nationale – SIL Open Font License 1.1 (fonts/LICENSE-Marelle.txt) */
+@font-face{font-family:"Marelle";font-display:swap;src:url("fonts/Marelle-Regular.ttf") format("truetype");}
+@font-face{font-family:"Marelle Baton";font-display:swap;src:url("fonts/MarelleBaton-Regular.ttf") format("truetype");}
 
 /* ============ THÈMES (clair / sombre / auto) ============ */
 :root{
@@ -54,9 +57,10 @@ body.simple .adv{display:none!important}
 .ibtn{min-width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--panel);font-size:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
 .ibtn:hover:not(:disabled){background:var(--panel2)}
 .ibtn:disabled{opacity:.35;cursor:not-allowed}
+.optall{font-size:14px;font-weight:700}
 
 /* ============ STRUCTURE ============ */
-.app{display:grid;grid-template-columns:410px minmax(0,1fr);height:calc(100vh - 56px)}
+.app{display:grid;grid-template-columns:420px minmax(0,1fr);height:calc(100vh - 56px)}
 .panel{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--border)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border)}
 .tab{border:0;border-bottom:3px solid transparent;background:none;padding:12px 4px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -75,28 +79,42 @@ body.simple .adv{display:none!important}
 .field:last-child{margin-bottom:0}
 label.l{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:var(--muted)}
 input[type=text],textarea,select{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--input);padding:8px 10px}
-textarea{resize:vertical;min-height:84px;line-height:1.35}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+input:focus,textarea:focus,select:focus,.rte-area:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
 input[type=color]{width:48px;height:36px;padding:2px;border:1px solid var(--border);border-radius:8px;background:var(--input)}
 input[type=range]{width:100%;accent-color:var(--accent)}
-.row{display:flex;gap:8px;align-items:center}
+.row{display:flex;gap:8px;align-items:flex-end}
 .row>*{flex:1;min-width:0}
-.row>.nf{flex:none}
 .check{display:flex;align-items:center;gap:8px;padding:6px 0;font-weight:600;cursor:pointer}
 .check input{width:18px;height:18px;accent-color:var(--accent)}
-.rng{display:grid;grid-template-columns:1fr 52px;gap:8px;align-items:center}
+.rng{display:grid;grid-template-columns:1fr 58px;gap:8px;align-items:center}
 .rng output{font-size:12px;text-align:right;color:var(--muted)}
 .btn{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:10px 12px;font-weight:700;min-height:42px}
 .btn:hover{background:var(--accent-soft)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
 .btn.danger{background:var(--danger-bg);color:var(--danger);border-color:transparent}
 .btn.full{width:100%}
+.btn.sm{min-height:34px;padding:6px 8px;font-size:12px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .help{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:var(--panel);font-size:12px;font-weight:800;color:var(--accent);padding:0;flex:none}
 .small{font-size:12px;color:var(--muted);line-height:1.4;margin:6px 0 0}
 .stepper{display:flex;align-items:center;gap:10px}
 .stepper b{font-size:20px;min-width:24px;text-align:center}
 .stepper .ibtn{font-weight:800}
+details.more{margin-top:10px;border-top:1px dashed var(--border);padding-top:8px}
+details.more summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--accent);padding:4px 0}
+details.more[open] summary{margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.grid2 .field{margin-bottom:0}
+
+/* Éditeur de texte enrichi */
+.rte{border:1px solid var(--border);border-radius:8px;background:var(--input);overflow:hidden}
+.rte-bar{display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-bottom:1px solid var(--border);background:var(--panel2)}
+.rte-bar button{min-width:30px;height:28px;border:1px solid var(--border);border-radius:6px;background:var(--panel);font-size:12px;font-weight:700;padding:0 7px}
+.rte-bar button:hover{background:var(--accent-soft)}
+.rte-area{min-height:90px;max-height:260px;overflow:auto;padding:8px 10px;line-height:1.4;outline:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.rte-area:empty::before{content:attr(data-ph);color:var(--muted)}
+.rte-area ul,.rte-area ol{margin:2px 0;padding-left:1.3em}
 
 /* Cartes pétales */
 .pcard{border:1px solid var(--border);border-left:8px solid #ccc;border-radius:12px;padding:10px;margin-bottom:10px;background:var(--panel)}
@@ -116,18 +134,19 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .sheet{position:relative;background:#fff;color:#1f2937;overflow:hidden}
 .sheet.upper{text-transform:uppercase}
 .sh-head{position:absolute;left:57px;right:57px;top:36px;text-align:center}
-.sh-fields{display:flex;justify-content:space-between;font-size:16px;margin-bottom:8px;text-align:left}
+.sh-fields{display:flex;justify-content:space-between;gap:20px;font-size:16px;margin-bottom:8px;text-align:left}
 .sh-title{font-size:30px;font-weight:700;line-height:1.15}
 .sh-sub{font-size:17px;color:#4b5563;margin-top:4px}
-.stem{position:absolute;left:0;top:0;z-index:1}
-.petal{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;overflow:hidden;border-style:solid;cursor:pointer}
+.stem{position:absolute;left:0;top:0}
+.petal{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;border-style:solid;cursor:pointer}
 .pin{width:100%;overflow-wrap:normal;word-break:normal}
-.p-title{font-weight:700;font-size:1.12em;line-height:1.15;margin-bottom:.25em}
+.p-title{font-weight:700;line-height:1.15;margin-bottom:.25em}
 .p-title.u{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.15em}
-.p-word{line-height:1.25}
+.p-body ul,.p-body ol{margin:.1em 0;padding-left:1.2em;text-align:left}
+.p-body p{margin:0}
 .p-line{height:1.6em;border-bottom:2px solid rgba(17,24,39,.45);margin:0 6%}
-.num{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.75);color:#1f2937;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:4}
-.center{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;cursor:pointer}
+.num{position:absolute;left:16%;top:9%;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.75);color:#1f2937;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.center{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;cursor:pointer}
 .center svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .ctext{position:relative;line-height:1.1;width:100%}
 
@@ -158,7 +177,6 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 }
 @media (max-width:900px){
   .app{grid-template-columns:1fr;height:auto}
-  .pane{max-height:none}
 }
 </style>
 <style id="pageStyle"></style>
@@ -167,6 +185,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 <header class="topbar">
   <div class="brand" id="brand"><b>GénéraFleur</b><span>Générateur de fleurs lexicales</span></div>
+  <button type="button" class="ibtn optall" id="optAllBtn" title="Remet toute la fleur en disposition automatique (garde le texte, les polices et les couleurs)">✨ Tout optimiser</button>
+  <button type="button" class="help" data-help="opt">?</button>
   <div class="seg" role="group" aria-label="Mode d'affichage">
     <button type="button" data-mode="simple">Simple</button>
     <button type="button" data-mode="advanced">Avancé</button>
@@ -193,12 +213,42 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <label class="check"><input type="checkbox" data-k="showHeader"> Afficher un titre</label>
       <div class="field"><input type="text" data-k="title" placeholder="Ex. : Le champ lexical du voyage"></div>
       <div class="field adv"><label class="l">Sous-titre</label><input type="text" data-k="subtitle" placeholder="Facultatif"></div>
-      <label class="check"><input type="checkbox" data-k="showFields"> Ajouter « Prénom » et « Date » à compléter</label>
+      <label class="check"><input type="checkbox" data-k="showFields"> Ajouter « Prénom », « Date » et « Classe »</label>
+      <div class="adv">
+        <p class="small" style="margin:0 0 6px">Laisse vide pour une ligne à compléter.</p>
+        <div class="btns3">
+          <input type="text" data-k="fields.name" placeholder="Prénom">
+          <input type="text" data-k="fields.date" placeholder="Date">
+          <input type="text" data-k="fields.cls" placeholder="Classe">
+        </div>
+      </div>
     </div>
 
     <div class="card">
       <h3>Cœur de la fleur</h3>
       <div class="field"><input type="text" data-k="center.text" id="centerText" placeholder="Le mot ou le thème central"></div>
+      <details class="more adv">
+        <summary>Réglages du cœur</summary>
+        <div class="grid2">
+          <div class="field"><label class="l">Couleur</label><input type="color" data-k="center.color"></div>
+          <div class="field"><label class="l">Police</label><select data-k="center.font" class="fontSelInherit"></select></div>
+        </div>
+        <div class="field"><label class="l">Taille du cœur</label>
+          <div class="rng"><input type="range" min="60" max="160" data-k="center.size"><output data-o="center.size" data-fmt="pct"></output></div></div>
+        <div class="field"><label class="l">Taille du texte (0 = automatique)</label>
+          <div class="rng"><input type="range" min="0" max="120" data-k="center.textSize"><output data-o="center.textSize" data-fmt="auto"></output></div></div>
+        <div class="grid2">
+          <div class="field"><label class="l">Position horizontale</label>
+            <div class="rng"><input type="range" min="-400" max="400" data-k="center.dx"><output data-o="center.dx" data-fmt="px"></output></div></div>
+          <div class="field"><label class="l">Position verticale</label>
+            <div class="rng"><input type="range" min="-300" max="300" data-k="center.dy"><output data-o="center.dy" data-fmt="px"></output></div></div>
+        </div>
+        <div class="btns3" style="margin-top:10px">
+          <button type="button" class="btn sm" data-z="center" data-dir="1">⬆ Devant</button>
+          <button type="button" class="btn sm" data-z="center" data-dir="-1">⬇ Derrière</button>
+          <button type="button" class="btn sm primary" id="optCenterBtn">✨ Optimiser</button>
+        </div>
+      </details>
     </div>
 
     <div class="card">
@@ -222,27 +272,31 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
     <div class="card">
       <h3>Écriture</h3>
-      <div class="field"><label class="l">Police</label>
+      <div class="field"><label class="l">Police de toute la fleur</label>
         <select data-k="style.font" id="fontSel"></select>
       </div>
       <label class="check"><input type="checkbox" data-k="style.upper"> ÉCRIRE EN MAJUSCULES (cycle 1)</label>
-      <div class="field adv"><label class="l">Alignement du texte</label>
-        <select data-k="style.align"><option value="left">À gauche</option><option value="center">Centré</option><option value="right">À droite</option></select>
+      <div class="adv">
+        <div class="field"><label class="l">Alignement du texte</label>
+          <select data-k="style.align"><option value="left">À gauche</option><option value="center">Centré</option><option value="right">À droite</option></select>
+        </div>
+        <div class="field"><label class="l">Interligne</label>
+          <div class="rng"><input type="range" min="1" max="2" step="0.05" data-k="style.lineHeight"><output data-o="style.lineHeight" data-fmt="num"></output></div>
+        </div>
+        <div class="field"><label class="l">Taille maximale du texte automatique</label>
+          <div class="rng"><input type="range" min="50" max="100" data-k="style.textMax"><output data-o="style.textMax" data-fmt="pct"></output></div>
+        </div>
+        <label class="check"><input type="checkbox" data-k="style.underline"> Souligner les titres des pétales</label>
       </div>
-      <div class="field adv"><label class="l">Taille maximale du texte</label>
-        <div class="rng"><input type="range" min="50" max="100" data-k="style.textMax"><output data-o="style.textMax"></output></div>
-        <p class="small">Le texte s'adapte tout seul à la taille des pétales, sans jamais dépasser cette limite.</p>
-      </div>
-      <label class="check adv"><input type="checkbox" data-k="style.underline"> Souligner les titres des pétales</label>
     </div>
 
     <div class="card">
       <h3>Taille et forme</h3>
       <div class="field"><label class="l">Taille de la fleur</label>
-        <div class="rng"><input type="range" min="60" max="100" data-k="style.flowerSize"><output data-o="style.flowerSize"></output></div>
+        <div class="rng"><input type="range" min="50" max="100" data-k="style.flowerSize"><output data-o="style.flowerSize" data-fmt="pct"></output></div>
       </div>
       <div class="field adv"><label class="l">Écartement des pétales</label>
-        <div class="rng"><input type="range" min="85" max="130" data-k="style.spacing"><output data-o="style.spacing"></output></div>
+        <div class="rng"><input type="range" min="80" max="140" data-k="style.spacing"><output data-o="style.spacing" data-fmt="pct"></output></div>
       </div>
       <div class="field"><label class="l">Forme des pétales</label>
         <select data-k="style.shape" id="shapeSel"></select>
@@ -250,38 +304,71 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <div class="field"><label class="l">Forme du cœur</label>
         <select data-k="center.shape" id="cshapeSel"></select>
       </div>
-      <div class="field adv"><label class="l">Taille du cœur</label>
-        <div class="rng"><input type="range" min="70" max="140" data-k="center.size"><output data-o="center.size"></output></div>
+      <div class="adv">
+        <div class="grid2">
+          <div class="field"><label class="l">Couleur du contour</label><input type="color" data-k="style.border"></div>
+          <div class="field"><label class="l">Épaisseur du contour</label>
+            <div class="rng"><input type="range" min="0" max="10" data-k="style.borderWidth"><output data-o="style.borderWidth" data-fmt="px"></output></div></div>
+        </div>
+        <label class="check"><input type="checkbox" data-k="style.shadow"> Ombre</label>
+        <label class="check"><input type="checkbox" data-k="style.hand"> Aspect légèrement dessiné</label>
       </div>
-      <div class="row adv field">
-        <div><label class="l">Couleur du cœur</label><input type="color" data-k="center.color"></div>
-        <div><label class="l">Couleur du contour</label><input type="color" data-k="style.border"></div>
-      </div>
-      <div class="field adv"><label class="l">Épaisseur du contour</label>
-        <div class="rng"><input type="range" min="0" max="10" data-k="style.borderWidth"><output data-o="style.borderWidth"></output></div>
-      </div>
-      <label class="check adv"><input type="checkbox" data-k="style.shadow"> Ombre</label>
       <label class="check"><input type="checkbox" data-k="style.numbers"> Numéroter les pétales</label>
+      <details class="more adv">
+        <summary>Déplacer toute la fleur</summary>
+        <div class="grid2">
+          <div class="field"><label class="l">Horizontal</label>
+            <div class="rng"><input type="range" min="-400" max="400" data-k="style.globalX"><output data-o="style.globalX" data-fmt="px"></output></div></div>
+          <div class="field"><label class="l">Vertical</label>
+            <div class="rng"><input type="range" min="-300" max="300" data-k="style.globalY"><output data-o="style.globalY" data-fmt="px"></output></div></div>
+        </div>
+      </details>
     </div>
 
     <div class="card">
-      <h3>Tige</h3>
+      <h3>Tige et feuilles</h3>
       <label class="check"><input type="checkbox" data-k="stem.on"> Afficher la tige</label>
-      <label class="check"><input type="checkbox" data-k="stem.leaves"> Avec des feuilles</label>
-      <div class="field adv"><label class="l">Couleur de la tige</label><input type="color" data-k="stem.color"></div>
+      <div class="grid2">
+        <label class="check"><input type="checkbox" data-k="stem.leafL"> Feuille gauche</label>
+        <label class="check"><input type="checkbox" data-k="stem.leafR"> Feuille droite</label>
+      </div>
+      <details class="more adv">
+        <summary>Réglages de la tige</summary>
+        <div class="grid2">
+          <div class="field"><label class="l">Couleur de la tige</label><input type="color" data-k="stem.color"></div>
+          <div class="field"><label class="l">Couleur des feuilles</label><input type="color" data-k="stem.leafColor"></div>
+          <div class="field"><label class="l">Épaisseur</label>
+            <div class="rng"><input type="range" min="30" max="250" data-k="stem.width"><output data-o="stem.width" data-fmt="pct"></output></div></div>
+          <div class="field"><label class="l">Longueur</label>
+            <div class="rng"><input type="range" min="20" max="200" data-k="stem.height"><output data-o="stem.height" data-fmt="pct"></output></div></div>
+          <div class="field"><label class="l">Taille des feuilles</label>
+            <div class="rng"><input type="range" min="30" max="200" data-k="stem.leafSize"><output data-o="stem.leafSize" data-fmt="pct"></output></div></div>
+          <div class="field"><label class="l">Courbure</label>
+            <select data-k="stem.curve"><option value="wave">Ondulée</option><option value="straight">Droite</option><option value="left">Courbée à gauche</option><option value="right">Courbée à droite</option></select></div>
+          <div class="field"><label class="l">Position horizontale</label>
+            <div class="rng"><input type="range" min="-400" max="400" data-k="stem.dx"><output data-o="stem.dx" data-fmt="px"></output></div></div>
+          <div class="field"><label class="l">Position verticale</label>
+            <div class="rng"><input type="range" min="-300" max="300" data-k="stem.dy"><output data-o="stem.dy" data-fmt="px"></output></div></div>
+        </div>
+        <div class="btns3" style="margin-top:10px">
+          <button type="button" class="btn sm" data-z="stem" data-dir="1">⬆ Devant</button>
+          <button type="button" class="btn sm" data-z="stem" data-dir="-1">⬇ Derrière</button>
+          <button type="button" class="btn sm primary" id="optStemBtn">✨ Optimiser</button>
+        </div>
+      </details>
     </div>
 
     <div class="card">
       <h3>Pétales vides <button type="button" class="help" data-help="blank">?</button></h3>
       <label class="check"><input type="checkbox" data-k="blank.lines"> Lignes d'écriture dans les pétales vides</label>
       <div class="field"><label class="l">Nombre de lignes</label>
-        <div class="rng"><input type="range" min="1" max="8" data-k="blank.count"><output data-o="blank.count"></output></div>
+        <div class="rng"><input type="range" min="1" max="8" data-k="blank.count"><output data-o="blank.count" data-fmt="num"></output></div>
       </div>
     </div>
 
     <div class="card">
       <h3>Page</h3>
-      <div class="field"><label class="l">Format</label>
+      <div class="field"><label class="l">Format et orientation</label>
         <select data-k="page" id="pageSel"></select>
       </div>
     </div>
@@ -320,6 +407,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
     </div>
     <p class="small">Besoin d'une ancienne fonction ? <a href="ancienne.html" target="_blank" rel="noopener">Ouvrir l'ancienne version de GénéraFleur</a>.</p>
+    <p class="small">Police Marelle : © Ministère de l'Éducation nationale, licence SIL Open Font License (<a href="fonts/LICENSE-Marelle.txt" target="_blank" rel="noopener">texte de la licence</a>).</p>
   </section>
 </aside>
 
@@ -338,7 +426,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 3 – étape E1";
+const APP_VERSION = "Itération 3 – étape E2";
 const STORE_KEY = "generafleur.v2";
 const PREFS_KEY = "generafleur.prefs";
 const MARGIN = 57; // 15 mm
@@ -351,7 +439,10 @@ const PAGES = {
 
 const FONTS = {
   Calibri:{label:"Calibri", css:"Calibri, Carlito, 'Segoe UI', Arial, sans-serif"},
+  CalibriLight:{label:"Calibri Light", css:"'Calibri Light', Calibri, Carlito, Arial, sans-serif"},
   Andika:{label:"Andika (lecture)", css:"Andika, Calibri, Arial, sans-serif"},
+  Marelle:{label:"Marelle (cursive)", css:"Marelle, cursive"},
+  MarelleBaton:{label:"Marelle bâton (script)", css:"'Marelle Baton', Arial, sans-serif"},
   Arial:{label:"Arial", css:"Arial, Helvetica, sans-serif"},
   Verdana:{label:"Verdana", css:"Verdana, Geneva, sans-serif"},
   OpenDyslexic:{label:"OpenDyslexic (dyslexie)", css:"OpenDyslexic, Verdana, sans-serif"}
@@ -368,6 +459,7 @@ const SHAPES = {
 const CENTER_SHAPES = {circle:"Cercle", oval:"Ovale", star:"Étoile", heart:"Cœur"};
 const HEART_PATH = "M50 94 C22 72 3 54 3 31 C3 14 15 4 29 4 C39 4 46 10 50 18 C54 10 61 4 71 4 C85 4 97 14 97 31 C97 54 78 72 50 94 Z";
 const STAR_PATH = "M50 2 L61.8 35.5 L97.6 35.5 L68.9 56.6 L79.4 91 L50 70.5 L20.6 91 L31.1 56.6 L2.4 35.5 L38.2 35.5 Z";
+const HAND_JITTER = [-2, 1.6, -1.2, 2.2, -1.7, 1.1, -2.4, 1.4];
 
 const PALETTES = {
   pastel:{label:"Pastel", center:"#FFE08A", colors:["#9FC5E8","#B6D7A8","#F9CB9C","#D5A6BD","#FFE599","#A4C2F4","#B4A7D6","#EA9999"]},
@@ -379,15 +471,22 @@ const PALETTES = {
 };
 
 const MIN_PETALS = 3, MAX_PETALS = 8;
+const HILITE = "#FFF59D";
 
 const HELP = {
   general:`<p><b>GénéraFleur</b> fabrique des fleurs lexicales : un mot au cœur, des familles de mots dans les pétales.</p>
-    <p>1. <b>Contenu</b> : écris le cœur et les mots des pétales.<br>2. <b>Apparence</b> : couleurs, police, formes.<br>3. <b>Imprimer</b> : projeter, imprimer, enregistrer.</p>
-    <p>Raccourcis : Ctrl+Z annuler · Ctrl+Y rétablir · Ctrl+S enregistrer · Ctrl+P imprimer.</p>
+    <p>1. <b>Contenu</b> : écris le cœur et le texte des pétales.<br>2. <b>Apparence</b> : couleurs, police, formes, tige.<br>3. <b>Imprimer</b> : projeter, imprimer, enregistrer.</p>
+    <p>Raccourcis : Ctrl+Z annuler · Ctrl+Y rétablir · Ctrl+S enregistrer · Ctrl+P imprimer · Ctrl+B gras · Ctrl+I italique · Ctrl+U souligné.</p>
     <p class="small">Version : ${APP_VERSION}</p>`,
-  mode:`<p><b>Simple</b> : seuls les réglages essentiels sont affichés.</p><p><b>Avancé</b> : tous les réglages (couleur de chaque pétale, contour, taille du cœur…).</p>`,
-  petals:`<p>Chaque pétale a un <b>titre</b> (facultatif) et des <b>mots</b>, un par ligne.</p><p>Le texte rétrécit tout seul pour tenir dans le pétale. Les flèches ↑ ↓ changent l'ordre des pétales.</p>`,
-  blank:`<p>Un pétale <b>sans mots</b> peut afficher des lignes d'écriture : pratique pour une fleur que les élèves complètent.</p><p>Astuce : garde le titre du pétale et efface ses mots.</p>`,
+  mode:`<p><b>Simple</b> : seuls les réglages essentiels sont affichés.</p><p><b>Avancé</b> : tous les réglages (police, taille, position et rotation de chaque pétale, réglages du cœur et de la tige…).</p>`,
+  opt:`<p>Par défaut, la fleur se dispose <b>toute seule</b> : taille, position et taille du texte sont calculées automatiquement.</p>
+    <p>Dès que tu changes à la main la taille, la position, la rotation ou la taille du texte d'un élément, c'est ton réglage qui compte.</p>
+    <p><b>✨ Optimiser</b> (sur un pétale, le cœur ou la tige) remet cet élément en automatique. <b>✨ Tout optimiser</b> le fait pour toute la fleur.</p>
+    <p>Le texte, sa mise en forme (gras, souligné…), les polices, les formes et les couleurs ne sont jamais modifiés.</p>`,
+  petals:`<p>Chaque pétale a un <b>titre</b> (facultatif) et un <b>texte libre</b> : mots, phrases, listes… comme tu veux.</p>
+    <p>La barre au-dessus du texte permet de mettre en <b>gras</b>, en <i>italique</i>, de souligner, de surligner ou de faire une liste.</p>
+    <p>Le texte rétrécit tout seul pour tenir dans le pétale. En mode Avancé, « Réglages de ce pétale » permet tout régler à la main.</p>`,
+  blank:`<p>Un pétale <b>sans texte</b> peut afficher des lignes d'écriture : pratique pour une fleur que les élèves complètent.</p><p>Astuce : garde le titre du pétale et efface son texte.</p>`,
   save:`<p><b>Enregistrer</b> crée un fichier <i>.generafleur</i> (sur ton ordinateur ou une clé USB). <b>Ouvrir</b> le recharge plus tard, ici ou sur un autre ordinateur.</p><p>La fleur en cours est aussi gardée automatiquement dans ce navigateur, mais elle peut être effacée si tu vides l'historique : enregistre un fichier pour ne rien perdre.</p>`
 };
 
@@ -396,25 +495,34 @@ const HELP = {
    ========================================================= */
 const $ = id => document.getElementById(id);
 
+/* Réglages individuels d'un pétale : "" ou 0 = valeur générale / automatique. */
+function petalDefaults(){
+  return {title:"", html:"", color:"#9FC5E8", textColor:"", font:"", shape:"", align:"", lineHeight:0,
+          textSize:0, titleSize:0, w:100, h:100, rot:0, dx:0, dy:0, z:0};
+}
+const PETAL_GEOMETRY = {textSize:0, titleSize:0, w:100, h:100, rot:0, dx:0, dy:0, z:0};
+
 function example(){
   const c = PALETTES.pastel.colors;
-  const words = [
-    ["Lieux","ville\ncampagne\nmer\nmontagne"],
-    ["Transports","train\navion\nbateau\nvélo"],
-    ["Actions","partir\nvisiter\nexplorer\nmarcher"],
-    ["Objets","valise\ncarte\npasseport\nappareil photo"],
-    ["Émotions","joie\ncuriosité\nsurprise\nimpatience"],
-    ["Personnes","touriste\nguide\nvoyageur\naventurier"]
+  const data = [
+    ["Lieux","ville / campagne<br>mer / montagne"],
+    ["Transports","train<br>avion<br>bateau<br>vélo"],
+    ["Actions","partir<br>visiter<br>explorer<br>marcher"],
+    ["Objets","valise<br>carte<br>passeport<br>appareil photo"],
+    ["Émotions","joie<br>curiosité<br>surprise<br>impatience"],
+    ["Personnes","touriste<br>guide<br>voyageur<br>aventurier"]
   ];
   return {
     v:2,
     title:"Le champ lexical du voyage", subtitle:"", showHeader:true, showFields:false,
-    center:{text:"Le voyage", color:PALETTES.pastel.center, shape:"circle", size:100},
-    petals:words.map((w,i)=>({title:w[0], words:w[1], color:c[i]})),
-    style:{palette:"pastel", shape:"classic", font:"Calibri", upper:false, align:"center",
+    fields:{name:"", date:"", cls:""},
+    center:{text:"Le voyage", color:PALETTES.pastel.center, shape:"circle", size:100, font:"", textSize:0, dx:0, dy:0, z:0},
+    petals:data.map((d,i)=>Object.assign(petalDefaults(), {title:d[0], html:d[1], color:c[i]})),
+    style:{palette:"pastel", shape:"classic", font:"Calibri", upper:false, align:"center", lineHeight:1.25,
            flowerSize:100, spacing:100, textMax:100, border:"#ffffff", borderWidth:4,
-           shadow:true, numbers:false, underline:true},
-    stem:{on:true, leaves:true, color:"#6AA84F"},
+           shadow:true, hand:false, numbers:false, underline:true, globalX:0, globalY:0},
+    stem:{on:true, color:"#6AA84F", leafColor:"#6AA84F", leafL:true, leafR:true, leafSize:100,
+          width:100, height:100, curve:"wave", dx:0, dy:0, z:0},
     page:"A4L",
     blank:{lines:true, count:4}
   };
@@ -423,7 +531,7 @@ function example(){
 function blankFlower(){
   const s = example();
   s.title = ""; s.subtitle = ""; s.center.text = "";
-  s.petals = s.petals.map(p=>({title:"", words:"", color:p.color}));
+  s.petals = s.petals.map(p=>Object.assign(petalDefaults(), {color:p.color}));
   return s;
 }
 
@@ -438,19 +546,65 @@ function merge(def, val){
   return val;
 }
 
+function escapeHtml(s){
+  return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+/* Nettoie le texte enrichi : seules les mises en forme utiles sont gardées. */
+const ALLOWED_TAGS = new Set(["B","STRONG","I","EM","U","MARK","BR","DIV","P","UL","OL","LI","SPAN"]);
+const ALLOWED_STYLES = ["background-color","font-weight","font-style","text-decoration","text-decoration-line"];
+function cleanHtml(html){
+  const tpl = document.createElement("template");
+  tpl.innerHTML = String(html || "");
+  const walk = node=>{
+    [...node.childNodes].forEach(ch=>{
+      if(ch.nodeType === 1){
+        if(!ALLOWED_TAGS.has(ch.tagName)){
+          walk(ch);
+          ch.replaceWith(...ch.childNodes);
+          return;
+        }
+        const keep = ALLOWED_STYLES.map(p=>[p, ch.style.getPropertyValue(p)]).filter(x=>x[1]);
+        [...ch.attributes].forEach(a=>ch.removeAttribute(a.name));
+        keep.forEach(([p,v])=>ch.style.setProperty(p, v));
+        walk(ch);
+      } else if(ch.nodeType !== 3){
+        ch.remove();
+      }
+    });
+  };
+  walk(tpl.content);
+  return tpl.innerHTML;
+}
+
 function normalize(raw){
-  const s = merge(example(), raw || {});
+  raw = raw || {};
+  // Ancien format E1 : feuilles en un seul interrupteur
+  if(raw.stem && typeof raw.stem.leaves === "boolean" && raw.stem.leafL === undefined){
+    raw.stem.leafL = raw.stem.leafR = raw.stem.leaves;
+  }
+  const s = merge(example(), raw);
   s.v = 2;
   if(!PAGES[s.page]) s.page = "A4L";
   if(!FONTS[s.style.font]) s.style.font = "Calibri";
   if(!SHAPES[s.style.shape]) s.style.shape = "classic";
   if(!CENTER_SHAPES[s.center.shape]) s.center.shape = "circle";
+  if(s.center.font && !FONTS[s.center.font]) s.center.font = "";
   const pal = PALETTES[s.style.palette] || PALETTES.pastel;
-  s.petals = s.petals.slice(0, MAX_PETALS).map((p,i)=>({
-    title:String(p && p.title || ""), words:String(p && p.words || ""),
-    color:/^#[0-9a-f]{6}$/i.test(p && p.color) ? p.color : pal.colors[i % pal.colors.length]
-  }));
-  while(s.petals.length < MIN_PETALS) s.petals.push({title:"", words:"", color:pal.colors[s.petals.length % 8]});
+  s.petals = s.petals.slice(0, MAX_PETALS).map((p,i)=>{
+    p = p || {};
+    // Ancien format E1 : "words" = un mot par ligne
+    if(p.html === undefined && typeof p.words === "string"){
+      p = Object.assign({}, p, {html:escapeHtml(p.words).split("\n").join("<br>")});
+    }
+    const q = merge(petalDefaults(), p);
+    q.html = cleanHtml(q.html);
+    if(!/^#[0-9a-f]{6}$/i.test(q.color)) q.color = pal.colors[i % pal.colors.length];
+    if(q.font && !FONTS[q.font]) q.font = "";
+    if(q.shape && !SHAPES[q.shape]) q.shape = "";
+    return q;
+  });
+  while(s.petals.length < MIN_PETALS) s.petals.push(Object.assign(petalDefaults(), {color:pal.colors[s.petals.length % 8]}));
   return s;
 }
 
@@ -530,7 +684,11 @@ function readable(hex){
 function safeName(s){
   return (s || "fleur").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").slice(0,60) || "fleur";
 }
-function hasContent(p){ return !!(p.title.trim() || p.words.trim()); }
+function htmlText(html){
+  const d = document.createElement("div"); d.innerHTML = html; return d.textContent.trim();
+}
+function hasContent(p){ return !!(p.title.trim() || htmlText(p.html)); }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 function toast(msg){
   const t = el("div", "toast", msg); document.body.append(t);
   setTimeout(()=>t.remove(), 2600);
@@ -587,20 +745,17 @@ function fitText(box, inner, maxPx, minPx){
   if(!fits()) inner.style.overflowWrap = "anywhere";
 }
 
-/* Calcule la position de chaque pétale : fleur toujours centrée dans la zone libre de la page. */
+/* Disposition automatique : fleur toujours centrée dans la zone libre de la page. */
 function layout(pg, headerBottom){
   const n = state.petals.length;
-  const shape = SHAPES[state.style.shape];
-  const a = shape.ratio;
+  const a = SHAPES[state.style.shape].ratio;
   const off = (state.stem.on && n % 2 === 0) ? Math.PI / n : 0;
   const angles = state.petals.map((_, i)=> -Math.PI/2 + off + i * 2 * Math.PI / n);
-  const cScale = state.center.size / 100;
-  const cR = 0.45 * cScale;                               // rayon du cœur (pour h = 1)
+  const cR = 0.45 * state.center.size / 100;             // rayon du cœur (pour h = 1)
   const cRx = state.center.shape === "oval" ? cR * 1.3 : cR;
-  const neighbour = ((1 + a) / 2) * 0.9 / (2 * Math.sin(Math.PI / n));
-  const R = Math.max(neighbour, cR + 0.32) * state.style.spacing / 100; // distance cœur-pétale (pour h = 1)
+  const neighbour = ((1 + a) / 2) * 0.98 / (2 * Math.sin(Math.PI / n)); // pétales qui se touchent à peine
+  const R = Math.max(neighbour, cR + 0.32) * state.style.spacing / 100;
 
-  // Boîte englobante pour h = 1
   let x0 = -cRx, x1 = cRx, y0 = -cR, y1 = cR;
   angles.forEach(t=>{
     const x = R * Math.cos(t), y = R * Math.sin(t);
@@ -611,9 +766,47 @@ function layout(pg, headerBottom){
   const top = Math.max(MARGIN, headerBottom);
   const W = pg.w - 2 * MARGIN, H = pg.h - MARGIN - top;
   const h = Math.min(W / (x1 - x0), H / (y1 - y0)) * state.style.flowerSize / 100;
-  const cx = pg.w / 2 - h * (x0 + x1) / 2;
-  const cy = top + H / 2 - h * (y0 + y1) / 2;
-  return {h, w:h * a, R:R * h, cx, cy, angles, cR:cR * h, cRx:cRx * h, bottom:pg.h - MARGIN};
+  const cx = pg.w / 2 - h * (x0 + x1) / 2 + state.style.globalX;
+  const cy = top + H / 2 - h * (y0 + y1) / 2 + state.style.globalY;
+  return {h, a, R:R * h, cx, cy, angles, cR:cR * h, cRx:cRx * h, bottom:pg.h - MARGIN};
+}
+
+function bezier(p, t){
+  const u = 1 - t;
+  return [0,1].map(k=> u*u*u*p[0][k] + 3*u*u*t*p[1][k] + 3*u*t*t*p[2][k] + t*t*t*p[3][k]);
+}
+
+function renderStem(sheet, pg, L){
+  const st = state.stem;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("class", "stem");
+  svg.setAttribute("width", pg.w); svg.setAttribute("height", pg.h);
+  svg.setAttribute("viewBox", `0 0 ${pg.w} ${pg.h}`);
+  svg.style.zIndex = 5 + st.z;
+  const sx = L.cx + st.dx, sy = L.cy + st.dy;
+  const ey = Math.min(pg.h - 8, sy + (L.bottom - L.cy) * st.height / 100);
+  const len = Math.max(10, ey - sy);
+  const bend = {wave:[0.12, -0.12], straight:[0, 0], left:[-0.2, -0.2], right:[0.2, 0.2]}[st.curve] || [0.12, -0.12];
+  const P = [[sx, sy], [sx + len*bend[0], sy + len*0.4], [sx + len*bend[1], sy + len*0.7], [sx, ey]];
+  const path = document.createElementNS(svgNS, "path");
+  path.setAttribute("d", `M ${P[0]} C ${P[1]}, ${P[2]}, ${P[3]}`);
+  path.setAttribute("stroke", st.color);
+  path.setAttribute("stroke-width", Math.max(3, L.h * 0.075 * st.width / 100));
+  path.setAttribute("fill", "none"); path.setAttribute("stroke-linecap", "round");
+  svg.append(path);
+  const [lx, ly] = bezier(P, 0.72);
+  const lw = L.h * 0.42 * st.leafSize / 100, lh = L.h * 0.16 * st.leafSize / 100;
+  [[st.leafL, -1, 30], [st.leafR, 1, -30]].forEach(([show, side, rot])=>{
+    if(!show) return;
+    const leaf = document.createElementNS(svgNS, "ellipse");
+    leaf.setAttribute("cx", lx + side * lw * 0.5); leaf.setAttribute("cy", ly);
+    leaf.setAttribute("rx", lw / 2); leaf.setAttribute("ry", lh / 2);
+    leaf.setAttribute("fill", st.leafColor);
+    leaf.setAttribute("transform", `rotate(${rot} ${lx} ${ly})`);
+    svg.append(leaf);
+  });
+  sheet.append(svg);
 }
 
 function render(){
@@ -631,7 +824,11 @@ function render(){
     const head = el("div", "sh-head");
     if(state.showFields){
       const f = el("div", "sh-fields");
-      f.append(el("span", "", "Prénom : ……………………………"), el("span", "", "Date : ……………………"));
+      const fv = state.fields;
+      f.append(
+        el("span", "", "Prénom : " + (fv.name.trim() || "……………………………")),
+        el("span", "", "Classe : " + (fv.cls.trim() || "……………")),
+        el("span", "", "Date : " + (fv.date.trim() || "……………………")));
       head.append(f);
     }
     if(state.showHeader && state.title.trim()) head.append(el("div", "sh-title", state.title));
@@ -641,81 +838,64 @@ function render(){
   }
 
   const L = layout(pg, headerBottom);
-
-  // Tige et feuilles
-  if(state.stem.on){
-    const sw = Math.max(8, L.h * 0.075);
-    const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("class", "stem");
-    svg.setAttribute("width", pg.w); svg.setAttribute("height", pg.h);
-    svg.setAttribute("viewBox", `0 0 ${pg.w} ${pg.h}`);
-    const len = L.bottom - L.cy;
-    const path = document.createElementNS(svgNS, "path");
-    path.setAttribute("d", `M ${L.cx} ${L.cy} C ${L.cx + len*0.12} ${L.cy + len*0.4}, ${L.cx - len*0.12} ${L.cy + len*0.7}, ${L.cx} ${L.bottom}`);
-    path.setAttribute("stroke", state.stem.color); path.setAttribute("stroke-width", sw);
-    path.setAttribute("fill", "none"); path.setAttribute("stroke-linecap", "round");
-    svg.append(path);
-    if(state.stem.leaves && len > L.h * 0.6){
-      const ly = L.cy + len * 0.72, lw = L.h * 0.42, lh = L.h * 0.16;
-      [[-1, -30], [1, 30]].forEach(([side, rot])=>{
-        const leaf = document.createElementNS(svgNS, "ellipse");
-        leaf.setAttribute("cx", L.cx + side * lw * 0.5); leaf.setAttribute("cy", ly - side * 0);
-        leaf.setAttribute("rx", lw / 2); leaf.setAttribute("ry", lh / 2);
-        leaf.setAttribute("fill", state.stem.color);
-        leaf.setAttribute("transform", `rotate(${rot} ${L.cx} ${ly})`);
-        svg.append(leaf);
-      });
-    }
-    sheet.append(svg);
-  }
+  if(state.stem.on) renderStem(sheet, pg, L);
 
   // Pétales
-  const shape = SHAPES[state.style.shape];
-  const maxFont = L.h * 0.16 * state.style.textMax / 100;
+  const maxFontAuto = L.h * 0.16 * state.style.textMax / 100;
   state.petals.forEach((p, i)=>{
     const t = L.angles[i];
+    const shape = SHAPES[p.shape || state.style.shape];
+    const h = L.h * p.h / 100, w = L.h * shape.ratio * p.w / 100;
+    const px = L.cx + L.R * Math.cos(t) + p.dx, py = L.cy + L.R * Math.sin(t) + p.dy;
+    const rot = p.rot + (state.style.hand ? HAND_JITTER[i % HAND_JITTER.length] : 0);
     const box = el("div", "petal");
     box.dataset.i = i;
     Object.assign(box.style, {
-      left:(L.cx + L.R * Math.cos(t) - L.w/2) + "px",
-      top:(L.cy + L.R * Math.sin(t) - L.h/2) + "px",
-      width:L.w + "px", height:L.h + "px",
-      background:p.color, color:readable(p.color),
+      left:(px - w/2) + "px", top:(py - h/2) + "px", width:w + "px", height:h + "px",
+      zIndex:10 + p.z,
+      transform:rot ? `rotate(${rot}deg)` : "",
+      background:p.color, color:p.textColor || readable(p.color),
       borderRadius:shape.radius, borderColor:state.style.border,
       borderWidth:state.style.borderWidth + "px",
       boxShadow:state.style.shadow ? "0 6px 16px rgba(15,23,42,.18)" : "none",
-      padding:`${L.h * 0.13}px ${L.w * 0.14}px`,
-      textAlign:state.style.align
+      padding:`${h * 0.14}px ${w * 0.17}px`,
+      textAlign:p.align || state.style.align,
+      fontFamily:p.font ? FONTS[p.font].css : ""
     });
     const inner = el("div", "pin");
-    if(p.title.trim()) inner.append(el("div", "p-title" + (state.style.underline ? " u" : ""), p.title.trim()));
-    const words = p.words.split("\n").map(s=>s.trim()).filter(Boolean);
-    if(words.length) words.forEach(w=>inner.append(el("div", "p-word", w)));
-    else if(state.blank.lines) for(let k = 0; k < state.blank.count; k++) inner.append(el("div", "p-line"));
-    box.append(inner);
-    sheet.append(box);
-    fitText(box, inner, maxFont, 8);
-    if(state.style.numbers){
-      const num = el("div", "num", String(i + 1));
-      num.style.left = (L.cx + L.R * Math.cos(t) - L.w * 0.32) + "px";
-      num.style.top = (L.cy + L.R * Math.sin(t) - L.h * 0.42) + "px";
-      sheet.append(num);
+    inner.style.lineHeight = p.lineHeight || state.style.lineHeight;
+    if(p.title.trim()){
+      const tt = el("div", "p-title" + (state.style.underline ? " u" : ""), p.title.trim());
+      tt.style.fontSize = p.titleSize ? p.titleSize + "px" : "1.12em";
+      inner.append(tt);
     }
+    if(htmlText(p.html)){
+      const body = el("div", "p-body");
+      body.innerHTML = p.html;
+      inner.append(body);
+    } else if(state.blank.lines){
+      for(let k = 0; k < state.blank.count; k++) inner.append(el("div", "p-line"));
+    }
+    box.append(inner);
+    if(state.style.numbers) box.append(el("div", "num", String(i + 1)));
+    sheet.append(box);
+    if(p.textSize) inner.style.fontSize = p.textSize + "px";
+    else fitText(box, inner, maxFontAuto, 8);
   });
 
   // Cœur
+  const ce = state.center;
   const c = el("div", "center");
-  c.dataset.center = "1";
   const cw = L.cRx * 2, ch = L.cR * 2;
+  const ccx = L.cx + ce.dx, ccy = L.cy + ce.dy;
   Object.assign(c.style, {
-    left:(L.cx - cw/2) + "px", top:(L.cy - ch/2) + "px", width:cw + "px", height:ch + "px",
-    color:readable(state.center.color)
+    left:(ccx - cw/2) + "px", top:(ccy - ch/2) + "px", width:cw + "px", height:ch + "px",
+    zIndex:30 + ce.z, color:readable(ce.color),
+    fontFamily:ce.font ? FONTS[ce.font].css : ""
   });
-  const shapeKey = state.center.shape;
-  if(shapeKey === "circle" || shapeKey === "oval"){
+  if(ce.shape === "circle" || ce.shape === "oval"){
     Object.assign(c.style, {
-      background:state.center.color, borderRadius:"50%", borderStyle:"solid",
+      background:ce.color, borderRadius:"50%", borderStyle:"solid",
       borderColor:state.style.border, borderWidth:state.style.borderWidth + "px",
       boxShadow:state.style.shadow ? "0 6px 18px rgba(15,23,42,.2)" : "none",
       padding:(ch * 0.14) + "px " + (cw * 0.12) + "px"
@@ -725,18 +905,19 @@ function render(){
     const svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none");
     const path = document.createElementNS(svgNS, "path");
-    path.setAttribute("d", shapeKey === "heart" ? HEART_PATH : STAR_PATH);
-    path.setAttribute("fill", state.center.color);
+    path.setAttribute("d", ce.shape === "heart" ? HEART_PATH : STAR_PATH);
+    path.setAttribute("fill", ce.color);
     path.setAttribute("stroke", state.style.border);
     path.setAttribute("stroke-width", state.style.borderWidth * 100 / cw);
     path.setAttribute("stroke-linejoin", "round");
     svg.append(path); c.append(svg);
-    c.style.padding = shapeKey === "heart" ? `${ch*0.2}px ${cw*0.2}px ${ch*0.3}px` : `${ch*0.34}px ${cw*0.3}px ${ch*0.26}px`;
+    c.style.padding = ce.shape === "heart" ? `${ch*0.2}px ${cw*0.2}px ${ch*0.3}px` : `${ch*0.34}px ${cw*0.3}px ${ch*0.26}px`;
   }
-  const ct = el("div", "ctext", state.center.text);
+  const ct = el("div", "ctext", ce.text);
   c.append(ct);
   sheet.append(c);
-  fitText(c, ct, L.cR * 0.42, 8);
+  if(ce.textSize) ct.style.fontSize = ce.textSize + "px";
+  else fitText(c, ct, L.cR * 0.42, 8);
 
   fitPreview();
 }
@@ -753,19 +934,40 @@ function fitPreview(){
 }
 
 /* =========================================================
+   OPTIMISER (remet la géométrie en automatique)
+   ========================================================= */
+function optimizePetal(i){ Object.assign(state.petals[i], PETAL_GEOMETRY); }
+function optimizeCenter(){ Object.assign(state.center, {size:100, textSize:0, dx:0, dy:0, z:0}); }
+function optimizeStem(){ Object.assign(state.stem, {width:100, height:100, leafSize:100, dx:0, dy:0, z:0}); }
+function optimizeAll(){
+  state.petals.forEach((_, i)=>optimizePetal(i));
+  optimizeCenter(); optimizeStem();
+  Object.assign(state.style, {globalX:0, globalY:0, flowerSize:100, spacing:100, textMax:100});
+  syncControls(); changed(true);
+  toast("Fleur optimisée ✨");
+}
+
+/* =========================================================
    PANNEAU : CONSTRUCTION ET SYNCHRONISATION
    ========================================================= */
-function fillSelect(id, entries){
-  const s = $(id);
-  for(const [v, label] of entries){ const o = el("option", "", label); o.value = v; s.append(o); }
+function fillSelect(sel, entries){
+  for(const [v, label] of entries){ const o = el("option", "", label); o.value = v; sel.append(o); }
+}
+function fmt(kind, v){
+  if(kind === "pct") return v + " %";
+  if(kind === "px") return v + " px";
+  if(kind === "deg") return v + "°";
+  if(kind === "auto") return v ? v + " px" : "Auto";
+  return String(v);
 }
 
 function buildStatic(){
-  fillSelect("fontSel", Object.entries(FONTS).map(([k,v])=>[k, v.label]));
-  fillSelect("shapeSel", Object.entries(SHAPES).map(([k,v])=>[k, v.label]));
-  fillSelect("cshapeSel", Object.entries(CENTER_SHAPES));
-  fillSelect("pageSel", Object.entries(PAGES).map(([k,v])=>[k, v.label]));
-  $("pageSel").querySelector('option[value="A3L"]').classList.add("adv");
+  const fontEntries = Object.entries(FONTS).map(([k,v])=>[k, v.label]);
+  fillSelect($("fontSel"), fontEntries);
+  document.querySelectorAll(".fontSelInherit").forEach(s=>fillSelect(s, [["", "Comme toute la fleur"], ...fontEntries]));
+  fillSelect($("shapeSel"), Object.entries(SHAPES).map(([k,v])=>[k, v.label]));
+  fillSelect($("cshapeSel"), Object.entries(CENTER_SHAPES));
+  fillSelect($("pageSel"), Object.entries(PAGES).map(([k,v])=>[k, v.label]));
 
   const pal = $("palettes");
   for(const [k, p] of Object.entries(PALETTES)){
@@ -786,8 +988,7 @@ function syncControls(){
     else inp.value = v;
   });
   document.querySelectorAll("[data-o]").forEach(o=>{
-    const k = o.dataset.o, v = getPath(state, k);
-    o.textContent = (k === "blank.count" || k === "style.borderWidth") ? v : v + " %";
+    o.textContent = fmt(o.dataset.fmt, getPath(state, o.dataset.o));
   });
   document.querySelectorAll(".palbtn").forEach(b=>b.classList.toggle("on", b.dataset.pal === state.style.palette));
   $("countOut").textContent = state.petals.length;
@@ -795,9 +996,68 @@ function syncControls(){
   $("moreBtn").disabled = state.petals.length >= MAX_PETALS;
 }
 
+/* --- Petits constructeurs de champs pour les cartes de pétales --- */
+function ctlSelect(label, entries, get, set){
+  const f = el("div", "field"); f.append(el("label", "l", label));
+  const s = el("select"); fillSelect(s, entries); s.value = get();
+  s.onchange = ()=>{ set(s.value); changed(); };
+  f.append(s); return f;
+}
+function ctlRange(label, min, max, step, kind, get, set){
+  const f = el("div", "field"); f.append(el("label", "l", label));
+  const wrap = el("div", "rng");
+  const r = el("input"); r.type = "range"; r.min = min; r.max = max; r.step = step; r.value = get();
+  const o = el("output", "", fmt(kind, get()));
+  r.oninput = ()=>{ set(Number(r.value)); o.textContent = fmt(kind, Number(r.value)); changed(); };
+  wrap.append(r, o); f.append(wrap); return f;
+}
+function smallBtn(label, onclick, cls){
+  const b = el("button", "btn sm" + (cls ? " " + cls : ""), label); b.type = "button"; b.onclick = onclick; return b;
+}
+
+/* Éditeur de texte enrichi (gras, italique, souligné, surligné, liste). */
+function richEditor(p){
+  const box = el("div", "rte");
+  const bar = el("div", "rte-bar");
+  const area = el("div", "rte-area");
+  area.contentEditable = "true";
+  area.dataset.ph = "Mots, phrases, listes… (mise en page libre)";
+  area.innerHTML = p.html;
+  const sync = ()=>{ p.html = cleanHtml(area.innerHTML); if(!htmlText(area.innerHTML) && !area.querySelector("li")) area.innerHTML = ""; changed(); };
+  const tools = [
+    ["G", "Gras (Ctrl+B)", ()=>document.execCommand("bold")],
+    ["I", "Italique (Ctrl+I)", ()=>document.execCommand("italic")],
+    ["S", "Souligné (Ctrl+U)", ()=>document.execCommand("underline")],
+    ["Surligner", "Surligner en jaune", ()=>document.execCommand("hiliteColor", false, HILITE)],
+    ["• Liste", "Liste à puces", ()=>document.execCommand("insertUnorderedList")],
+    ["Effacer", "Effacer la mise en forme", ()=>document.execCommand("removeFormat")]
+  ];
+  tools.forEach(([lab, title, fn], k)=>{
+    const b = el("button", "", lab); b.type = "button"; b.title = title;
+    if(k === 0) b.style.fontWeight = "900";
+    if(k === 1) b.style.fontStyle = "italic";
+    if(k === 2) b.style.textDecoration = "underline";
+    if(k === 3) b.style.background = HILITE;
+    b.addEventListener("mousedown", e=>e.preventDefault());
+    b.onclick = ()=>{ area.focus(); fn(); sync(); };
+    bar.append(b);
+  });
+  area.addEventListener("input", sync);
+  area.addEventListener("paste", e=>{
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+    document.execCommand("insertText", false, text);
+  });
+  box.append(bar, area);
+  return box;
+}
+
 function buildPetalCards(){
   const host = $("petalCards");
+  const openSet = new Set([...host.querySelectorAll("details[open]")].map(d=>d.dataset.i));
   host.innerHTML = "";
+  const fontEntries = [["", "Comme toute la fleur"], ...Object.entries(FONTS).map(([k,v])=>[k, v.label])];
+  const shapeEntries = [["", "Comme les autres pétales"], ...Object.entries(SHAPES).map(([k,v])=>[k, v.label])];
   state.petals.forEach((p, i)=>{
     const card = el("div", "pcard"); card.dataset.i = i;
     card.style.borderLeftColor = p.color;
@@ -817,11 +1077,47 @@ function buildPetalCards(){
     const title = el("input"); title.type = "text"; title.value = p.title; title.placeholder = "Titre (facultatif)";
     title.dataset.role = "title";
     title.oninput = ()=>{ p.title = title.value; changed(); };
-    const words = el("textarea"); words.value = p.words; words.placeholder = "Un mot par ligne";
-    words.oninput = ()=>{ p.words = words.value; changed(); };
     const f1 = el("div", "field"); f1.append(title);
-    const f2 = el("div", "field"); f2.append(words);
-    card.append(head, f1, f2);
+    const f2 = el("div", "field"); f2.append(richEditor(p));
+
+    // Réglages individuels (mode Avancé)
+    const det = el("details", "more adv"); det.dataset.i = i;
+    if(openSet.has(String(i))) det.open = true;
+    det.append(el("summary", "", "Réglages de ce pétale"));
+    const g = el("div", "grid2");
+    g.append(
+      ctlSelect("Police", fontEntries, ()=>p.font, v=>p.font = v),
+      ctlSelect("Forme", shapeEntries, ()=>p.shape, v=>p.shape = v),
+      ctlSelect("Alignement", [["", "Comme toute la fleur"], ["left","À gauche"], ["center","Centré"], ["right","À droite"]], ()=>p.align, v=>p.align = v),
+      ctlSelect("Interligne", [["0","Comme toute la fleur"], ...[1,1.15,1.25,1.4,1.6,1.8,2].map(v=>[String(v), String(v).replace(".", ",")])], ()=>String(p.lineHeight), v=>p.lineHeight = Number(v))
+    );
+    const tc = el("div", "field"); tc.append(el("label", "l", "Couleur du texte"));
+    const tcRow = el("div", "row");
+    const tcIn = el("input"); tcIn.type = "color"; tcIn.value = p.textColor || readable(p.color);
+    tcIn.oninput = ()=>{ p.textColor = tcIn.value; changed(); };
+    tcRow.append(tcIn, smallBtn("Automatique", ()=>{ p.textColor = ""; tcIn.value = readable(p.color); changed(); }));
+    tc.append(tcRow);
+    g.append(tc, el("div"));
+    g.append(
+      ctlRange("Taille du texte (0 = auto)", 0, 80, 1, "auto", ()=>p.textSize, v=>p.textSize = v),
+      ctlRange("Taille du titre (0 = auto)", 0, 80, 1, "auto", ()=>p.titleSize, v=>p.titleSize = v),
+      ctlRange("Largeur", 40, 220, 1, "pct", ()=>p.w, v=>p.w = v),
+      ctlRange("Hauteur", 40, 220, 1, "pct", ()=>p.h, v=>p.h = v),
+      ctlRange("Rotation", -180, 180, 1, "deg", ()=>p.rot, v=>p.rot = v),
+      el("div"),
+      ctlRange("Position horizontale", -400, 400, 1, "px", ()=>p.dx, v=>p.dx = v),
+      ctlRange("Position verticale", -300, 300, 1, "px", ()=>p.dy, v=>p.dy = v)
+    );
+    const acts = el("div", "btns3"); acts.style.marginTop = "10px";
+    acts.append(
+      smallBtn("⬆ Devant", ()=>{ p.z = clamp(p.z + 1, -9, 9); changed(); }),
+      smallBtn("⬇ Derrière", ()=>{ p.z = clamp(p.z - 1, -9, 9); changed(); }),
+      smallBtn("✨ Optimiser", ()=>{ optimizePetal(i); changed(true); toast("Pétale " + (i + 1) + " optimisé ✨"); }, "primary"),
+      smallBtn("⧉ Dupliquer", ()=>duplicatePetal(i)),
+      smallBtn("⌫ Vider", ()=>{ p.title = ""; p.html = ""; changed(true); })
+    );
+    det.append(g, acts);
+    card.append(head, f1, f2, det);
     host.append(card);
   });
   syncControls();
@@ -846,8 +1142,14 @@ async function removePetal(i){
 function addPetal(){
   if(state.petals.length >= MAX_PETALS) return;
   const pal = PALETTES[state.style.palette] || PALETTES.pastel;
-  state.petals.push({title:"", words:"", color:pal.colors[state.petals.length % pal.colors.length]});
+  state.petals.push(Object.assign(petalDefaults(), {color:pal.colors[state.petals.length % pal.colors.length]}));
   changed(true);
+}
+function duplicatePetal(i){
+  if(state.petals.length >= MAX_PETALS){ toast("8 pétales au maximum"); return; }
+  state.petals.splice(i + 1, 0, JSON.parse(JSON.stringify(state.petals[i])));
+  changed(true);
+  toast("Pétale " + (i + 1) + " dupliqué");
 }
 function applyPalette(k){
   const pal = PALETTES[k];
@@ -855,7 +1157,7 @@ function applyPalette(k){
   state.petals.forEach((p, i)=>p.color = pal.colors[i % pal.colors.length]);
   state.center.color = pal.center;
   state.style.border = pal.border || "#ffffff";
-  changed(true);
+  syncControls(); changed(true);
 }
 
 /* Ouvre la carte d'un pétale quand on clique dessus dans l'aperçu. */
@@ -972,8 +1274,8 @@ function exportError(e){
 function printSheet(){
   const pg = PAGES[state.page];
   const orient = pg.w > pg.h ? "landscape" : "portrait";
-  const fmt = state.page === "A3L" ? "A3" : "A4";
-  $("pageStyle").textContent = `@page{size:${fmt} ${orient};margin:0}`;
+  const fmtName = state.page === "A3L" ? "A3" : "A4";
+  $("pageStyle").textContent = `@page{size:${fmtName} ${orient};margin:0}`;
   const area = $("printArea");
   area.innerHTML = "";
   const c = cloneSheet();
@@ -1022,15 +1324,27 @@ function bind(){
       else if(inp.type === "range") v = Number(inp.value);
       else v = inp.value;
       setPath(state, inp.dataset.k, v);
-      if(inp.type === "range") syncControls();
+      if(inp.type === "range"){
+        const o = document.querySelector(`[data-o="${inp.dataset.k}"]`);
+        if(o) o.textContent = fmt(o.dataset.fmt, v);
+      }
       changed();
     });
   });
 
+  // Boutons Devant / Derrière du cœur et de la tige
+  document.querySelectorAll("[data-z]").forEach(b=>b.onclick = ()=>{
+    const obj = state[b.dataset.z];
+    obj.z = clamp(obj.z + Number(b.dataset.dir), -9, 9);
+    changed();
+  });
+  $("optCenterBtn").onclick = ()=>{ optimizeCenter(); syncControls(); changed(); toast("Cœur optimisé ✨"); };
+  $("optStemBtn").onclick = ()=>{ optimizeStem(); syncControls(); changed(); toast("Tige optimisée ✨"); };
+  $("optAllBtn").onclick = optimizeAll;
+
   document.querySelectorAll(".tab").forEach(b=>b.onclick = ()=>showTab(b.dataset.tab));
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick = ()=>setMode(b.dataset.mode));
-  document.querySelectorAll("[data-help]").forEach(b=>b.onclick = ()=>
-    modal("Aide", HELP[b.dataset.help]));
+  document.querySelectorAll("[data-help]").forEach(b=>b.onclick = ()=>modal("Aide", HELP[b.dataset.help]));
   $("themeBtn").onclick = ()=>setTheme({auto:"light", light:"dark", dark:"auto"}[prefs.theme]);
   $("undoBtn").onclick = undo;
   $("redoBtn").onclick = redo;
@@ -1067,7 +1381,8 @@ function bind(){
   document.addEventListener("keydown", e=>{
     if(!(e.ctrlKey || e.metaKey)) return;
     const k = e.key.toLowerCase();
-    const typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== "checkbox" && e.target.type !== "range";
+    const t = e.target;
+    const typing = t.isContentEditable || (/^(INPUT|TEXTAREA)$/.test(t.tagName) && t.type !== "checkbox" && t.type !== "range");
     if(k === "s"){ e.preventDefault(); saveFile(); }
     else if(k === "p"){ e.preventDefault(); printSheet(); }
     else if(!typing && k === "z" && !e.shiftKey){ e.preventDefault(); undo(); }
@@ -1094,7 +1409,10 @@ showTab(["contenu","apparence","sortie"].includes(prefs.tab) ? prefs.tab : "cont
 buildPetalCards();
 render();
 pushHistory();
-if(document.fonts) document.fonts.ready.then(render);
+if(document.fonts){
+  document.fonts.ready.then(render);
+  document.fonts.addEventListener("loadingdone", ()=>render()); // polices chargées plus tard (ex. Marelle)
+}
 </script>
 
 <!-- =========================================================

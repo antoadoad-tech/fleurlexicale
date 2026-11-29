@@ -5,10 +5,13 @@
 - `vercel.json` : seule `main` est déployée, et seulement si `index.html` change.
 
 ## Bibliothèques (CDN)
-html2canvas 1.4.1 (capture PNG/PDF), jsPDF 2.5.1 (PDF), Google Fonts Andika, OpenDyslexic (jsDelivr fontsource 5.3.0).
+html2canvas 1.4.1 (capture PNG/PDF), jsPDF 2.5.1 (PDF), Google Fonts Andika, OpenDyslexic (jsDelivr fontsource 5.3.0). Marelle et Marelle bâton servies depuis `fonts/` (licence SIL OFL dans `fonts/LICENSE-Marelle.txt`) ; nouveau rendu quand une police finit de charger (`document.fonts` « loadingdone »).
 
 ## Données
-- `state` (version `v:2`) : `title, subtitle, showHeader, showFields, center{text,color,shape,size}, petals[{title,words,color}], style{palette,shape,font,upper,align,flowerSize,spacing,textMax,border,borderWidth,shadow,numbers,underline}, stem{on,leaves,color}, page, blank{lines,count}`.
+- `state` (version `v:2`) : `title, subtitle, showHeader, showFields, fields{name,date,cls}, center{text,color,shape,size,font,textSize,dx,dy,z}, petals[{title,html,color,textColor,font,shape,align,lineHeight,textSize,titleSize,w,h,rot,dx,dy,z}], style{palette,shape,font,upper,align,lineHeight,flowerSize,spacing,textMax,border,borderWidth,shadow,hand,numbers,underline,globalX,globalY}, stem{on,color,leafColor,leafL,leafR,leafSize,width,height,curve,dx,dy,z}, page, blank{lines,count}`.
+- Réglages individuels : `""` ou `0` = « comme toute la fleur » / automatique. `w`,`h` en % de la taille automatique ; `dx`,`dy` en px de feuille ; `z` = décalage d'ordre d'affichage (tige 5+z, pétales 10+z, cœur 30+z).
+- ✨ Optimiser = remettre la géométrie (`PETAL_GEOMETRY`, taille/position du cœur, taille/position de la tige) en automatique ; ne touche jamais police, mise en forme, couleurs, formes, alignement, interligne.
+- Texte des pétales = HTML filtré par `cleanHtml()` (balises B, I, U, MARK, BR, DIV, P, UL, OL, LI, SPAN et quelques styles seulement). Migration E1 : `words` → `html`, `stem.leaves` → `leafL/leafR`.
 - `normalize()` fusionne avec `example()` : toute clé manquante reprend sa valeur par défaut (migration douce).
 - `localStorage` : `generafleur.v2` (fleur en cours), `generafleur.prefs` (mode, thème, onglet). L'ancienne clé `fleurLexicaleState` n'est pas touchée.
 - Fichier projet `.generafleur` = JSON `{app:"GénéraFleur", v:2, saved, state}`.

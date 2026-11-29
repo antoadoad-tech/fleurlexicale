@@ -29,3 +29,5 @@
 
 - ✅ **Suivi d'audience GoatCounter en place depuis le 29/11/2026** (compte outils-pe, sans cookie ni donnée personnelle) : visites sous `/fleurlexicale`, minutes d'utilisation active sous `/temps/fleurlexicale`. Les totaux seront affichés dans l'appli vitrine (gérée ailleurs).
 - 29/11/2026 : fonctions supprimées par la refonte (réglages individuels des pétales, Marelle…) → inventaire fait, A. D'ORIO choisit lesquelles reviennent (à intégrer à l'étape suivante).
+- 29/11/2026 : export PNG/PDF (html2canvas) aplatit un peu les courbes des pétales → envisager un rendu des formes en SVG, ou proposer « Imprimer → Enregistrer en PDF » (rendu exact).
+- 29/11/2026 : option « même taille de texte dans tous les pétales » (aujourd'hui chaque pétale s'ajuste seul) ; avec 7–8 pétales la fleur pourrait s'étirer en largeur (disposition en ellipse).

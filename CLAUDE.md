@@ -8,6 +8,7 @@ Faciliter la création de **fleurs lexicales** par les enseignants (cœur = mot/
 ## Décisions
 - **Support :** ordinateur.
 - **Signature :** « Outil créé par A. D'ORIO, professeur des écoles. »
+- **Polices :** Calibri, Andika, Arial, Verdana, OpenDyslexic (Marelle introuvable en ligne : à ajouter si A. D'ORIO fournit le fichier).
 - **Origine :** appli créée avec Claude Cowork, reprise avec Claude Code (itération 1 = import du code tel quel).
 - **Utilisateurs :** moi et mes collègues (cycles 1, 2, 3) → simplicité prioritaire.
 - **Usages :** projection, impression fleur complète, fleur à compléter, impression 2 fleurs par page ; contenu texte et images.

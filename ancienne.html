@@ -1,0 +1,12652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>GénéraFleur</title>
+
+<!-- =========================================================
+     BIBLIOTHÈQUES
+     ========================================================= -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+
+<style>
+
+/* =========================================================
+   POLICE MARELLE
+   ========================================================= */
+
+@font-face{
+  font-family:"Marelle";
+  src:url("https://education.fr") format("woff2");
+  font-display:swap;
+}
+
+@font-face{
+  font-family:"OpenDyslexic";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-400-normal.woff2") format("woff2"),
+      url("https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-400-normal.woff") format("woff");
+}
+
+@font-face{
+  font-family:"OpenDyslexic";
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url("https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-700-normal.woff2") format("woff2"),
+      url("https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@5.3.0/latin-700-normal.woff") format("woff");
+}
+
+
+/* =========================================================
+   VARIABLES
+   ========================================================= */
+
+:root{
+
+  --panel-width:420px;
+
+  --page-width:1122.52px;
+  --page-height:793.70px;
+
+  --workspace:#eef1f5;
+
+  --border:#d8dee7;
+
+  --text:#253043;
+
+  --muted:#687385;
+
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+}
+
+body{
+  min-height:100vh;
+
+  background:var(--workspace);
+
+  color:var(--text);
+
+  font-family:
+    Calibri,
+    Arial,
+    sans-serif;
+}
+
+button,
+input,
+textarea,
+select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+
+/* =========================================================
+   APPLICATION
+   ========================================================= */
+
+.app{
+
+  min-height:100vh;
+
+  display:grid;
+
+  grid-template-columns:
+    var(--panel-width)
+    minmax(0,1fr);
+
+  gap:18px;
+
+  padding:18px;
+
+}
+
+
+/* =========================================================
+   PANNEAU GAUCHE
+   ========================================================= */
+
+.controls{
+
+  max-height:
+    calc(100vh - 36px);
+
+  overflow:auto;
+
+  background:#fff;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:14px;
+
+  box-shadow:
+    0 5px 25px rgba(15,23,42,.07);
+
+  padding:17px;
+
+}
+
+.controls h1{
+
+  margin:
+    0 0 3px;
+
+  font-size:23px;
+
+}
+
+.app-subtitle{
+
+  margin:0;
+
+  color:#4f5d70;
+
+  font-size:14px;
+
+  font-weight:600;
+
+  line-height:1.35;
+
+}
+
+.app-credit{
+
+  margin:2px 0 8px;
+
+  color:var(--muted);
+
+  font-size:11px;
+
+  line-height:1.35;
+
+}
+
+.intro{
+
+  margin:0;
+
+  color:var(--muted);
+
+  font-size:13px;
+
+  line-height:1.45;
+
+}
+
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+
+.section{
+
+  margin-top:17px;
+
+  padding-top:15px;
+
+  border-top:
+    1px solid #e7ebf0;
+
+}
+
+.section:first-of-type{
+
+  margin-top:0;
+
+  padding-top:0;
+
+  border-top:0;
+
+}
+
+.section-title{
+
+  margin:
+    0 0 11px;
+
+  font-size:15px;
+
+}
+
+.section-help{
+
+  margin:
+    -3px 0 9px;
+
+  color:#6b7280;
+
+  font-size:10px;
+
+  line-height:1.45;
+
+}
+
+.sub{
+
+  margin:
+    12px 0 7px;
+
+  color:#526071;
+
+  font-size:11px;
+
+  font-weight:700;
+
+  text-transform:uppercase;
+
+  letter-spacing:.04em;
+
+}
+
+
+/* =========================================================
+   CHAMPS
+   ========================================================= */
+
+.field{
+
+  margin-bottom:11px;
+
+}
+
+.field:last-child{
+
+  margin-bottom:0;
+
+}
+
+label{
+
+  display:block;
+
+  margin-bottom:5px;
+
+  color:#3b4655;
+
+  font-size:12px;
+
+  font-weight:700;
+
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select{
+
+  width:100%;
+
+  min-width:0;
+
+  border:
+    1px solid #cad2dd;
+
+  border-radius:8px;
+
+  background:#fff;
+
+  color:#111827;
+
+  outline:none;
+
+}
+
+input[type="text"],
+input[type="number"],
+select{
+
+  height:38px;
+
+  padding:
+    0 9px;
+
+  font-size:13px;
+
+}
+
+textarea{
+
+  min-height:90px;
+
+  padding:9px;
+
+  resize:vertical;
+
+  line-height:1.4;
+
+  font-size:13px;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+  border-color:#768397;
+
+  box-shadow:
+    0 0 0 3px rgba(71,85,105,.1);
+
+}
+
+
+/* =========================================================
+   COULEURS
+   ========================================================= */
+
+.color{
+
+  width:56px !important;
+
+  height:38px !important;
+
+  padding:3px;
+
+  border:
+    1px solid #cad2dd;
+
+  border-radius:8px;
+
+  background:#fff;
+
+}
+
+
+/* =========================================================
+   SLIDERS
+   ========================================================= */
+
+.range-line{
+
+  display:grid;
+
+  grid-template-columns:
+    minmax(0,1fr)
+    61px;
+
+  gap:8px;
+
+  align-items:center;
+
+}
+
+input[type="range"]{
+
+  width:100%;
+
+  accent-color:#475569;
+
+  cursor:pointer;
+
+}
+
+.range-value{
+
+  min-height:28px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  border:
+    1px solid #d5dbe4;
+
+  border-radius:6px;
+
+  background:#fff;
+
+  color:#4b5563;
+
+  font-size:10px;
+
+  font-weight:700;
+
+}
+
+
+/* =========================================================
+   GRILLES
+   ========================================================= */
+
+.grid2{
+
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:8px;
+
+}
+
+.grid3{
+
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr 1fr;
+
+  gap:7px;
+
+}
+
+.btnrow{
+
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:7px;
+
+}
+
+
+/* =========================================================
+   BOUTONS
+   ========================================================= */
+
+.btn{
+
+  min-height:35px;
+
+  padding:
+    7px 8px;
+
+  border:
+    1px solid #cbd3de;
+
+  border-radius:8px;
+
+  background:#fff;
+
+  color:#334155;
+
+  font-size:11px;
+
+  font-weight:700;
+
+}
+
+.btn:hover{
+
+  background:#f5f7fa;
+
+}
+
+.btn-primary{
+
+  background:#334155;
+
+  color:#fff;
+
+  border-color:#334155;
+
+}
+
+.btn-primary:hover{
+
+  background:#1f2937;
+
+}
+
+.btn-danger{
+
+  background:#fff1f2;
+
+  color:#9f1239;
+
+  border-color:#fecdd3;
+
+}
+
+.mini{
+
+  width:28px;
+
+  height:28px;
+
+  padding:0;
+
+  border:
+    1px solid #ccd4df;
+
+  border-radius:6px;
+
+  background:#fff;
+
+  color:#374151;
+
+  font-size:11px;
+
+  font-weight:700;
+
+}
+
+.mini:hover{
+
+  background:#f3f5f7;
+
+}
+
+.mini:disabled{
+
+  opacity:.4;
+
+  cursor:not-allowed;
+
+}
+
+
+/* =========================================================
+   TOGGLES
+   ========================================================= */
+
+.toggle{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:8px;
+
+  min-height:34px;
+
+  padding:
+    7px 9px;
+
+  border:
+    1px solid #e0e5eb;
+
+  border-radius:8px;
+
+  background:#fafbfc;
+
+}
+
+.toggle label{
+
+  margin:0;
+
+  font-size:11px;
+
+}
+
+.toggle input{
+
+  width:17px;
+
+  height:17px;
+
+}
+
+
+/* =========================================================
+   EDITEUR PÉTALE
+   ========================================================= */
+
+.petal-editor{
+
+  margin-bottom:11px;
+
+  padding:11px;
+
+  border:
+    1px solid #dce2e9;
+
+  border-radius:9px;
+
+  background:#fafbfc;
+
+  scroll-margin-top:20px;
+
+  transition:
+    border-color .15s ease,
+    box-shadow .15s ease,
+    background .15s ease;
+
+}
+
+.petal-editor.selected{
+
+  border-color:#64748b;
+
+  background:#f7f9fb;
+
+  box-shadow:
+    0 0 0 3px rgba(100,116,139,.16);
+
+}
+
+.petal-head{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:8px;
+
+  margin-bottom:9px;
+
+}
+
+.petal-head strong{
+
+  font-size:12px;
+
+}
+
+.mini-actions{
+
+  display:flex;
+
+  gap:4px;
+
+  flex-wrap:wrap;
+
+}
+
+
+/* =========================================================
+   BARRE TEXTE
+   ========================================================= */
+
+.toolbar{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:4px;
+
+  margin:
+    5px 0;
+
+}
+
+.tool{
+
+  height:28px;
+
+  min-width:29px;
+
+  padding:
+    0 7px;
+
+  border:
+    1px solid #cbd3de;
+
+  border-radius:6px;
+
+  background:#fff;
+
+  font-size:10px;
+
+  font-weight:700;
+
+}
+
+.rich{
+
+  min-height:95px;
+
+  padding:9px;
+
+  border:
+    1px solid #cad2dd;
+
+  border-radius:8px;
+
+  background:#fff;
+
+  font-size:13px;
+
+  line-height:1.4;
+
+  outline:none;
+
+  white-space:pre-wrap;
+
+  overflow-wrap:anywhere;
+
+}
+
+.rich:focus{
+
+  border-color:#768397;
+
+  box-shadow:
+    0 0 0 3px rgba(71,85,105,.1);
+
+}
+
+.rich:empty::before{
+
+  content:attr(data-placeholder);
+
+  color:#9aa3af;
+
+}
+
+
+/* =========================================================
+   APERÇU
+   ========================================================= */
+
+.preview{
+
+  min-width:0;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  overflow:auto;
+
+}
+
+.topbar{
+
+  width:
+    min(100%,var(--page-width));
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin-bottom:7px;
+
+}
+
+.topbar h2{
+
+  margin:0;
+
+  font-size:16px;
+
+}
+
+.status{
+
+  color:#657184;
+
+  font-size:11px;
+
+  text-align:right;
+
+}
+
+.frame{
+
+  width:100%;
+
+  overflow:auto;
+
+  padding-bottom:8px;
+
+}
+
+
+/* =========================================================
+   SURFACE
+   ========================================================= */
+
+#flower{
+
+  position:relative;
+
+  width:var(--page-width);
+
+  height:var(--page-height);
+
+  margin:
+    0 auto;
+
+  overflow:hidden;
+
+  background:transparent;
+
+  isolation:isolate;
+
+}
+
+/* Fond visuel dédié : il ne doit jamais bloquer les clics. */
+#flower::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#fff;
+  z-index:0;
+  pointer-events:none;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header{
+
+  position:absolute;
+
+  top:20px;
+  left:28px;
+  right:28px;
+
+  z-index:40;
+
+  text-align:center;
+
+  pointer-events:none;
+
+}
+
+.header-title{
+
+  color:#263241;
+
+  font-size:27px;
+
+  font-weight:700;
+
+  line-height:1.15;
+
+}
+
+.header-sub{
+
+  margin-top:4px;
+
+  color:#657184;
+
+  font-size:14px;
+
+  line-height:1.2;
+
+}
+
+.meta{
+
+  position:absolute;
+
+  top:0;
+
+  min-width:155px;
+
+  color:#637083;
+
+  font-size:11px;
+
+  line-height:1.35;
+
+}
+
+.meta-left{
+
+  left:0;
+
+  text-align:left;
+
+}
+
+.meta-right{
+
+  right:0;
+
+  text-align:right;
+
+}
+
+
+/* =========================================================
+   TIGE
+   ========================================================= */
+
+#stemSvg{
+
+  position:absolute;
+
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  z-index:3;
+
+  /* Le SVG occupe toute la feuille : seule la zone de la tige doit
+     pouvoir intercepter un clic. */
+  pointer-events:none;
+
+}
+
+#stemPath,
+#leafLP,
+#leafRP{
+  pointer-events:none;
+}
+
+#stemHitPath{
+  pointer-events:stroke !important;
+  cursor:pointer;
+}
+
+
+/* =========================================================
+   IMAGES IMPORTEES
+   ========================================================= */
+
+.images-layer{
+  position:absolute;
+  inset:0;
+  z-index:auto;
+  pointer-events:none;
+}
+
+.imported-image{
+  position:absolute;
+  z-index:18;
+  display:block;
+  max-width:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  cursor:grab;
+  touch-action:none;
+  transform:translate(-50%,-50%);
+  transform-origin:center center;
+  border:2px solid transparent;
+  box-sizing:border-box;
+  overflow:hidden;
+  pointer-events:auto;
+}
+
+.imported-image.image-front{
+  z-index:13;
+}
+
+.imported-image.image-back{
+  z-index:11;
+}
+
+.imported-image:active{
+  cursor:grabbing;
+}
+
+.imported-image.selected{
+  border-color:#475569;
+  box-shadow:0 0 0 3px rgba(71,85,105,.18);
+}
+
+.imported-image-inner{
+  position:absolute;
+  display:block;
+  max-width:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  pointer-events:none;
+  transform-origin:0 0;
+}
+
+.image-toolbar{
+  position:absolute;
+  z-index:1200;
+  width:min(390px,calc(100% - 16px));
+  padding:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px 10px;
+  border:1px solid #cfd6e0;
+  border-radius:10px;
+  background:rgba(255,255,255,.98);
+  box-shadow:0 8px 22px rgba(15,23,42,.18);
+  box-sizing:border-box;
+  pointer-events:auto;
+}
+
+.image-toolbar-title{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  color:#273244;
+  font-size:11px;
+  font-weight:700;
+}
+
+.image-toolbar-title span{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.image-toolbar label{
+  margin-bottom:3px;
+  font-size:10px;
+}
+
+.image-toolbar .image-field{
+  min-width:0;
+}
+
+.image-toolbar input[type=range]{
+  width:100%;
+  height:20px;
+  padding:0;
+}
+
+.image-toolbar output{
+  display:block;
+  margin-top:1px;
+  color:#667184;
+  font-size:9px;
+}
+
+.image-toolbar .image-close,
+.image-toolbar .image-delete,
+.image-toolbar .image-layer{
+  min-height:28px;
+  border:1px solid #cbd3de;
+  border-radius:6px;
+  background:#fff;
+  color:#374151;
+  font-size:10px;
+  font-weight:700;
+}
+
+.image-toolbar .image-close{
+  width:28px;
+  height:28px;
+  padding:0;
+  flex:none;
+  font-size:15px;
+}
+
+.image-toolbar .image-delete{
+  border-color:#fecdd3;
+  background:#fff1f2;
+  color:#9f1239;
+}
+
+.image-toolbar .image-delete:hover{
+  background:#ffe4e6;
+}
+
+.image-toolbar .image-layer:hover,
+.image-toolbar .image-close:hover{
+  background:#f3f5f7;
+}
+
+.image-toolbar-actions{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+
+.image-toolbar-section{
+  grid-column:1 / -1;
+  margin-top:1px;
+  padding-top:7px;
+  border-top:1px solid #e5e7eb;
+  color:#526071;
+  font-size:10px;
+  font-weight:700;
+}
+
+/* =========================================================
+   NAVIGATION RAPIDE DU VOLET
+   ========================================================= */
+
+.section-jump-nav{
+  margin:0 0 9px;
+  padding:8px;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  background:#f8fafc;
+}
+
+.section-jump-nav-title{
+  margin:0 0 6px;
+  color:#526071;
+  font-size:10px;
+  font-weight:800;
+}
+
+.section-jump-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
+}
+
+.section-jump-btn{
+  min-width:0;
+  min-height:29px;
+  padding:5px 4px;
+  border:1px solid #d9e0e8;
+  border-radius:7px;
+  background:#fff;
+  color:#2f4054;
+  font-size:9px;
+  font-weight:700;
+  line-height:1.1;
+  cursor:pointer;
+}
+
+.section-jump-btn:hover{
+  background:#f1f5f9;
+}
+
+@media(max-width:520px){
+  .section-jump-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+.quick-actions{
+  position:sticky;
+  top:-17px;
+  z-index:300;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:5px;
+  margin:0 -1px 4px;
+  padding:0 1px 7px;
+  background:rgba(255,255,255,.98);
+}
+
+.quick-actions .btn{
+  min-width:0;
+  width:100%;
+  min-height:29px;
+  padding:4px 2px;
+  font-size:8px;
+  line-height:1.1;
+  white-space:normal;
+}
+
+.quick-actions .quick-icon{
+  padding:2px;
+  font-size:17px;
+  line-height:1;
+}
+
+.quick-actions .btn:disabled{
+  opacity:.42;
+  cursor:not-allowed;
+}
+
+/* =========================================================
+   COEUR
+   ========================================================= */
+
+.center{
+
+  position:absolute;
+
+  pointer-events:auto;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:18px;
+
+  text-align:center;
+
+  font-weight:700;
+
+  line-height:1.1;
+
+  z-index:25;
+
+  border:
+    4px solid rgba(255,255,255,.9);
+
+  box-shadow:
+    0 7px 20px rgba(15,23,42,.16);
+
+  user-select:none;
+
+  overflow-wrap:anywhere;
+
+  cursor:grab;
+
+  touch-action:none;
+
+}
+
+.center:active{
+
+  cursor:grabbing;
+
+}
+
+.shape-center-circle{
+
+  border-radius:50%;
+
+}
+
+.shape-center-oval{
+
+  border-radius:50%;
+
+}
+
+.shape-center-star{
+
+  clip-path:
+    polygon(
+      50% 2%,
+      61% 35%,
+      97% 35%,
+      68% 55%,
+      79% 91%,
+      50% 69%,
+      21% 91%,
+      32% 55%,
+      3% 35%,
+      39% 35%
+    );
+
+  border:0;
+
+}
+
+.shape-center-heart{
+
+  border-radius:
+    52% 52% 46% 46% /
+    45% 45% 55% 55%;
+
+  transform:
+    translate(-50%,-50%)
+    rotate(45deg)
+    scale(.82);
+
+  border:0;
+
+}
+
+.shape-center-heart::after{
+
+  content:"";
+
+  position:absolute;
+
+  width:100%;
+  height:100%;
+
+  border-radius:50%;
+
+  background:inherit;
+
+  top:-48%;
+  left:0;
+
+}
+
+.shape-center-heart::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:100%;
+  height:100%;
+
+  border-radius:50%;
+
+  background:inherit;
+
+  top:0;
+  left:-48%;
+
+}
+
+.shape-center-heart #centerSpan{
+
+  transform:rotate(-45deg);
+
+  position:relative;
+
+  z-index:5;
+
+}
+
+
+/* =========================================================
+   PETALES
+   ========================================================= */
+
+#petals{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.petal{
+
+  position:absolute;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  padding:
+    18px 16px;
+
+  text-align:center;
+
+  z-index:12;
+
+  user-select:none;
+
+  cursor:grab;
+
+  touch-action:none;
+
+  overflow:hidden;
+
+  pointer-events:auto;
+
+  border-style:solid;
+
+}
+
+.petal:active{
+
+  cursor:grabbing;
+
+}
+
+.petal.selected{
+
+  box-shadow:
+    0 0 0 4px rgba(71,85,105,.55),
+    0 7px 18px rgba(15,23,42,.16);
+
+}
+
+.shape-classic{
+
+  border-radius:
+    50% 50% 54% 54% /
+    44% 44% 56% 56%;
+
+}
+
+.shape-drop{
+
+  border-radius:
+    52% 48% 55% 45% /
+    35% 35% 65% 65%;
+
+}
+
+.shape-leaf{
+
+  border-radius:
+    78% 22% 78% 22% /
+    60% 35% 65% 40%;
+
+}
+
+.shape-oval{
+
+  border-radius:50%;
+
+}
+
+.petal-title{
+
+  margin:
+    0 0 8px;
+
+  font-weight:700;
+
+  text-decoration:underline;
+
+  text-decoration-thickness:1.5px;
+
+  text-underline-offset:2px;
+
+  line-height:1.15;
+
+}
+
+.petal-content{
+
+  line-height:1.35;
+
+  overflow-wrap:anywhere;
+
+  word-break:break-word;
+
+}
+
+.petal-content ul,
+.petal-content ol{
+
+  margin:
+    3px 0;
+
+  padding-left:
+    1.2em;
+
+}
+
+.petal-number{
+
+  position:absolute;
+
+  top:8px;
+  left:11px;
+
+  width:23px;
+  height:23px;
+
+  border-radius:50%;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  background:
+    rgba(255,255,255,.62);
+
+  color:
+    rgba(17,24,39,.72);
+
+  font-size:10px;
+
+  font-weight:700;
+
+}
+
+
+/* =========================================================
+   MODE PROJECTION
+   ========================================================= */
+
+.presentation-mode{
+
+  background:#111827;
+
+  overflow:hidden;
+
+}
+
+.presentation-mode .controls{
+
+  display:none;
+
+}
+
+.presentation-mode .app{
+
+  display:block;
+
+  padding:0;
+
+}
+
+.presentation-mode .preview{
+
+  width:100vw;
+
+  height:100vh;
+
+}
+
+.presentation-mode .topbar{
+
+  display:none;
+
+}
+
+.presentation-mode .frame{
+
+  width:100vw;
+
+  height:100vh;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  overflow:hidden;
+
+}
+
+.presentation-exit{
+
+  display:none;
+
+  position:fixed;
+
+  z-index:1000;
+
+  top:12px;
+  right:12px;
+
+}
+
+.presentation-mode .presentation-exit{
+
+  display:block;
+
+}
+
+
+/* =========================================================
+   MODAL IMPRESSION
+   ========================================================= */
+
+.modal-back{
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:900;
+
+  display:none;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:20px;
+
+  background:
+    rgba(15,23,42,.65);
+
+}
+
+.modal-back.on{
+
+  display:flex;
+
+}
+
+.modal{
+
+  width:min(1200px,96vw);
+
+  height:min(850px,94vh);
+
+  display:flex;
+
+  flex-direction:column;
+
+  background:#fff;
+
+  border-radius:12px;
+
+  overflow:hidden;
+
+}
+
+.modal-head,
+.modal-foot{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:8px;
+
+  padding:
+    10px 13px;
+
+  border-bottom:
+    1px solid #e5e7eb;
+
+}
+
+.modal-foot{
+
+  justify-content:flex-end;
+
+  border-top:
+    1px solid #e5e7eb;
+
+  border-bottom:0;
+
+}
+
+.modal-head h3{
+
+  margin:0;
+
+  font-size:14px;
+
+}
+
+.modal-body{
+
+  flex:1;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:14px;
+
+  background:#e8ebef;
+
+  overflow:auto;
+
+}
+
+.modal-body img{
+
+  max-width:100%;
+
+  max-height:100%;
+
+  object-fit:contain;
+
+  box-shadow:
+    0 5px 20px rgba(0,0,0,.18);
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width:930px){
+
+  .app{
+
+    grid-template-columns:1fr;
+
+  }
+
+  .controls{
+
+    max-height:none;
+
+  }
+
+  .preview{
+
+    align-items:flex-start;
+
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<button
+  id="presentationExit"
+  class="btn presentation-exit"
+  type="button">
+  Quitter le mode projection
+</button>
+
+
+<div class="app">
+
+
+<!-- =======================================================
+     PANNEAU
+     ======================================================= -->
+
+<aside class="controls">
+
+
+<h1>GénéraFleur</h1>
+
+
+<p class="app-subtitle">
+  Générateur de fleurs lexicales
+</p>
+
+
+<p class="app-credit">
+  Outil créé par A. D'ORIO, professeur des écoles.
+</p>
+
+
+<p class="intro">
+  Toutes les modifications sont appliquées en direct.
+</p>
+
+<div class="quick-actions">
+
+<button
+  id="fixedImageImportBtn"
+  class="btn btn-primary"
+  type="button">
+  Ajouter une image
+</button>
+
+<button
+  id="finishBtn"
+  class="btn"
+  type="button">
+  J'ai fini
+</button>
+
+<button
+  id="topBtn"
+  class="btn"
+  type="button">
+  Haut de page
+</button>
+
+<button
+  id="undoBtn"
+  class="btn quick-icon"
+  type="button"
+  title="Annuler (Ctrl+Z)"
+  aria-label="Annuler la dernière action">
+  ↶
+</button>
+
+<button
+  id="redoBtn"
+  class="btn quick-icon"
+  type="button"
+  title="Rétablir (Ctrl+Y)"
+  aria-label="Rétablir l’action annulée">
+  ↷
+</button>
+
+<button
+  id="fixedSaveBtn"
+  class="btn quick-icon"
+  type="button"
+  title="Enregistrer le projet"
+  aria-label="Aller à la sauvegarde du projet">
+  💾
+</button>
+
+<input
+  id="imageInput"
+  type="file"
+  accept="image/*"
+  multiple
+  style="display:none">
+
+</div>
+
+
+<!-- =====================================================
+     ACTIONS
+     ===================================================== -->
+
+<section class="section">
+
+<h2 class="section-title">
+  Actions
+</h2>
+
+
+<div class="btnrow">
+
+<button
+  id="newBtn"
+  class="btn"
+  type="button">
+  Nouvelle fleur vide
+</button>
+
+<button
+  id="resetBtn"
+  class="btn btn-danger"
+  type="button">
+  Réinitialiser tous les réglages
+</button>
+
+</div>
+
+
+<div
+  class="btnrow"
+  style="margin-top:7px">
+
+<button
+  id="autoBtn"
+  class="btn btn-primary"
+  type="button">
+  Réorganiser automatiquement
+</button>
+
+
+<button
+  id="optBtn"
+  class="btn"
+  type="button">
+  Optimiser l'espace
+</button>
+
+</div>
+
+
+<div
+  class="btnrow"
+  style="margin-top:7px">
+
+<button
+  id="presentBtn"
+  class="btn"
+  type="button">
+  Mode projection
+</button>
+
+
+<button
+  id="printBtn"
+  class="btn"
+  type="button">
+  Aperçu avant impression
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     DEPLACEMENT GLOBAL
+     ===================================================== -->
+
+<section class="section">
+
+<h2 class="section-title">
+  Déplacement global de la fleur
+</h2>
+
+
+<div class="grid2">
+
+<div class="field">
+
+<label>
+  Horizontal
+</label>
+
+<div class="range-line">
+
+<input
+  id="globalX"
+  type="range"
+  min="-300"
+  max="300"
+  value="0">
+
+<output
+  id="globalXOut"
+  class="range-value">
+  0 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Vertical
+</label>
+
+<div class="range-line">
+
+<input
+  id="globalY"
+  type="range"
+  min="-250"
+  max="250"
+  value="0">
+
+<output
+  id="globalYOut"
+  class="range-value">
+  0 px
+</output>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     NAVIGATION RAPIDE
+     ===================================================== -->
+
+<section class="section-jump-nav" aria-label="Navigation rapide">
+
+<p class="section-jump-nav-title">
+  Aller directement à une partie
+</p>
+
+<div class="section-jump-grid">
+
+<button class="section-jump-btn" type="button" data-jump-target="organizationSection">Organisation</button>
+<button class="section-jump-btn" type="button" data-jump-target="pageSection">Page et texte</button>
+<button class="section-jump-btn" type="button" data-jump-target="headerSection">Titre et fiche</button>
+<button class="section-jump-btn" type="button" data-jump-target="styleSection">Style</button>
+<button class="section-jump-btn" type="button" data-jump-target="paletteSection">Palette</button>
+<button class="section-jump-btn" type="button" data-jump-target="blankSection">Fleur à compléter</button>
+<button class="section-jump-btn" type="button" data-jump-target="exportSection">Exporter</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     COEUR
+     ===================================================== -->
+
+<section class="section" id="centerSection">
+
+<h2 class="section-title">
+  Thème central
+</h2>
+
+
+<div class="field">
+
+<label>
+  Texte
+</label>
+
+<input
+  id="centerText"
+  type="text"
+  value="Le voyage">
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Police du cœur
+</label>
+
+<select id="centerFontFamily">
+
+<option value="Calibri">
+  Calibri
+</option>
+
+<option value="Calibri Light">
+  Calibri Light
+</option>
+
+<option value="Verdana">
+  Verdana
+</option>
+
+<option value="Marelle">
+  Marelle
+</option>
+
+<option value="OpenDyslexic">
+  OpenDyslexic
+</option>
+
+</select>
+
+</div>
+
+
+<div class="grid2">
+
+<div class="field">
+
+<label>
+  Couleur
+</label>
+
+<input
+  id="centerColor"
+  class="color"
+  type="color"
+  value="#FFD966">
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Forme
+</label>
+
+<select id="centerShape">
+
+<option value="circle">
+  Cercle
+</option>
+
+<option value="heart">
+  Cœur
+</option>
+
+<option value="oval">
+  Ovale
+</option>
+
+<option value="star">
+  Étoile
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Taille du texte
+</label>
+
+<div class="range-line">
+
+<input
+  id="centerFont"
+  type="range"
+  min="14"
+  max="54"
+  value="26">
+
+<output
+  id="centerFontOut"
+  class="range-value">
+  26 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Taille du cœur
+</label>
+
+<div class="range-line">
+
+<input
+  id="centerSize"
+  type="range"
+  min="120"
+  max="280"
+  value="190">
+
+<output
+  id="centerSizeOut"
+  class="range-value">
+  190 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="sub">
+  Déplacement du cœur
+</div>
+
+
+<div class="grid2">
+
+<div class="field">
+
+<label>
+  Horizontal
+</label>
+
+<div class="range-line">
+
+<input
+  id="centerX"
+  type="range"
+  min="-450"
+  max="450"
+  value="0">
+
+<output
+  id="centerXOut"
+  class="range-value">
+  0 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Vertical
+</label>
+
+<div class="range-line">
+
+<input
+  id="centerY"
+  type="range"
+  min="-350"
+  max="350"
+  value="-10">
+
+<output
+  id="centerYOut"
+  class="range-value">
+  -10 px
+</output>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="sub">
+  Ordre d'affichage
+</div>
+
+<div class="btnrow">
+
+<button
+  id="centerForwardBtn"
+  class="btn"
+  type="button">
+  Avancer
+</button>
+
+<button
+  id="centerBackBtn"
+  class="btn"
+  type="button">
+  Reculer
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ORGANISATION
+     ===================================================== -->
+
+<section class="section" id="organizationSection">
+
+<h2 class="section-title">
+  Organisation
+</h2>
+
+
+<div class="grid2">
+
+<div class="field">
+
+<label>
+  Nombre de pétales
+</label>
+
+<select id="count">
+
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option selected>6</option>
+<option>7</option>
+<option>8</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Disposition
+</label>
+
+<select id="mode">
+
+<option value="auto">
+  Automatique
+</option>
+
+<option value="free">
+  Libre
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Proximité des pétales
+</label>
+
+<div class="range-line">
+
+<input
+  id="radius"
+  type="range"
+  min="145"
+  max="320"
+  value="195">
+
+<output
+  id="radiusOut"
+  class="range-value">
+  195 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Taille globale
+</label>
+
+<div class="range-line">
+
+<input
+  id="scale"
+  type="range"
+  min="70"
+  max="125"
+  value="100">
+
+<output
+  id="scaleOut"
+  class="range-value">
+  100 %
+</output>
+
+</div>
+
+</div>
+
+
+</section>
+
+
+<!-- =====================================================
+     PAGE
+     ===================================================== -->
+
+<section class="section" id="pageSection">
+
+<h2 class="section-title">
+  Page et texte
+</h2>
+
+
+<div class="grid2">
+
+<div class="field">
+
+<label>
+  Format
+</label>
+
+<select id="page">
+
+<option value="A4L">
+  A4 paysage
+</option>
+
+<option value="A4P">
+  A4 portrait
+</option>
+
+<option value="A3L">
+  A3 paysage
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Police de toute la fleur
+</label>
+
+<select id="font"
+  title="Cette police sera appliquée au cœur et à tous les pétales.">
+
+<option>
+  Calibri
+</option>
+
+<option>
+  Calibri Light
+</option>
+
+<option>
+  Verdana
+</option>
+
+<option>
+  Marelle
+</option>
+
+<option>
+  OpenDyslexic
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="grid2">
+
+<div class="field">
+
+<label>
+  Alignement
+</label>
+
+<select id="align">
+
+<option value="left">
+  Gauche
+</option>
+
+<option value="center" selected>
+  Centre
+</option>
+
+<option value="right">
+  Droite
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Interligne
+</label>
+
+<div class="range-line">
+
+<input
+  id="line"
+  type="range"
+  min="1.1"
+  max="1.8"
+  step="0.05"
+  value="1.35">
+
+<output
+  id="lineOut"
+  class="range-value">
+  1.35
+</output>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     TITRE
+     ===================================================== -->
+
+<section class="section" id="headerSection">
+
+<h2 class="section-title">
+  Titre et fiche
+</h2>
+
+
+<div class="toggle">
+
+<label for="headerOn">
+  Afficher le titre
+</label>
+
+<input
+  id="headerOn"
+  type="checkbox"
+  checked>
+
+</div>
+
+
+<div
+  class="field"
+  style="margin-top:9px">
+
+<label>
+  Titre
+</label>
+
+<input
+  id="headerTitle"
+  type="text"
+  value="Le champ lexical du voyage">
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Sous-titre
+</label>
+
+<input
+  id="headerSub"
+  type="text">
+
+</div>
+
+
+<div class="grid3">
+
+<div class="field">
+
+<label>
+  Prénom
+</label>
+
+<input
+  id="name"
+  type="text">
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Date
+</label>
+
+<input
+  id="date"
+  type="text">
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Classe
+</label>
+
+<input
+  id="className"
+  type="text">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     STYLE
+     ===================================================== -->
+
+<section class="section advanced" id="styleSection">
+
+<h2 class="section-title">
+  Style
+</h2>
+
+
+<div class="grid2">
+
+<div class="field">
+
+<label>
+  Forme par défaut
+</label>
+
+<select id="defaultShape">
+
+<option value="classic">
+  Pétale classique
+</option>
+
+<option value="drop">
+  Goutte
+</option>
+
+<option value="leaf">
+  Feuille
+</option>
+
+<option value="oval">
+  Ovale
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Couleur contour
+</label>
+
+<input
+  id="borderColor"
+  class="color"
+  type="color"
+  value="#FFFFFF">
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Épaisseur du contour
+</label>
+
+<div class="range-line">
+
+<input
+  id="borderWidth"
+  type="range"
+  min="0"
+  max="8"
+  value="3">
+
+<output
+  id="borderWidthOut"
+  class="range-value">
+  3 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="toggle">
+
+<label for="shadow">
+  Ombre
+</label>
+
+<input
+  id="shadow"
+  type="checkbox"
+  checked>
+
+</div>
+
+
+<div
+  class="toggle"
+  style="margin-top:6px">
+
+<label for="hand">
+  Aspect légèrement dessiné
+</label>
+
+<input
+  id="hand"
+  type="checkbox">
+
+</div>
+
+
+<div
+  class="toggle"
+  style="margin-top:6px">
+
+<label for="numbers">
+  Numéroter les pétales
+</label>
+
+<input
+  id="numbers"
+  type="checkbox">
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     TIGE
+     ===================================================== -->
+
+<section class="section advanced" id="stemSection">
+
+<h2 class="section-title">
+  Tige et feuilles
+</h2>
+
+
+<div class="toggle">
+
+<label for="stemOn">
+  Afficher la tige
+</label>
+
+<input
+  id="stemOn"
+  type="checkbox"
+  checked>
+
+</div>
+
+
+<div
+  class="field"
+  style="margin-top:9px">
+
+<label>
+  Hauteur de la tige
+</label>
+
+<div class="range-line">
+
+<input
+  id="stemH"
+  type="range"
+  min="70"
+  max="380"
+  value="190">
+
+<output
+  id="stemHOut"
+  class="range-value">
+  190 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Largeur de la tige
+</label>
+
+<div class="range-line">
+
+<input
+  id="stemW"
+  type="range"
+  min="4"
+  max="28"
+  value="14">
+
+<output
+  id="stemWOut"
+  class="range-value">
+  14 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="grid2">
+
+<div class="field">
+
+<label>
+  Couleur
+</label>
+
+<input
+  id="stemColor"
+  class="color"
+  type="color"
+  value="#5F8F57">
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Courbure
+</label>
+
+<select id="stemCurve">
+
+<option value="0">
+  Droite
+</option>
+
+<option value="-1">
+  Courbée à gauche
+</option>
+
+<option value="1">
+  Courbée à droite
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="sub">
+  Position de la tige
+</div>
+
+
+<div class="grid2">
+
+<div class="field">
+
+<label>
+  Horizontal
+</label>
+
+<div class="range-line">
+
+<input
+  id="stemX"
+  type="range"
+  min="-400"
+  max="400"
+  value="0">
+
+<output
+  id="stemXOut"
+  class="range-value">
+  0 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Vertical
+</label>
+
+<div class="range-line">
+
+<input
+  id="stemY"
+  type="range"
+  min="-300"
+  max="300"
+  value="95">
+
+<output
+  id="stemYOut"
+  class="range-value">
+  95 px
+</output>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="grid2">
+
+<div class="toggle">
+
+<label for="leafL">
+  Feuille gauche
+</label>
+
+<input
+  id="leafL"
+  type="checkbox"
+  checked>
+
+</div>
+
+
+<div class="toggle">
+
+<label for="leafR">
+  Feuille droite
+</label>
+
+<input
+  id="leafR"
+  type="checkbox"
+  checked>
+
+</div>
+
+</div>
+
+
+<div
+  class="field"
+  style="margin-top:8px">
+
+<label>
+  Taille des feuilles
+</label>
+
+<div class="range-line">
+
+<input
+  id="leafSize"
+  type="range"
+  min="45"
+  max="150"
+  value="90">
+
+<output
+  id="leafSizeOut"
+  class="range-value">
+  90 px
+</output>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+  Couleur des feuilles
+</label>
+
+<input
+  id="leafColor"
+  class="color"
+  type="color"
+  value="#6F9E62">
+
+</div>
+
+
+<div class="sub">
+  Ordre d'affichage
+</div>
+
+<div class="btnrow">
+
+<button
+  id="stemForwardBtn"
+  class="btn"
+  type="button">
+  Avancer
+</button>
+
+<button
+  id="stemBackBtn"
+  class="btn"
+  type="button">
+  Reculer
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PALETTE
+     ===================================================== -->
+
+<section class="section advanced" id="paletteSection">
+
+<h2 class="section-title">
+  Palette
+</h2>
+
+
+<div class="grid2">
+
+<select id="palette">
+
+<option value="pastel">
+  Pastel
+</option>
+
+<option value="ocean">
+  Océan
+</option>
+
+<option value="forest">
+  Nature
+</option>
+
+<option value="sun">
+  Soleil
+</option>
+
+<option value="bright">
+  Vives
+</option>
+
+<option value="mono">
+  Monochrome
+</option>
+
+</select>
+
+
+<button
+  id="applyPalette"
+  class="btn"
+  type="button">
+  Appliquer
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FLEUR A COMPLETER
+     ===================================================== -->
+
+<section class="section" id="blankSection">
+
+<h2 class="section-title">
+  Fleur à compléter
+</h2>
+
+
+<div class="toggle">
+
+<label for="blank">
+  Lignes dans les pétales vides
+</label>
+
+<input
+  id="blank"
+  type="checkbox">
+
+</div>
+
+
+<div
+  class="field"
+  style="margin-top:8px">
+
+<label>
+  Nombre de lignes
+</label>
+
+<div class="range-line">
+
+<input
+  id="blankCount"
+  type="range"
+  min="2"
+  max="8"
+  value="4">
+
+<output
+  id="blankCountOut"
+  class="range-value">
+  4
+</output>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     SAUVEGARDE
+     ===================================================== -->
+
+<section class="section advanced">
+
+<h2 class="section-title">
+  Sauvegarde
+</h2>
+
+<p class="section-help">
+  Enregistrez votre fleur comme un fichier projet GénéraFleur pour la retrouver et la modifier plus tard. Le fichier se rouvre depuis « Ouvrir un projet » ; il n’est pas nécessaire de l’ouvrir directement sur l’ordinateur.
+</p>
+
+
+<div class="btnrow">
+
+<button
+  id="saveBtn"
+  class="btn"
+  type="button">
+  Enregistrer le projet
+</button>
+
+
+<button
+  id="loadBtn"
+  class="btn"
+  type="button">
+  Ouvrir un projet
+</button>
+
+</div>
+
+
+<input
+  id="fileInput"
+  type="file"
+  accept=".generafleur,.json,application/json,application/octet-stream,text/plain"
+  hidden>
+
+
+<div
+  class="toggle"
+  style="margin-top:7px">
+
+<label for="autosave">
+  Sauvegarde automatique
+</label>
+
+<input
+  id="autosave"
+  type="checkbox"
+  checked>
+
+</div>
+
+
+<div
+  id="saveState"
+  style="
+    margin-top:6px;
+    color:#707b8b;
+    font-size:10px;
+  ">
+  Prêt
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PETALES
+     ===================================================== -->
+
+<section class="section">
+
+<h2 class="section-title">
+  Pétales
+</h2>
+
+
+<div id="editors"></div>
+
+</section>
+
+
+<!-- =====================================================
+     EXPORT
+     ===================================================== -->
+
+<section id="exportSection" class="section">
+
+<h2 class="section-title">
+  Export
+</h2>
+
+
+<div class="btnrow">
+
+<button
+  id="pdfBtn"
+  class="btn btn-primary"
+  type="button">
+  Exporter en PDF
+</button>
+
+
+<button
+  id="pngBtn"
+  class="btn"
+  type="button">
+  Exporter en PNG
+</button>
+
+</div>
+
+
+<button
+  id="centerAllBtn"
+  class="btn"
+  type="button"
+  style="width:100%;margin-top:7px;">
+  Tout centrer sur la feuille
+</button>
+
+
+<div
+  class="btnrow"
+  style="margin-top:7px">
+
+<button
+  id="jpgBtn"
+  class="btn"
+  type="button">
+  Exporter en JPG
+</button>
+
+
+<button
+  id="svgBtn"
+  class="btn"
+  type="button">
+  Exporter en SVG
+</button>
+
+</div>
+
+
+<div
+  style="
+    margin-top:7px;
+    color:#6b7280;
+    font-size:10px;
+    line-height:1.4;
+  ">
+
+  Le PDF et les images reprennent la fleur finale,
+  avec ses couleurs et son contenu.
+
+</div>
+
+</section>
+
+
+</aside>
+
+
+<!-- =======================================================
+     APERCU
+     ======================================================= -->
+
+<main class="preview">
+
+
+<div class="topbar">
+
+<h2>
+  Aperçu final
+</h2>
+
+
+<div
+  id="status"
+  class="status">
+  Cliquez sur un pétale pour afficher ses réglages.
+</div>
+
+</div>
+
+
+<div class="frame">
+
+
+<div id="flower">
+
+
+<!-- HEADER -->
+
+<div
+  id="header"
+  class="header">
+
+<div
+  id="metaLeft"
+  class="meta meta-left">
+</div>
+
+
+<div
+  id="headerTitle"
+  class="header-title">
+</div>
+
+
+<div
+  id="headerSub"
+  class="header-sub">
+</div>
+
+
+<div
+  id="metaRight"
+  class="meta meta-right">
+</div>
+
+</div>
+
+
+<!-- TIGE -->
+
+<svg
+  id="stemSvg"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1122.52 793.70"
+  preserveAspectRatio="none">
+
+<path
+  id="stemPath"
+  fill="none"
+  stroke-linecap="round">
+</path>
+
+<path
+  id="stemHitPath"
+  fill="none"
+  stroke="#000000"
+  stroke-opacity="0"
+  stroke-linecap="round"
+  pointer-events="stroke">
+</path>
+
+
+<path
+  id="leafLP"
+  fill="none">
+</path>
+
+
+<path
+  id="leafRP"
+  fill="none">
+</path>
+
+</svg>
+
+
+<!-- PETALES -->
+
+<div id="petals"></div>
+
+
+<!-- IMAGES -->
+
+<div id="images" class="images-layer"></div>
+
+
+<!-- COEUR -->
+
+<div
+  id="center"
+  class="center shape-center-circle">
+
+<span id="centerSpan"></span>
+
+</div>
+
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+
+<!-- =========================================================
+     MODAL
+     ========================================================= -->
+
+<div
+  id="modal"
+  class="modal-back">
+
+<div class="modal">
+
+
+<div class="modal-head">
+
+<h3>
+  Aperçu avant impression
+</h3>
+
+
+<button
+  id="closeModal"
+  class="btn"
+  type="button">
+  Fermer
+</button>
+
+</div>
+
+
+<div class="modal-body">
+
+<img
+  id="modalImg"
+  alt="Aperçu de la fleur">
+
+</div>
+
+
+<div class="modal-foot">
+
+<button
+  id="printNow"
+  class="btn btn-primary"
+  type="button">
+  Imprimer
+</button>
+
+
+<button
+  id="closeModal2"
+  class="btn"
+  type="button">
+  Fermer
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   FORMATS
+   ========================================================= */
+
+const PAGES = {
+
+  A4L:{
+    w:1122.52,
+    h:793.70,
+    mmW:297,
+    mmH:210,
+    orientation:"landscape"
+  },
+
+  A4P:{
+    w:793.70,
+    h:1122.52,
+    mmW:210,
+    mmH:297,
+    orientation:"portrait"
+  },
+
+  A3L:{
+    w:1587.40,
+    h:1122.52,
+    mmW:420,
+    mmH:297,
+    orientation:"landscape"
+  }
+
+};
+
+
+/* =========================================================
+   PALETTES
+   ========================================================= */
+
+const PALETTES = {
+
+  pastel:[
+    "#A4C2F4",
+    "#B6D7A8",
+    "#F9CB9C",
+    "#D5A6BD",
+    "#FFE599",
+    "#C9DAF8",
+    "#D9EAD3",
+    "#F4CCCC"
+  ],
+
+  ocean:[
+    "#A4C2F4",
+    "#76A5AF",
+    "#6FA8DC",
+    "#9FC5E8",
+    "#CFE2F3",
+    "#B7DEE8",
+    "#D0E0E3",
+    "#C9DAF8"
+  ],
+
+  forest:[
+    "#B6D7A8",
+    "#93C47D",
+    "#A9D18E",
+    "#D9EAD3",
+    "#C6E0B4",
+    "#A8C98B",
+    "#DDEBF7",
+    "#E2F0D9"
+  ],
+
+  sun:[
+    "#FFD966",
+    "#F6B26B",
+    "#F9CB9C",
+    "#FFE599",
+    "#FCE5CD",
+    "#F4CCCC",
+    "#EA9999",
+    "#F9D976"
+  ],
+
+  bright:[
+    "#6FA8DC",
+    "#93C47D",
+    "#F1C232",
+    "#E69138",
+    "#CC4125",
+    "#A64D79",
+    "#674EA7",
+    "#3D85C6"
+  ],
+
+  mono:[
+    "#E5E7EB",
+    "#D1D5DB",
+    "#CBD5E1",
+    "#C7CDD6",
+    "#BFC7D2",
+    "#D8DEE7",
+    "#BBC4D0",
+    "#E2E5EA"
+  ]
+
+};
+
+
+/* =========================================================
+   OUTILS
+   ========================================================= */
+
+function $(id){
+
+  return document.getElementById(id);
+
+}
+
+
+function copy(value){
+
+  return JSON.parse(
+    JSON.stringify(value)
+  );
+
+}
+
+
+function clamp(
+  value,
+  min,
+  max
+){
+
+  return Math.min(
+    Math.max(
+      value,
+      min
+    ),
+    max
+  );
+
+}
+
+
+function safeName(
+  value
+){
+
+  return String(
+    value ||
+    "generafleur"
+  )
+  .normalize("NFD")
+  .replace(
+    /[\u0300-\u036f]/g,
+    ""
+  )
+  .replace(
+    /[^a-zA-Z0-9_-]+/g,
+    "-"
+  )
+  .replace(
+    /-+/g,
+    "-"
+  )
+  .replace(
+    /^-|-$/g,
+    ""
+  )
+  ||
+  "generafleur";
+
+}
+
+
+function fontStack(
+  font
+){
+
+  switch(font){
+
+    case "Calibri Light":
+
+      return '"Calibri Light", Calibri, Arial, sans-serif';
+
+
+    case "Verdana":
+
+      return "Verdana, Arial, sans-serif";
+
+
+    case "Marelle":
+
+      return '"Marelle", "Comic Sans MS", Calibri, Arial, sans-serif';
+
+
+    case "OpenDyslexic":
+
+      return '"OpenDyslexic", Arial, sans-serif';
+
+
+    default:
+
+      return "Calibri, Arial, sans-serif";
+
+  }
+
+}
+
+
+function readableColor(
+  hex
+){
+
+  if(
+    !/^#[0-9a-fA-F]{6}$/.test(
+      hex || ""
+    )
+  ){
+
+    return "#111827";
+
+  }
+
+
+  const r =
+    parseInt(
+      hex.slice(1,3),
+      16
+    );
+
+
+  const g =
+    parseInt(
+      hex.slice(3,5),
+      16
+    );
+
+
+  const b =
+    parseInt(
+      hex.slice(5,7),
+      16
+    );
+
+
+  const l =
+    (
+      .299*r +
+      .587*g +
+      .114*b
+    ) / 255;
+
+
+  return l < .57
+    ? "#ffffff"
+    : "#111827";
+
+}
+
+
+function sanitizeHtml(
+  html
+){
+
+  const parser =
+    new DOMParser();
+
+
+  const doc =
+    parser.parseFromString(
+      `<div>${html || ""}</div>`,
+      "text/html"
+    );
+
+
+  const root =
+    doc.body.firstElementChild;
+
+
+  const allowed =
+    new Set([
+      "B",
+      "STRONG",
+      "I",
+      "EM",
+      "U",
+      "BR",
+      "UL",
+      "OL",
+      "LI",
+      "MARK",
+      "SPAN",
+      "DIV",
+      "P"
+    ]);
+
+
+  Array.from(
+    root.querySelectorAll("*")
+  ).forEach(
+    element => {
+
+      if(
+        !allowed.has(
+          element.tagName
+        )
+      ){
+
+        element.replaceWith(
+          ...Array.from(
+            element.childNodes
+          )
+        );
+
+        return;
+
+      }
+
+
+      Array.from(
+        element.attributes
+      ).forEach(
+        attribute => {
+
+          if(
+            attribute.name !==
+            "style"
+          ){
+
+            element.removeAttribute(
+              attribute.name
+            );
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+  return root.innerHTML;
+
+}
+
+
+function waitFrames(){
+
+  return new Promise(
+    resolve => {
+
+      requestAnimationFrame(
+        () => {
+
+          requestAnimationFrame(
+            resolve
+          );
+
+        }
+      );
+
+    }
+  );
+
+}
+
+
+async function waitFonts(){
+
+  try{
+
+    if(
+      document.fonts &&
+      document.fonts.ready
+    ){
+
+      await document.fonts.ready;
+
+    }
+
+  }
+  catch(error){
+
+    console.warn(
+      "Polices :",
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   ETAT PAR DEFAUT
+   ========================================================= */
+
+function defaultPetals(){
+
+  return [
+
+    {
+      title:"Lieux",
+      color:"#9FC5E8",
+      contentHtml:
+        "ville<br>campagne<br>mer<br>montagne",
+      font:16,
+      titleFont:19,
+      w:210,
+      h:155,
+      lockH:false,
+      x:0,
+      y:0,
+      freeX:-20,
+      freeY:-155,
+      rot:0,
+      shape:"classic",
+      textColor:"auto",
+      align:"center",
+      line:1.35
+    },
+
+
+    {
+      title:"Transports",
+      color:"#B6D7A8",
+      contentHtml:
+        "train<br>avion<br>bateau<br>vélo",
+      font:16,
+      titleFont:19,
+      w:215,
+      h:155,
+      lockH:false,
+      x:0,
+      y:0,
+      freeX:160,
+      freeY:-75,
+      rot:4,
+      shape:"drop",
+      textColor:"auto",
+      align:"center",
+      line:1.35
+    },
+
+
+    {
+      title:"Actions",
+      color:"#F9CB9C",
+      contentHtml:
+        "partir<br>visiter<br>explorer<br>marcher",
+      font:16,
+      titleFont:19,
+      w:205,
+      h:155,
+      lockH:false,
+      x:0,
+      y:0,
+      freeX:165,
+      freeY:85,
+      rot:358,
+      shape:"classic",
+      textColor:"auto",
+      align:"center",
+      line:1.35
+    },
+
+
+    {
+      title:"Objets",
+      color:"#D5A6BD",
+      contentHtml:
+        "valise<br>carte<br>passeport<br>appareil photo",
+      font:16,
+      titleFont:19,
+      w:215,
+      h:165,
+      lockH:false,
+      x:0,
+      y:0,
+      freeX:0,
+      freeY:175,
+      rot:2,
+      shape:"drop",
+      textColor:"auto",
+      align:"center",
+      line:1.35
+    },
+
+
+    {
+      title:"Émotions",
+      color:"#FFE599",
+      contentHtml:
+        "joie<br>curiosité<br>surprise<br>impatience",
+      font:16,
+      titleFont:19,
+      w:205,
+      h:155,
+      lockH:false,
+      x:0,
+      y:0,
+      freeX:-165,
+      freeY:85,
+      rot:356,
+      shape:"classic",
+      textColor:"auto",
+      align:"center",
+      line:1.35
+    },
+
+
+    {
+      title:"Personnes",
+      color:"#A4C2F4",
+      contentHtml:
+        "touriste<br>guide<br>voyageur<br>aventurier",
+      font:16,
+      titleFont:19,
+      w:210,
+      h:155,
+      lockH:false,
+      x:0,
+      y:0,
+      freeX:-165,
+      freeY:-80,
+      rot:3,
+      shape:"leaf",
+      textColor:"auto",
+      align:"center",
+      line:1.35
+    }
+
+  ];
+
+}
+
+
+const DEFAULT = {
+
+  page:{
+    key:"A4L",
+    bg:"#FFFFFF",
+    pattern:"plain",
+    whiteExport:true
+  },
+
+
+  center:{
+    text:"Le voyage",
+    color:"#FFD966",
+    shape:"circle",
+    fontFamily:"Calibri",
+    font:26,
+    size:190,
+    x:0,
+    y:-10
+  },
+
+
+  font:"Calibri",
+
+
+  composition:{
+    mode:"auto",
+    radius:195,
+    scale:1,
+    globalX:0,
+    globalY:0,
+    centerOffsetX:0,
+    centerOffsetY:0
+  },
+
+
+  header:{
+    on:true,
+    title:"Le champ lexical du voyage",
+    sub:"",
+    name:"",
+    date:"",
+    className:""
+  },
+
+
+  style:{
+    defaultShape:"classic",
+    borderColor:"#FFFFFF",
+    borderWidth:3,
+    shadow:true,
+    hand:false,
+    numbers:false
+  },
+
+
+  decor:{
+    stem:true,
+    stemH:190,
+    stemW:14,
+    stemColor:"#5F8F57",
+    curve:0,
+
+    /*
+      IMPORTANT :
+      la tige possède maintenant sa propre position.
+    */
+
+    x:0,
+    y:95,
+
+    leafL:true,
+    leafR:true,
+    leafSize:90,
+    leafColor:"#6F9E62"
+  },
+
+
+  blank:{
+    enabled:false,
+    count:4
+  },
+
+
+  images:[],
+
+
+  layerOrder:[],
+
+
+  mode:"teacher",
+
+  autosave:true,
+
+  petals:
+    defaultPetals()
+
+};
+
+
+let state =
+  copy(
+    DEFAULT
+  );
+
+
+let selectedPetal =
+  0;
+
+
+let selectedImageId =
+  null;
+
+
+let imageIdCounter =
+  0;
+
+
+let drag =
+  null;
+
+
+let modalCanvas =
+  null;
+
+
+let saveTimer =
+  null;
+
+
+/* =========================================================
+   ANNULER / RETABLIR / COPIER-COLLER
+   ========================================================= */
+
+let copiedImage =
+  null;
+
+let undoStack =
+  [];
+
+let redoStack =
+  [];
+
+let historyTimer =
+  null;
+
+let historyReady =
+  false;
+
+let historyRestoring =
+  false;
+
+const HISTORY_LIMIT =
+  40;
+
+
+function historySnapshot(){
+
+  readControls();
+  syncEditors();
+
+  return copy(state);
+
+}
+
+
+function snapshotsEqual(a,b){
+
+  try{
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
+  catch(error){
+    return false;
+  }
+
+}
+
+
+function updateHistoryButtons(){
+
+  const undo = $("undoBtn");
+  const redo = $("redoBtn");
+
+  if(undo){
+    undo.disabled = !historyReady || undoStack.length <= 1;
+  }
+
+  if(redo){
+    redo.disabled = !historyReady || redoStack.length === 0;
+  }
+
+}
+
+
+function commitHistory(){
+
+  if(!historyReady || historyRestoring){
+    return;
+  }
+
+  const snapshot = historySnapshot();
+  const last = undoStack[undoStack.length-1];
+
+  if(last && snapshotsEqual(last,snapshot)){
+    updateHistoryButtons();
+    return;
+  }
+
+  undoStack.push(snapshot);
+
+  if(undoStack.length > HISTORY_LIMIT){
+    undoStack.shift();
+  }
+
+  redoStack = [];
+  updateHistoryButtons();
+
+}
+
+
+function scheduleHistoryCommit(){
+
+  if(!historyReady || historyRestoring){
+    return;
+  }
+
+  clearTimeout(historyTimer);
+
+  historyTimer =
+    setTimeout(() => {
+      commitHistory();
+    },350);
+
+}
+
+
+function flushHistoryCommit(){
+
+  if(!historyReady || historyRestoring){
+    return;
+  }
+
+  clearTimeout(historyTimer);
+  historyTimer = null;
+  commitHistory();
+
+}
+
+
+function initHistory(){
+
+  clearTimeout(historyTimer);
+  historyTimer = null;
+
+  try{
+    const snapshot = historySnapshot();
+    undoStack = [snapshot];
+    redoStack = [];
+    historyReady = true;
+    updateHistoryButtons();
+  }
+  catch(error){
+    console.warn("Historique indisponible :",error);
+    undoStack = [];
+    redoStack = [];
+    historyReady = false;
+    updateHistoryButtons();
+  }
+
+}
+
+
+function restoreHistorySnapshot(snapshot){
+
+  if(!snapshot){
+    return;
+  }
+
+  historyRestoring = true;
+
+  try{
+    state = normalizeState(copy(snapshot));
+    selectedPetal = clamp(selectedPetal,0,state.petals.length-1);
+    selectedImageId =
+      imageById(selectedImageId)
+        ? selectedImageId
+        : null;
+
+    writeControls();
+    buildEditors();
+    render();
+  }
+  finally{
+    historyRestoring = false;
+    updateHistoryButtons();
+  }
+
+}
+
+
+function undoAction(){
+
+  if(!historyReady){
+    return;
+  }
+
+  flushHistoryCommit();
+
+  if(undoStack.length <= 1){
+    updateHistoryButtons();
+    return;
+  }
+
+  const current = undoStack.pop();
+  redoStack.push(current);
+
+  restoreHistorySnapshot(undoStack[undoStack.length-1]);
+
+  $("status").textContent = "Action annulée.";
+  queueSave();
+
+}
+
+
+function redoAction(){
+
+  if(!historyReady){
+    return;
+  }
+
+  flushHistoryCommit();
+
+  if(!redoStack.length){
+    updateHistoryButtons();
+    return;
+  }
+
+  const snapshot = redoStack.pop();
+  undoStack.push(copy(snapshot));
+
+  restoreHistorySnapshot(snapshot);
+
+  $("status").textContent = "Action rétablie.";
+  queueSave();
+
+}
+
+
+function isEditableTarget(target){
+
+  if(!target || !(target instanceof Element)){
+    return false;
+  }
+
+  return Boolean(
+    target.closest(
+      'textarea, input[type="text"], [contenteditable="true"]'
+    )
+  );
+
+}
+
+
+function duplicateImageFromData(source,preferredSourceId=null){
+
+  if(!source || !source.src){
+    return null;
+  }
+
+  const clone = normalizeImage(
+    {
+      ...copy(source),
+      id:makeImageId(),
+      name:`${source.name || "Image"} copie`,
+      x:Number(source.x || 0) + 24,
+      y:Number(source.y || 0) + 24
+    },
+    state.images.length
+  );
+
+  state.images.push(clone);
+
+  ensureLayerOrder();
+
+  const sourceToken = preferredSourceId
+    ? tokenForImage(preferredSourceId)
+    : null;
+
+  const sourceIndex = sourceToken
+    ? state.layerOrder.indexOf(sourceToken)
+    : -1;
+
+  const insertAt =
+    sourceIndex >= 0
+      ? sourceIndex + 1
+      : state.layerOrder.length;
+
+  state.layerOrder.splice(
+    insertAt,
+    0,
+    tokenForImage(clone.id)
+  );
+
+  selectedImageId = clone.id;
+  selectedPetal = clamp(selectedPetal,0,state.petals.length-1);
+
+  render();
+
+  $("status").textContent = "Image dupliquée.";
+
+  return clone;
+
+}
+
+
+function copySelectedImage(){
+
+  const image = selectedImageId
+    ? imageById(selectedImageId)
+    : null;
+
+  if(!image){
+    return false;
+  }
+
+  copiedImage = copy(image);
+  $("status").textContent = "Image copiée.";
+  return true;
+
+}
+
+
+/* =========================================================
+   NORMALISATION
+   ========================================================= */
+
+function normalizePetal(
+  petal,
+  index,
+  fallbackFont="Calibri"
+){
+
+  return {
+
+    title:
+      petal.title ??
+      `Pétale ${index+1}`,
+
+    color:
+      petal.color ||
+      "#D9EAD3",
+
+    fontFamily:
+      petal.fontFamily ||
+      petal.family ||
+      fallbackFont ||
+      "Calibri",
+
+    contentHtml:
+      sanitizeHtml(
+        petal.contentHtml ||
+        petal.content ||
+        ""
+      ),
+
+    font:
+      Number(
+        petal.font ??
+        petal.fontSize ??
+        16
+      ),
+
+    titleFont:
+      Number(
+        petal.titleFont ??
+        petal.titleSize ??
+        19
+      ),
+
+    w:
+      Number(
+        petal.w ??
+        petal.width ??
+        205
+      ),
+
+    h:
+      Number(
+        petal.h ??
+        petal.height ??
+        155
+      ),
+
+    lockH:
+      Boolean(
+        petal.lockH ??
+        petal.lockHeight ??
+        false
+      ),
+
+    x:
+      Number(
+        petal.x ??
+        petal.offsetX ??
+        0
+      ),
+
+    y:
+      Number(
+        petal.y ??
+        petal.offsetY ??
+        0
+      ),
+
+    freeX:
+      Number(
+        petal.freeX ??
+        0
+      ),
+
+    freeY:
+      Number(
+        petal.freeY ??
+        -155
+      ),
+
+    rot:
+      ((
+        Number(
+          petal.rot ??
+          petal.rotation ??
+          0
+        ) % 360
+      ) + 360) % 360,
+
+    shape:
+      petal.shape ||
+      "classic",
+
+    textColor:
+      petal.textColor ||
+      "auto",
+
+    align:
+      petal.align ||
+      "center",
+
+    line:
+      Number(
+        petal.line ??
+        petal.lineHeight ??
+        1.35
+      )
+
+  };
+
+}
+
+
+function makeImageId(){
+  imageIdCounter += 1;
+  return `image_${Date.now()}_${imageIdCounter}`;
+}
+
+
+function normalizeImage(
+  image,
+  index=0
+){
+
+  const safe =
+    image &&
+    typeof image === "object"
+      ? image
+      : {};
+
+  const source =
+    typeof safe.src === "string"
+      ? safe.src
+      : "";
+
+  const aspect =
+    Number(safe.aspect) > 0
+      ? Number(safe.aspect)
+      : (
+          Number(safe.w) > 0 &&
+          Number(safe.h) > 0
+            ? Number(safe.w) / Number(safe.h)
+            : 1.5
+        );
+
+  return {
+    id:safe.id || makeImageId(),
+    name:safe.name || `Image ${index+1}`,
+    src:source,
+    aspect,
+    w:clamp(Number(safe.w) || 220,40,700),
+    h:clamp(Number(safe.h) || 150,20,700),
+    x:Number.isFinite(Number(safe.x)) ? Number(safe.x) : 0,
+    y:Number.isFinite(Number(safe.y)) ? Number(safe.y) : -190,
+    transparency:clamp(Number(safe.transparency ?? 0),0,100),
+    brightness:clamp(Number(safe.brightness ?? 100),0,200),
+    contrast:clamp(Number(safe.contrast ?? 100),0,200),
+    crop:clamp(Number(safe.crop ?? 0),0,45),
+    cropX:clamp(Number(safe.cropX ?? 50),0,100),
+    cropY:clamp(Number(safe.cropY ?? 50),0,100),
+    layer:
+      safe.layer === "back"
+        ? "back"
+        : "front"
+  };
+
+}
+
+
+function normalizeState(
+  raw
+){
+
+  const base =
+    copy(
+      DEFAULT
+    );
+
+
+  const safe =
+    raw &&
+    typeof raw ===
+    "object"
+      ? raw
+      : {};
+
+
+  const result = {
+
+    ...base,
+
+    ...safe,
+
+    page:{
+      ...base.page,
+      ...(safe.page || {})
+    },
+
+    center:{
+      ...base.center,
+      ...(safe.center || {})
+    },
+
+    composition:{
+      ...base.composition,
+      ...(safe.composition || {})
+    },
+
+    header:{
+      ...base.header,
+      ...(safe.header || {})
+    },
+
+    style:{
+      ...base.style,
+      ...(safe.style || {})
+    },
+
+    decor:{
+      ...base.decor,
+      ...(safe.decor || {})
+    },
+
+    blank:{
+      ...base.blank,
+      ...(safe.blank || {})
+    },
+
+    images:
+      Array.isArray(safe.images)
+        ? safe.images.map(normalizeImage)
+        : []
+
+  };
+
+
+  const validFonts = new Set([
+    "Calibri",
+    "Calibri Light",
+    "Verdana",
+    "Marelle",
+    "OpenDyslexic"
+  ]);
+
+  if(!validFonts.has(result.font)){
+
+    result.font = "Calibri";
+
+  }
+
+  result.center.fontFamily =
+    result.center.fontFamily ||
+    result.font;
+
+  if(!Number.isFinite(Number(result.composition.centerOffsetX))){
+    result.composition.centerOffsetX = 0;
+  }
+  else{
+    result.composition.centerOffsetX = Number(result.composition.centerOffsetX);
+  }
+
+  if(!Number.isFinite(Number(result.composition.centerOffsetY))){
+    result.composition.centerOffsetY = 0;
+  }
+  else{
+    result.composition.centerOffsetY = Number(result.composition.centerOffsetY);
+  }
+
+  /* Le fond est désormais toujours blanc et uni. */
+  result.page.bg = "#FFFFFF";
+  result.page.pattern = "plain";
+  result.page.whiteExport = true;
+
+
+  /*
+    Compatibilité avec d'anciennes sauvegardes :
+    si la tige n'a pas X/Y, elle reste à la position
+    indépendante par défaut.
+  */
+
+  if(
+    typeof result.decor.x !==
+    "number"
+  ){
+
+    result.decor.x =
+      0;
+
+  }
+
+
+  if(
+    typeof result.decor.y !==
+    "number"
+  ){
+
+    result.decor.y =
+      95;
+
+  }
+
+
+  const rawPetals =
+    Array.isArray(
+      safe.petals
+    )
+      ? safe.petals
+      : defaultPetals();
+
+
+  result.petals =
+    rawPetals
+      .slice(
+        0,
+        8
+      )
+      .map(
+        (petal,index) =>
+          normalizePetal(
+            petal,
+            index,
+            result.font
+          )
+      );
+
+
+  while(
+    result.petals.length <
+    3
+  ){
+
+    result.petals.push(
+      normalizePetal(
+        {},
+        result.petals.length
+      )
+    );
+
+  }
+
+
+  const usedImageIds = new Set();
+
+  result.images =
+    result.images
+      .slice(0,30)
+      .map((image,index) => {
+
+        const normalized =
+          normalizeImage(
+            image,
+            index
+          );
+
+        if(usedImageIds.has(normalized.id)){
+          normalized.id = makeImageId();
+        }
+
+        usedImageIds.add(normalized.id);
+
+        return normalized;
+
+      })
+      .filter(image => image.src);
+
+
+  if(
+    !PAGES[
+      result.page.key
+    ]
+  ){
+
+    result.page.key =
+      "A4L";
+
+  }
+
+
+  return result;
+
+}
+
+
+/* =========================================================
+   CONTROLES -> ETAT
+   ========================================================= */
+
+function readControls(){
+
+  state.center.text =
+    $("centerText").value;
+
+  state.center.color =
+    $("centerColor").value;
+
+  state.center.shape =
+    $("centerShape").value;
+
+  state.center.fontFamily =
+    $("centerFontFamily").value;
+
+  state.center.font =
+    Number(
+      $("centerFont").value
+    );
+
+  state.center.size =
+    Number(
+      $("centerSize").value
+    );
+
+  state.center.x =
+    Number(
+      $("centerX").value
+    );
+
+  state.center.y =
+    Number(
+      $("centerY").value
+    );
+
+
+  state.composition.mode =
+    $("mode").value;
+
+  state.composition.radius =
+    Number(
+      $("radius").value
+    );
+
+  state.composition.scale =
+    Number(
+      $("scale").value
+    ) / 100;
+
+  state.composition.globalX =
+    Number(
+      $("globalX").value
+    );
+
+  state.composition.globalY =
+    Number(
+      $("globalY").value
+    );
+
+
+  state.page.key =
+    $("page").value;
+
+  state.font =
+    $("font").value;
+
+
+  state.header.on =
+    $("headerOn").checked;
+
+  state.header.title =
+    $("headerTitle").value;
+
+  state.header.sub =
+    $("headerSub").value;
+
+  state.header.name =
+    $("name").value;
+
+  state.header.date =
+    $("date").value;
+
+  state.header.className =
+    $("className").value;
+
+
+
+  state.style.defaultShape =
+    $("defaultShape").value;
+
+  state.style.borderColor =
+    $("borderColor").value;
+
+  state.style.borderWidth =
+    Number(
+      $("borderWidth").value
+    );
+
+  state.style.shadow =
+    $("shadow").checked;
+
+  state.style.hand =
+    $("hand").checked;
+
+  state.style.numbers =
+    $("numbers").checked;
+
+
+  state.decor.stem =
+    $("stemOn").checked;
+
+  state.decor.stemH =
+    Number(
+      $("stemH").value
+    );
+
+  state.decor.stemW =
+    Number(
+      $("stemW").value
+    );
+
+  state.decor.stemColor =
+    $("stemColor").value;
+
+  state.decor.curve =
+    Number(
+      $("stemCurve").value
+    );
+
+  state.decor.x =
+    Number(
+      $("stemX").value
+    );
+
+  state.decor.y =
+    Number(
+      $("stemY").value
+    );
+
+  state.decor.leafL =
+    $("leafL").checked;
+
+  state.decor.leafR =
+    $("leafR").checked;
+
+  state.decor.leafSize =
+    Number(
+      $("leafSize").value
+    );
+
+  state.decor.leafColor =
+    $("leafColor").value;
+
+
+  state.blank.enabled =
+    $("blank").checked;
+
+  state.blank.count =
+    Number(
+      $("blankCount").value
+    );
+
+
+
+  state.autosave =
+    $("autosave").checked;
+
+}
+
+
+/* =========================================================
+   ETAT -> CONTROLES
+   ========================================================= */
+
+function writeControls(){
+
+  $("centerText").value =
+    state.center.text;
+
+  $("centerColor").value =
+    state.center.color;
+
+  $("centerShape").value =
+    state.center.shape;
+
+  $("centerFontFamily").value =
+    state.center.fontFamily ||
+    state.font;
+
+  $("centerFont").value =
+    state.center.font;
+
+  $("centerSize").value =
+    state.center.size;
+
+  $("centerX").value =
+    state.center.x;
+
+  $("centerY").value =
+    state.center.y;
+
+
+  $("count").value =
+    state.petals.length;
+
+
+  $("mode").value =
+    state.composition.mode;
+
+  $("radius").value =
+    state.composition.radius;
+
+  $("scale").value =
+    Math.round(
+      state.composition.scale*100
+    );
+
+  $("globalX").value =
+    state.composition.globalX;
+
+  $("globalY").value =
+    state.composition.globalY;
+
+
+  $("page").value =
+    state.page.key;
+
+  $("font").value =
+    state.font;
+
+
+  $("headerOn").checked =
+    state.header.on;
+
+  $("headerTitle").value =
+    state.header.title;
+
+  $("headerSub").value =
+    state.header.sub;
+
+  $("name").value =
+    state.header.name;
+
+  $("date").value =
+    state.header.date;
+
+  $("className").value =
+    state.header.className;
+
+
+
+  $("defaultShape").value =
+    state.style.defaultShape;
+
+  $("borderColor").value =
+    state.style.borderColor;
+
+  $("borderWidth").value =
+    state.style.borderWidth;
+
+  $("shadow").checked =
+    state.style.shadow;
+
+  $("hand").checked =
+    state.style.hand;
+
+  $("numbers").checked =
+    state.style.numbers;
+
+
+  $("stemOn").checked =
+    state.decor.stem;
+
+  $("stemH").value =
+    state.decor.stemH;
+
+  $("stemW").value =
+    state.decor.stemW;
+
+  $("stemColor").value =
+    state.decor.stemColor;
+
+  $("stemCurve").value =
+    state.decor.curve;
+
+  $("stemX").value =
+    state.decor.x;
+
+  $("stemY").value =
+    state.decor.y;
+
+  $("leafL").checked =
+    state.decor.leafL;
+
+  $("leafR").checked =
+    state.decor.leafR;
+
+  $("leafSize").value =
+    state.decor.leafSize;
+
+  $("leafColor").value =
+    state.decor.leafColor;
+
+
+  $("blank").checked =
+    state.blank.enabled;
+
+  $("blankCount").value =
+    state.blank.count;
+
+  $("autosave").checked =
+    state.autosave;
+
+
+  refreshOutputs();
+
+}
+
+
+/* =========================================================
+   SORTIES
+   ========================================================= */
+
+function refreshOutputs(){
+
+  $("centerFontOut").textContent =
+    `${$("centerFont").value} px`;
+
+  $("centerSizeOut").textContent =
+    `${$("centerSize").value} px`;
+
+  $("centerXOut").textContent =
+    `${$("centerX").value} px`;
+
+  $("centerYOut").textContent =
+    `${$("centerY").value} px`;
+
+  $("radiusOut").textContent =
+    `${$("radius").value} px`;
+
+  $("scaleOut").textContent =
+    `${$("scale").value} %`;
+
+  $("globalXOut").textContent =
+    `${$("globalX").value} px`;
+
+  $("globalYOut").textContent =
+    `${$("globalY").value} px`;
+
+  $("lineOut").textContent =
+    Number(
+      $("line").value
+    ).toFixed(2);
+
+  $("borderWidthOut").textContent =
+    `${$("borderWidth").value} px`;
+
+  $("stemHOut").textContent =
+    `${$("stemH").value} px`;
+
+  $("stemWOut").textContent =
+    `${$("stemW").value} px`;
+
+  $("stemXOut").textContent =
+    `${$("stemX").value} px`;
+
+  $("stemYOut").textContent =
+    `${$("stemY").value} px`;
+
+  $("leafSizeOut").textContent =
+    `${$("leafSize").value} px`;
+
+  $("blankCountOut").textContent =
+    $("blankCount").value;
+
+
+  document
+    .querySelectorAll(
+      "input[data-out]"
+    )
+    .forEach(
+      input => {
+
+        const output =
+          $(input.dataset.out);
+
+        if(!output){
+          return;
+        }
+
+        output.textContent =
+          `${input.value} ${
+            input.dataset.unit ||
+            "px"
+          }`;
+
+      }
+    );
+
+}
+
+
+/* =========================================================
+   CREATION SLIDER
+   ========================================================= */
+
+function createRange(
+  text,
+  min,
+  max,
+  step,
+  value,
+  className,
+  unit="px"
+){
+
+  const wrapper =
+    document.createElement(
+      "div"
+    );
+
+  wrapper.className =
+    "field";
+
+
+  const label =
+    document.createElement(
+      "label"
+    );
+
+  label.textContent =
+    text;
+
+
+  const line =
+    document.createElement(
+      "div"
+    );
+
+  line.className =
+    "range-line";
+
+
+  const input =
+    document.createElement(
+      "input"
+    );
+
+  input.type =
+    "range";
+
+  input.min =
+    min;
+
+  input.max =
+    max;
+
+  input.step =
+    step;
+
+  input.value =
+    value;
+
+  input.className =
+    className;
+
+  input.dataset.unit =
+    unit;
+
+
+  const output =
+    document.createElement(
+      "output"
+    );
+
+  output.className =
+    "range-value";
+
+  output.textContent =
+    unit
+      ? `${value} ${unit}`
+      : `${value}`;
+
+
+  output.id =
+    `range_${Math.random()
+      .toString(36)
+      .slice(2)}`;
+
+
+  input.dataset.out =
+    output.id;
+
+
+  line.append(
+    input,
+    output
+  );
+
+
+  wrapper.append(
+    label,
+    line
+  );
+
+
+  return wrapper;
+
+}
+
+
+/* =========================================================
+   PETITE FONCTION BOUTON
+   ========================================================= */
+
+function mini(
+  text,
+  title
+){
+
+  const button =
+    document.createElement(
+      "button"
+    );
+
+  button.type =
+    "button";
+
+  button.className =
+    "mini";
+
+  button.textContent =
+    text;
+
+  button.title =
+    title;
+
+  return button;
+
+}
+
+
+/* =========================================================
+   SELECTION PETAL
+   ========================================================= */
+
+function selectPetal(
+  index,
+  scroll=true
+){
+
+  const imageWasSelected =
+    selectedImageId !== null;
+
+  selectedImageId =
+    null;
+
+  selectedPetal =
+    clamp(
+      index,
+      0,
+      state.petals.length-1
+    );
+
+
+  document
+    .querySelectorAll(
+      ".petal"
+    )
+    .forEach(
+      (petal,i) => {
+
+        petal.classList.toggle(
+          "selected",
+          i === selectedPetal
+        );
+
+      }
+    );
+
+
+  document
+    .querySelectorAll(
+      ".petal-editor"
+    )
+    .forEach(
+      (editor,i) => {
+
+        editor.classList.toggle(
+          "selected",
+          i === selectedPetal
+        );
+
+      }
+    );
+
+
+  if(imageWasSelected){
+    renderImages();
+  }
+
+  $("status").textContent =
+    `Pétale ${selectedPetal+1} sélectionné`;
+
+
+  if(
+    scroll
+  ){
+
+    const editor =
+      document.querySelector(
+        `.petal-editor[data-index="${selectedPetal}"]`
+      );
+
+
+    if(editor){
+
+      const controlsPane =
+        document.querySelector(".controls");
+
+      const header =
+        editor.querySelector(".petal-head") ||
+        editor;
+
+      if(controlsPane){
+
+        const paneRect =
+          controlsPane.getBoundingClientRect();
+
+        const headerRect =
+          header.getBoundingClientRect();
+
+        const targetTop =
+          controlsPane.scrollTop +
+          headerRect.top -
+          paneRect.top -
+          8;
+
+        controlsPane.scrollTo({
+          top:Math.max(0,targetTop),
+          behavior:"smooth"
+        });
+
+      }
+      else{
+
+        editor.scrollIntoView({
+          behavior:"smooth",
+          block:"start"
+        });
+
+      }
+
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
+function labelWrap(
+  text,
+  element
+){
+
+  const wrapper =
+    document.createElement(
+      "div"
+    );
+
+  wrapper.className =
+    "field";
+
+
+  const label =
+    document.createElement(
+      "label"
+    );
+
+  label.textContent =
+    text;
+
+
+  wrapper.append(
+    label,
+    element
+  );
+
+
+  return wrapper;
+
+}
+
+
+/* =========================================================
+   CONSTRUCTION DES EDITEURS
+   ========================================================= */
+
+function buildEditors(){
+
+  const wrap =
+    $("editors");
+
+
+  wrap.innerHTML =
+    "";
+
+
+  state.petals.forEach(
+    (data,index) => {
+
+      const box =
+        document.createElement(
+          "div"
+        );
+
+
+      box.className =
+        "petal-editor";
+
+
+      box.dataset.index =
+        String(index);
+
+
+      if(
+        index ===
+        selectedPetal
+      ){
+
+        box.classList.add(
+          "selected"
+        );
+
+      }
+
+
+      const head =
+        document.createElement(
+          "div"
+        );
+
+
+      head.className =
+        "petal-head";
+
+
+      const name =
+        document.createElement(
+          "strong"
+        );
+
+
+      name.textContent =
+        `Pétale ${index+1}`;
+
+
+      const actions =
+        document.createElement(
+          "div"
+        );
+
+
+      actions.className =
+        "mini-actions";
+
+
+      const up =
+        mini(
+          "↑",
+          "Monter"
+        );
+
+
+      const down =
+        mini(
+          "↓",
+          "Descendre"
+        );
+
+
+      const duplicate =
+        mini(
+          "+",
+          "Dupliquer"
+        );
+
+
+      const remove =
+        mini(
+          "×",
+          "Supprimer"
+        );
+
+
+      up.disabled =
+        index === 0;
+
+
+      down.disabled =
+        index ===
+        state.petals.length-1;
+
+
+      duplicate.disabled =
+        state.petals.length >= 8;
+
+
+      remove.disabled =
+        state.petals.length <= 3;
+
+
+      up.onclick =
+        () => {
+
+          if(
+            index === 0
+          ){
+            return;
+          }
+
+
+          [
+            state.petals[index-1],
+            state.petals[index]
+          ] = [
+            state.petals[index],
+            state.petals[index-1]
+          ];
+
+          ensureLayerOrder();
+
+          const tokenA =
+            tokenForPetal(index-1);
+
+          const tokenB =
+            tokenForPetal(index);
+
+          const layerA =
+            state.layerOrder.indexOf(tokenA);
+
+          const layerB =
+            state.layerOrder.indexOf(tokenB);
+
+          if(layerA >= 0 && layerB >= 0){
+            [
+              state.layerOrder[layerA],
+              state.layerOrder[layerB]
+            ] = [
+              state.layerOrder[layerB],
+              state.layerOrder[layerA]
+            ];
+          }
+
+
+          selectedPetal =
+            index-1;
+
+
+          buildEditors();
+
+          render();
+
+        };
+
+
+      down.onclick =
+        () => {
+
+          if(
+            index >=
+            state.petals.length-1
+          ){
+            return;
+          }
+
+
+          [
+            state.petals[index+1],
+            state.petals[index]
+          ] = [
+            state.petals[index],
+            state.petals[index+1]
+          ];
+
+          ensureLayerOrder();
+
+          const tokenA =
+            tokenForPetal(index);
+
+          const tokenB =
+            tokenForPetal(index+1);
+
+          const layerA =
+            state.layerOrder.indexOf(tokenA);
+
+          const layerB =
+            state.layerOrder.indexOf(tokenB);
+
+          if(layerA >= 0 && layerB >= 0){
+            [
+              state.layerOrder[layerA],
+              state.layerOrder[layerB]
+            ] = [
+              state.layerOrder[layerB],
+              state.layerOrder[layerA]
+            ];
+          }
+
+
+          selectedPetal =
+            index+1;
+
+
+          buildEditors();
+
+          render();
+
+        };
+
+
+      duplicate.onclick =
+        () => {
+
+          if(
+            state.petals.length >= 8
+          ){
+            return;
+          }
+
+
+          const newPetal =
+            copy(
+              data
+            );
+
+
+          newPetal.title =
+            `${newPetal.title} bis`;
+
+
+          const oldLayerOrder =
+            ensureLayerOrder().slice();
+
+
+          state.petals.splice(
+            index+1,
+            0,
+            newPetal
+          );
+
+
+          /* Les anciens pétales à partir de l'indice inséré
+             changent de numéro, mais conservent leur couche. */
+          state.layerOrder =
+            oldLayerOrder.map(token => {
+              if(!token.startsWith("petal:")){
+                return token;
+              }
+
+              const oldIndex =
+                Number(token.slice(6));
+
+              return oldIndex >= index+1
+                ? tokenForPetal(oldIndex+1)
+                : token;
+            });
+
+
+          const copiedToken =
+            tokenForPetal(index);
+
+          const copiedLayerIndex =
+            state.layerOrder.indexOf(copiedToken);
+
+          const newToken =
+            tokenForPetal(index+1);
+
+          state.layerOrder.splice(
+            copiedLayerIndex >= 0
+              ? copiedLayerIndex + 1
+              : Math.max(
+                  0,
+                  state.layerOrder.indexOf("center")
+                ),
+            0,
+            newToken
+          );
+
+
+          selectedPetal =
+            index+1;
+
+
+          buildEditors();
+
+          render();
+
+        };
+
+
+      remove.onclick =
+        () => {
+
+          if(
+            state.petals.length <= 3
+          ){
+            return;
+          }
+
+
+          state.petals.splice(
+            index,
+            1
+          );
+
+          ensureLayerOrder();
+
+          state.layerOrder =
+            state.layerOrder.filter(
+              token => token !== tokenForPetal(index)
+            );
+
+          /* Réindexation des pétales dans l'ordre de couche. */
+          state.layerOrder =
+            state.layerOrder.map(token => {
+              if(!token.startsWith("petal:")){
+                return token;
+              }
+
+              const oldIndex =
+                Number(token.slice(6));
+
+              return oldIndex > index
+                ? tokenForPetal(oldIndex-1)
+                : token;
+            });
+
+
+          selectedPetal =
+            clamp(
+              index,
+              0,
+              state.petals.length-1
+            );
+
+
+          buildEditors();
+
+          render();
+
+        };
+
+
+      const layerForward =
+        mini(
+          "Avancer",
+          "Avancer ce pétale d'un niveau dans l'ordre d'affichage"
+        );
+
+
+      const layerBack =
+        mini(
+          "Reculer",
+          "Reculer ce pétale d'un niveau dans l'ordre d'affichage"
+        );
+
+
+      layerForward.onclick =
+        () => {
+
+          moveLayer(
+            tokenForPetal(index),
+            1
+          );
+
+          buildEditors();
+
+        };
+
+
+      layerBack.onclick =
+        () => {
+
+          moveLayer(
+            tokenForPetal(index),
+            -1
+          );
+
+          buildEditors();
+
+        };
+
+
+      actions.append(
+        up,
+        down,
+        duplicate,
+        remove,
+        layerForward,
+        layerBack
+      );
+
+
+      head.append(
+        name,
+        actions
+      );
+
+
+      box.append(
+        head
+      );
+
+
+      /* TITRE */
+
+      const titleInput =
+        document.createElement(
+          "input"
+        );
+
+
+      titleInput.type =
+        "text";
+
+      titleInput.className =
+        "p-title";
+
+      titleInput.value =
+        data.title;
+
+
+      box.append(
+        labelWrap(
+          "Titre",
+          titleInput
+        )
+      );
+
+
+      /* POLICE */
+
+      const petalFont =
+        document.createElement(
+          "select"
+        );
+
+      petalFont.className =
+        "p-fontFamily";
+
+      petalFont.innerHTML = `
+        <option value="Calibri">
+          Calibri
+        </option>
+
+        <option value="Calibri Light">
+          Calibri Light
+        </option>
+
+        <option value="Verdana">
+          Verdana
+        </option>
+
+        <option value="Marelle">
+          Marelle
+        </option>
+
+        <option value="OpenDyslexic">
+          OpenDyslexic
+        </option>
+      `;
+
+      petalFont.value =
+        data.fontFamily ||
+        state.font;
+
+      box.append(
+        labelWrap(
+          "Police du pétale",
+          petalFont
+        )
+      );
+
+
+      /* COULEUR */
+
+      const colorInput =
+        document.createElement(
+          "input"
+        );
+
+
+      colorInput.type =
+        "color";
+
+      colorInput.className =
+        "color p-color";
+
+      colorInput.value =
+        data.color;
+
+
+      box.append(
+        labelWrap(
+          "Couleur",
+          colorInput
+        )
+      );
+
+
+      /* COULEUR TEXTE */
+
+      const textColor =
+        document.createElement(
+          "select"
+        );
+
+
+      textColor.className =
+        "p-textColor";
+
+
+      textColor.innerHTML = `
+        <option value="auto">
+          Automatique
+        </option>
+
+        <option value="#111827">
+          Très sombre
+        </option>
+
+        <option value="#FFFFFF">
+          Blanc
+        </option>
+
+        <option value="#334155">
+          Ardoise
+        </option>
+
+        <option value="#14532D">
+          Vert
+        </option>
+
+        <option value="#1E3A8A">
+          Bleu
+        </option>
+      `;
+
+
+      textColor.value =
+        data.textColor ||
+        "auto";
+
+
+      box.append(
+        labelWrap(
+          "Couleur du texte",
+          textColor
+        )
+      );
+
+
+      /* CONTENU */
+
+      const contentBox =
+        document.createElement(
+          "div"
+        );
+
+
+      contentBox.className =
+        "field";
+
+
+      const contentLabel =
+        document.createElement(
+          "label"
+        );
+
+
+      contentLabel.textContent =
+        "Contenu libre";
+
+
+      const toolbar =
+        document.createElement(
+          "div"
+        );
+
+
+      toolbar.className =
+        "toolbar";
+
+
+      const rich =
+        document.createElement(
+          "div"
+        );
+
+
+      rich.className =
+        "rich";
+
+
+      rich.contentEditable =
+        "true";
+
+      rich.spellcheck =
+        true;
+
+
+      rich.dataset.placeholder =
+        "Mots, listes, expressions…";
+
+
+      rich.innerHTML =
+        sanitizeHtml(
+          data.contentHtml
+        );
+
+
+      const commands = [
+
+        ["B","bold"],
+
+        ["I","italic"],
+
+        ["U","underline"],
+
+        ["Surligner","hilite"],
+
+        ["Liste","ul"],
+
+        ["Effacer","clear"]
+
+      ];
+
+
+      commands.forEach(
+        ([label,command]) => {
+
+          const button =
+            document.createElement(
+              "button"
+            );
+
+
+          button.type =
+            "button";
+
+          button.className =
+            "tool";
+
+          button.textContent =
+            label;
+
+
+          button.addEventListener(
+            "mousedown",
+            event => {
+
+              event.preventDefault();
+
+              rich.focus();
+
+
+              if(
+                command ===
+                "hilite"
+              ){
+
+                document.execCommand(
+                  "backColor",
+                  false,
+                  "#FFF59D"
+                );
+
+              }
+              else if(
+                command ===
+                "ul"
+              ){
+
+                document.execCommand(
+                  "insertUnorderedList",
+                  false,
+                  null
+                );
+
+              }
+              else if(
+                command ===
+                "clear"
+              ){
+
+                document.execCommand(
+                  "removeFormat",
+                  false,
+                  null
+                );
+
+              }
+              else{
+
+                document.execCommand(
+                  command,
+                  false,
+                  null
+                );
+
+              }
+
+
+              syncEditors();
+
+            }
+          );
+
+
+          toolbar.append(
+            button
+          );
+
+        }
+      );
+
+
+      contentBox.append(
+        contentLabel,
+        toolbar,
+        rich
+      );
+
+
+      box.append(
+        contentBox
+      );
+
+
+      /* TAILLES */
+
+      box.append(
+        createRange(
+          "Taille du titre",
+          13,
+          32,
+          1,
+          data.titleFont,
+          "p-titleFont"
+        )
+      );
+
+
+      box.append(
+        createRange(
+          "Taille du texte",
+          10,
+          30,
+          1,
+          data.font,
+          "p-font"
+        )
+      );
+
+
+      /* DIMENSIONS */
+
+      box.append(
+        createRange(
+          "Largeur",
+          130,
+          340,
+          1,
+          data.w,
+          "p-w"
+        )
+      );
+
+
+      box.append(
+        createRange(
+          "Hauteur minimale",
+          100,
+          320,
+          1,
+          data.h,
+          "p-h"
+        )
+      );
+
+
+
+      /* ROTATION */
+
+      box.append(
+        createRange(
+          "Rotation",
+          0,
+          360,
+          1,
+          data.rot,
+          "p-rot",
+          "°"
+        )
+      );
+
+
+      /* POSITION */
+
+      box.append(
+        createRange(
+          state.composition.mode ===
+          "auto"
+            ? "Décalage X"
+            : "Position X",
+          -400,
+          400,
+          1,
+          state.composition.mode ===
+          "auto"
+            ? data.x
+            : data.freeX,
+          "p-x"
+        )
+      );
+
+
+      box.append(
+        createRange(
+          state.composition.mode ===
+          "auto"
+            ? "Décalage Y"
+            : "Position Y",
+          -350,
+          350,
+          1,
+          state.composition.mode ===
+          "auto"
+            ? data.y
+            : data.freeY,
+          "p-y"
+        )
+      );
+
+
+      /* FORME */
+
+      const shape =
+        document.createElement(
+          "select"
+        );
+
+
+      shape.className =
+        "p-shape";
+
+
+      shape.innerHTML = `
+        <option value="classic">
+          Pétale classique
+        </option>
+
+        <option value="drop">
+          Goutte
+        </option>
+
+        <option value="leaf">
+          Feuille
+        </option>
+
+        <option value="oval">
+          Ovale
+        </option>
+      `;
+
+
+      shape.value =
+        data.shape;
+
+
+      box.append(
+        labelWrap(
+          "Forme",
+          shape
+        )
+      );
+
+
+      /* ALIGNEMENT */
+
+      const align =
+        document.createElement(
+          "select"
+        );
+
+
+      align.className =
+        "p-align";
+
+
+      align.innerHTML = `
+        <option value="left">
+          Gauche
+        </option>
+
+        <option value="center">
+          Centre
+        </option>
+
+        <option value="right">
+          Droite
+        </option>
+      `;
+
+
+      align.value =
+        data.align;
+
+
+      box.append(
+        labelWrap(
+          "Alignement",
+          align
+        )
+      );
+
+
+      /* INTERLIGNE */
+
+      box.append(
+        createRange(
+          "Interligne",
+          1.1,
+          1.8,
+          .05,
+          data.line,
+          "p-line",
+          ""
+        )
+      );
+
+
+      /* RESET */
+
+      const reset =
+        mini(
+          "↺",
+          "Réinitialiser la position"
+        );
+
+
+      reset.style.width =
+        "100%";
+
+
+      reset.style.marginTop =
+        "7px";
+
+
+      reset.onclick =
+        () => {
+
+          data.x =
+            0;
+
+          data.y =
+            0;
+
+          data.freeX =
+            0;
+
+          data.freeY =
+            -state.composition.radius;
+
+
+          buildEditors();
+
+          render();
+
+        };
+
+
+      box.append(
+        reset
+      );
+
+
+      /* EVENEMENTS */
+
+      [
+        titleInput,
+        petalFont,
+        colorInput,
+        textColor,
+        shape,
+        align
+      ].forEach(
+        field => {
+
+          field.addEventListener(
+            "input",
+            syncEditors
+          );
+
+          field.addEventListener(
+            "change",
+            syncEditors
+          );
+
+        }
+      );
+
+
+      box
+        .querySelectorAll(
+          "input[type=range]"
+        )
+        .forEach(
+          range => {
+
+            range.addEventListener(
+              "input",
+              syncEditors
+            );
+
+          }
+        );
+
+
+      rich.addEventListener(
+        "input",
+        syncEditors
+      );
+
+
+      wrap.append(
+        box
+      );
+
+    });
+
+
+  refreshOutputs();
+
+}
+
+
+/* =========================================================
+   SYNCHRONISATION EDITEURS
+   ========================================================= */
+
+function syncEditors(){
+
+  document
+    .querySelectorAll(
+      ".petal-editor"
+    )
+    .forEach(
+      box => {
+
+        const index =
+          Number(
+            box.dataset.index
+          );
+
+
+        const petal =
+          state.petals[index];
+
+
+        if(!petal){
+          return;
+        }
+
+
+        const get =
+          selector =>
+            box.querySelector(
+              selector
+            );
+
+
+        petal.title =
+          get(
+            ".p-title"
+          ).value;
+
+
+        petal.color =
+          get(
+            ".p-color"
+          ).value;
+
+
+        petal.fontFamily =
+          get(
+            ".p-fontFamily"
+          ).value;
+
+
+        petal.textColor =
+          get(
+            ".p-textColor"
+          ).value;
+
+
+        petal.contentHtml =
+          sanitizeHtml(
+            get(
+              ".rich"
+            ).innerHTML
+          );
+
+
+        petal.titleFont =
+          Number(
+            get(
+              ".p-titleFont"
+            ).value
+          );
+
+
+        petal.font =
+          Number(
+            get(
+              ".p-font"
+            ).value
+          );
+
+
+        petal.w =
+          Number(
+            get(
+              ".p-w"
+            ).value
+          );
+
+
+        petal.h =
+          Number(
+            get(
+              ".p-h"
+            ).value
+          );
+
+
+
+        petal.rot =
+          Number(
+            get(
+              ".p-rot"
+            ).value
+          );
+
+
+        if(
+          state.composition.mode ===
+          "auto"
+        ){
+
+          petal.x =
+            Number(
+              get(
+                ".p-x"
+              ).value
+            );
+
+          petal.y =
+            Number(
+              get(
+                ".p-y"
+              ).value
+            );
+
+        }
+        else{
+
+          petal.freeX =
+            Number(
+              get(
+                ".p-x"
+              ).value
+            );
+
+          petal.freeY =
+            Number(
+              get(
+                ".p-y"
+              ).value
+            );
+
+        }
+
+
+        petal.shape =
+          get(
+            ".p-shape"
+          ).value;
+
+
+        petal.align =
+          get(
+            ".p-align"
+          ).value;
+
+
+        petal.line =
+          Number(
+            get(
+              ".p-line"
+            ).value
+          );
+
+      }
+    );
+
+
+  readControls();
+
+  refreshOutputs();
+
+  render();
+
+}
+
+
+/* =========================================================
+   ORIGINE DES PETALES
+   ========================================================= */
+
+function petalsOrigin(){
+
+  const page =
+    PAGES[
+      state.page.key
+    ];
+
+
+  return {
+
+    x:
+      page.w / 2 +
+      state.composition.globalX +
+      state.composition.centerOffsetX,
+
+    y:
+      page.h / 2 +
+      state.composition.globalY +
+      state.composition.centerOffsetY
+
+  };
+
+}
+
+
+/* =========================================================
+   POINT DU COEUR
+   ========================================================= */
+
+function centerPoint(){
+
+  const page =
+    PAGES[
+      state.page.key
+    ];
+
+
+  return {
+
+    x:
+      page.w / 2 +
+      state.center.x +
+      state.composition.globalX +
+      state.composition.centerOffsetX,
+
+    y:
+      page.h / 2 +
+      state.center.y +
+      state.composition.globalY +
+      state.composition.centerOffsetY
+
+  };
+
+}
+
+
+/* =========================================================
+   ANGLE
+   ========================================================= */
+
+function petalAngle(
+  index
+){
+
+  return (
+
+    -90 +
+
+    (
+      360 /
+      state.petals.length
+    ) *
+    index
+
+  ) *
+  Math.PI /
+  180;
+
+}
+
+
+/* =========================================================
+   POSITION AUTO
+   ========================================================= */
+
+function autoPosition(
+  index
+){
+
+  const petal =
+    state.petals[index];
+
+
+  const origin =
+    petalsOrigin();
+
+
+  const angle =
+    petalAngle(
+      index
+    );
+
+
+  const scale =
+    state.composition.scale;
+
+
+  const radius =
+    state.composition.radius *
+    scale;
+
+
+  return {
+
+    x:
+      origin.x +
+      Math.cos(angle) *
+      radius +
+      petal.x *
+      scale,
+
+    y:
+      origin.y +
+      Math.sin(angle) *
+      radius +
+      petal.y *
+      scale
+
+  };
+
+}
+
+
+/* =========================================================
+   POSITION LIBRE
+   ========================================================= */
+
+function freePosition(
+  index
+){
+
+  const petal =
+    state.petals[index];
+
+
+  const origin =
+    petalsOrigin();
+
+
+  const scale =
+    state.composition.scale;
+
+
+  return {
+
+    x:
+      origin.x +
+      petal.freeX *
+      scale,
+
+    y:
+      origin.y +
+      petal.freeY *
+      scale
+
+  };
+
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+function renderHeader(){
+
+  $("header").style.display =
+    state.header.on
+      ? "block"
+      : "none";
+
+  $("header").style.transform =
+    `translate(${state.composition.centerOffsetX}px,${state.composition.centerOffsetY}px)`;
+
+
+  $("headerTitle").textContent =
+    state.header.title;
+
+
+  $("headerSub").textContent =
+    state.header.sub;
+
+
+  $("headerSub").style.display =
+    state.header.sub
+      ? "block"
+      : "none";
+
+
+  $("metaLeft").textContent =
+    state.header.name
+      ? `Prénom : ${state.header.name}`
+      : "";
+
+
+  const parts =
+    [];
+
+
+  if(
+    state.header.date
+  ){
+
+    parts.push(
+      `Date : ${state.header.date}`
+    );
+
+  }
+
+
+  if(
+    state.header.className
+  ){
+
+    parts.push(
+      `Classe : ${state.header.className}`
+    );
+
+  }
+
+
+  $("metaRight").innerHTML =
+    parts
+      .map(
+        text =>
+          String(text)
+            .replace(
+              /&/g,
+              "&amp;"
+            )
+            .replace(
+              /</g,
+              "&lt;"
+            )
+            .replace(
+              />/g,
+              "&gt;"
+            )
+      )
+      .join(
+        "<br>"
+      );
+
+}
+
+
+/* =========================================================
+   FOND
+   ========================================================= */
+
+function renderBackground(){
+
+  const flower =
+    $("flower");
+
+
+  flower.className =
+    "bg-plain";
+
+
+  flower.style.setProperty(
+    "--page-bg",
+    "#FFFFFF"
+  );
+
+
+  flower.style.backgroundColor =
+    "#FFFFFF";
+
+  flower.style.backgroundImage =
+    "none";
+
+}
+
+
+/* =========================================================
+   COEUR
+   ========================================================= */
+
+function renderCenter(){
+
+  const center =
+    $("center");
+
+  const point =
+    centerPoint();
+
+  const scale =
+    state.composition.scale;
+
+  const size =
+    state.center.size *
+    scale;
+
+  ensureLayerOrder();
+
+  center.className =
+    `center shape-center-${state.center.shape}`;
+
+  center.style.zIndex =
+    String(layerZ("center"));
+
+  center.style.width =
+    `${size}px`;
+
+  center.style.height =
+    `${size}px`;
+
+  center.style.left =
+    `${point.x}px`;
+
+  center.style.top =
+    `${point.y}px`;
+
+  center.style.background =
+    state.center.color;
+
+  center.style.color =
+    readableColor(
+      state.center.color
+    );
+
+  center.style.fontFamily =
+    fontStack(
+      state.center.fontFamily ||
+      state.font
+    );
+
+  center.style.fontSize =
+    `${state.center.font*scale}px`;
+
+  $("centerSpan").textContent =
+    state.center.text;
+
+  $("flower").style.fontFamily =
+    fontStack(
+      state.font
+    );
+
+  const page =
+    PAGES[
+      state.page.key
+    ];
+
+  $("stemSvg").setAttribute(
+    "viewBox",
+    `0 0 ${page.w} ${page.h}`
+  );
+}
+
+
+/* =========================================================
+   TIGE — INDEPENDANTE DU COEUR
+   ========================================================= */
+
+function renderStem(){
+
+  ensureLayerOrder();
+
+  const page =
+    PAGES[
+      state.page.key
+    ];
+
+  $("stemSvg").style.zIndex =
+    String(layerZ("stem"));
+
+
+  /*
+    IMPORTANT :
+    on utilise désormais decor.x/decor.y,
+    et absolument pas centerPoint().
+  */
+
+  const baseX =
+    page.w / 2 +
+    state.decor.x +
+    state.composition.globalX +
+    state.composition.centerOffsetX;
+
+
+  const baseY =
+    page.h / 2 +
+    state.decor.y +
+    state.composition.globalY +
+    state.composition.centerOffsetY;
+
+
+  const scale =
+    state.composition.scale;
+
+
+  const startY =
+    baseY;
+
+
+  const endY =
+    Math.min(
+      page.h - 15,
+      startY +
+      state.decor.stemH *
+      scale
+    );
+
+
+  const curve =
+    state.decor.curve *
+    85 *
+    scale;
+
+
+  $("leafLP").style.display =
+    state.decor.leafL &&
+    state.decor.stem
+      ? "block"
+      : "none";
+
+
+  $("leafRP").style.display =
+    state.decor.leafR &&
+    state.decor.stem
+      ? "block"
+      : "none";
+
+
+  if(
+    state.decor.stem
+  ){
+
+    let path;
+
+
+    if(
+      state.decor.curve ===
+      0
+    ){
+
+      path =
+        `M ${baseX} ${startY}
+         L ${baseX} ${endY}`;
+
+    }
+    else{
+
+      path =
+        `M ${baseX} ${startY}
+         Q ${baseX + curve}
+           ${(startY + endY)/2}
+           ${baseX + curve*.45}
+           ${endY}`;
+
+    }
+
+
+    $("stemPath").setAttribute(
+      "d",
+      path
+    );
+
+    $("stemHitPath").setAttribute(
+      "d",
+      path
+    );
+
+    $("stemHitPath").setAttribute(
+      "stroke-width",
+      Math.max(28, state.decor.stemW * scale + 18)
+    );
+
+
+    $("stemPath").setAttribute(
+      "stroke",
+      state.decor.stemColor
+    );
+
+
+    $("stemPath").setAttribute(
+      "stroke-width",
+      state.decor.stemW *
+      scale
+    );
+
+
+    $("stemPath").style.display =
+      "block";
+
+    $("stemHitPath").style.display =
+      "block";
+
+
+    const leafY =
+      startY +
+      (
+        endY -
+        startY
+      ) * .55;
+
+
+    const size =
+      state.decor.leafSize *
+      scale;
+
+
+    $("leafLP").setAttribute(
+      "fill",
+      state.decor.leafColor
+    );
+
+
+    $("leafRP").setAttribute(
+      "fill",
+      state.decor.leafColor
+    );
+
+
+    $("leafLP").setAttribute(
+      "d",
+      `
+        M ${baseX} ${leafY}
+
+        C
+          ${baseX-size*.5}
+          ${leafY-size*.1},
+
+          ${baseX-size*.8}
+          ${leafY-size*.5},
+
+          ${baseX-size*.95}
+          ${leafY-size*.6}
+
+        C
+          ${baseX-size*.55}
+          ${leafY-size*.08},
+
+          ${baseX-size*.25}
+          ${leafY+size*.04},
+
+          ${baseX}
+          ${leafY}
+
+        Z
+      `
+    );
+
+
+    $("leafRP").setAttribute(
+      "d",
+      `
+        M ${baseX} ${leafY+3}
+
+        C
+          ${baseX+size*.5}
+          ${leafY-size*.1},
+
+          ${baseX+size*.8}
+          ${leafY-size*.5},
+
+          ${baseX+size*.95}
+          ${leafY-size*.6}
+
+        C
+          ${baseX+size*.55}
+          ${leafY-size*.08},
+
+          ${baseX+size*.25}
+          ${leafY+size*.04},
+
+          ${baseX}
+          ${leafY+3}
+
+        Z
+      `
+    );
+
+  }
+  else{
+
+    $("stemPath").style.display =
+      "none";
+
+    $("stemHitPath").style.display =
+      "none";
+
+    $("leafLP").style.display =
+      "none";
+
+    $("leafRP").style.display =
+      "none";
+
+  }
+
+}
+
+
+/* =========================================================
+   PETALES
+   ========================================================= */
+
+function renderPetals(){
+
+  ensureLayerOrder();
+
+  const wrap =
+    $("petals");
+
+
+  wrap.innerHTML =
+    "";
+
+
+  const scale =
+    state.composition.scale;
+
+
+  state.petals.forEach(
+    (data,index) => {
+
+      const petal =
+        document.createElement(
+          "article"
+        );
+
+
+      petal.className =
+        `petal shape-${data.shape || state.style.defaultShape}`;
+
+
+      petal.dataset.index =
+        String(index);
+
+      petal.style.zIndex =
+        String(layerZ(tokenForPetal(index)));
+
+
+      if(
+        index ===
+        selectedPetal &&
+        selectedImageId === null
+      ){
+
+        petal.classList.add(
+          "selected"
+        );
+
+      }
+
+
+      const position =
+        state.composition.mode ===
+        "auto"
+
+          ? autoPosition(index)
+
+          : freePosition(index);
+
+
+      petal.style.left =
+        `${position.x}px`;
+
+
+      petal.style.top =
+        `${position.y}px`;
+
+
+      petal.style.width =
+        `${data.w*scale}px`;
+
+
+      petal.style.minHeight =
+        `${data.h*scale}px`;
+
+
+      petal.style.height =
+        "auto";
+
+
+      petal.style.background =
+        data.color;
+
+
+      petal.style.color =
+        data.textColor ===
+        "auto"
+
+          ? readableColor(
+              data.color
+            )
+
+          : data.textColor;
+
+
+      petal.style.fontFamily =
+        fontStack(
+          data.fontFamily ||
+          state.font
+        );
+
+
+      petal.style.borderColor =
+        state.style.borderColor;
+
+
+      petal.style.borderWidth =
+        `${state.style.borderWidth*scale}px`;
+
+
+      petal.style.textAlign =
+        data.align;
+
+
+      petal.style.boxShadow =
+        state.style.shadow
+
+          ? index === selectedPetal
+
+            ? "0 0 0 4px rgba(71,85,105,.55), 0 7px 18px rgba(15,23,42,.16)"
+
+            : "0 6px 17px rgba(15,23,42,.14)"
+
+          : "none";
+
+
+      const jitter =
+        state.style.hand
+
+          ? [
+              -1.4,
+              .9,
+              -.8,
+              1.1,
+              -1.1,
+              .7,
+              -.5,
+              1.3
+            ][
+              index%8
+            ]
+
+          : 0;
+
+
+      petal.style.transform =
+        `
+          translate(-50%,-50%)
+          rotate(${data.rot+jitter}deg)
+        `;
+
+
+      if(
+        state.style.numbers
+      ){
+
+        const number =
+          document.createElement(
+            "div"
+          );
+
+
+        number.className =
+          "petal-number";
+
+
+        number.textContent =
+          index+1;
+
+
+        petal.append(
+          number
+        );
+
+      }
+
+
+      const title =
+        document.createElement(
+          "h3"
+        );
+
+
+      title.className =
+        "petal-title";
+
+
+      title.textContent =
+        data.title ||
+        " ";
+
+
+      title.style.fontSize =
+        `${data.titleFont*scale}px`;
+
+
+      const content =
+        document.createElement(
+          "div"
+        );
+
+
+      content.className =
+        "petal-content";
+
+
+      content.style.fontSize =
+        `${data.font*scale}px`;
+
+
+      content.style.lineHeight =
+        data.line;
+
+
+      content.innerHTML =
+        sanitizeHtml(
+          data.contentHtml
+        );
+
+
+      if(
+        !content.textContent.trim() &&
+        state.blank.enabled
+      ){
+
+        content.innerHTML =
+          "";
+
+
+        const lines =
+          document.createElement(
+            "div"
+          );
+
+
+        lines.style.height =
+          `${state.blank.count*24*scale}px`;
+
+
+        lines.style.backgroundImage =
+          "linear-gradient(transparent 95%,rgba(71,85,105,.28) 95%)";
+
+
+        lines.style.backgroundSize =
+          `100% ${24*scale}px`;
+
+
+        content.append(
+          lines
+        );
+
+      }
+
+
+      petal.append(
+        title,
+        content
+      );
+
+
+      petal.addEventListener(
+        "pointerdown",
+        event => {
+
+          selectPetal(
+            index,
+            true
+          );
+
+
+          startPetalDrag(
+            event,
+            index
+          );
+
+        }
+      );
+
+
+      wrap.append(
+        petal
+      );
+
+    }
+  );
+
+}
+
+
+/* =========================================================
+   IMAGES — RENDU ET OUTILS CONTEXTUELS
+   ========================================================= */
+
+function imageById(id){
+  return state.images.find(
+    image => image.id === id
+  ) || null;
+}
+
+
+function updateImageCropVisual(element,image){
+
+  const inner =
+    element.querySelector(".imported-image-inner");
+
+  if(!inner){
+    return;
+  }
+
+  const crop =
+    clamp(Number(image.crop ?? 0),0,45) / 100;
+
+  const visible =
+    Math.max(.1,1-(crop*2));
+
+  const focusX =
+    clamp(Number(image.cropX ?? 50),0,100) / 100;
+
+  const focusY =
+    clamp(Number(image.cropY ?? 50),0,100) / 100;
+
+  const sourceX =
+    clamp(
+      focusX - visible/2,
+      0,
+      1-visible
+    );
+
+  const sourceY =
+    clamp(
+      focusY - visible/2,
+      0,
+      1-visible
+    );
+
+  inner.style.width =
+    `${image.w / visible}px`;
+
+  inner.style.height =
+    `${image.h / visible}px`;
+
+  inner.style.left =
+    `${-(image.w * sourceX / visible)}px`;
+
+  inner.style.top =
+    `${-(image.h * sourceY / visible)}px`;
+
+}
+
+
+function updateImageVisualForElement(
+  element,
+  image
+){
+
+  element.style.left =
+    `${image.x + state.composition.globalX + state.composition.centerOffsetX}px`;
+
+  element.style.top =
+    `${image.y + state.composition.globalY + state.composition.centerOffsetY}px`;
+
+  element.style.width =
+    `${image.w}px`;
+
+  element.style.height =
+    `${image.h}px`;
+
+  element.style.opacity =
+    `${1-image.transparency/100}`;
+
+  element.style.filter =
+    `brightness(${image.brightness}%) contrast(${image.contrast}%)`;
+
+  element.classList.toggle(
+    "image-front",
+    image.layer === "front"
+  );
+
+  element.classList.toggle(
+    "image-back",
+    image.layer !== "front"
+  );
+
+  updateImageCropVisual(
+    element,
+    image
+  );
+
+}
+
+
+function updateImageVisual(image){
+
+  const element =
+    Array.from(
+      document.querySelectorAll(".imported-image")
+    ).find(
+      candidate => candidate.dataset.id === image.id
+    );
+
+  if(!element){
+    return;
+  }
+
+  updateImageVisualForElement(
+    element,
+    image
+  );
+
+  positionImageToolbar();
+
+}
+
+
+function positionImageToolbar(){
+
+  const toolbar =
+    document.querySelector(".image-toolbar");
+
+  const image =
+    selectedImageId
+      ? imageById(selectedImageId)
+      : null;
+
+  if(!toolbar || !image){
+    return;
+  }
+
+  const page =
+    PAGES[state.page.key];
+
+  const toolbarRect =
+    toolbar.getBoundingClientRect();
+
+  const halfW =
+    toolbarRect.width/2;
+
+  const visualX =
+    image.x +
+    state.composition.globalX +
+    state.composition.centerOffsetX;
+
+  const visualY =
+    image.y +
+    state.composition.globalY +
+    state.composition.centerOffsetY;
+
+  const left =
+    clamp(
+      visualX,
+      8+halfW,
+      page.w-8-halfW
+    );
+
+  const spaceAbove =
+    visualY-image.h/2;
+
+  const above =
+    spaceAbove >= toolbarRect.height+12;
+
+  toolbar.style.left =
+    `${left}px`;
+
+  if(above){
+    toolbar.style.top =
+      `${Math.max(8,spaceAbove-8)}px`;
+
+    toolbar.style.transform =
+      "translate(-50%,-100%)";
+  }
+  else{
+    toolbar.style.top =
+      `${Math.min(page.h-toolbarRect.height-8,visualY+image.h/2+8)}px`;
+
+    toolbar.style.transform =
+      "translate(-50%,0)";
+  }
+
+}
+
+
+function imageRangeField(
+  label,
+  min,
+  max,
+  value,
+  outputText,
+  onInput
+){
+
+  const wrapper =
+    document.createElement("div");
+
+  wrapper.className =
+    "image-field";
+
+  const labelElement =
+    document.createElement("label");
+
+  labelElement.textContent =
+    label;
+
+  const range =
+    document.createElement("input");
+
+  range.type = "range";
+  range.min = min;
+  range.max = max;
+  range.step = 1;
+  range.value = value;
+
+  const output =
+    document.createElement("output");
+
+  output.textContent =
+    outputText(value);
+
+  range.addEventListener(
+    "input",
+    () => {
+      const numeric =
+        Number(range.value);
+
+      output.textContent =
+        outputText(numeric);
+
+      onInput(numeric);
+    }
+  );
+
+  wrapper.append(
+    labelElement,
+    range,
+    output
+  );
+
+  return wrapper;
+
+}
+
+
+function createImageToolbar(image){
+
+  const toolbar =
+    document.createElement("div");
+
+  toolbar.className =
+    "image-toolbar";
+
+  toolbar.addEventListener(
+    "pointerdown",
+    event => event.stopPropagation()
+  );
+
+  const title =
+    document.createElement("div");
+
+  title.className =
+    "image-toolbar-title";
+
+  const titleText =
+    document.createElement("span");
+
+  titleText.textContent =
+    image.name || "Image";
+
+  const closeButton =
+    document.createElement("button");
+
+  closeButton.type = "button";
+  closeButton.className = "image-close";
+  closeButton.textContent = "×";
+  closeButton.title = "Fermer les réglages";
+  closeButton.setAttribute("aria-label","Fermer les réglages");
+
+  closeButton.addEventListener(
+    "click",
+    event => {
+      event.stopPropagation();
+      selectedImageId = null;
+      renderImages();
+      $("status").textContent = "Réglages de l'image fermés.";
+    }
+  );
+
+  title.append(
+    titleText,
+    closeButton
+  );
+
+  toolbar.append(title);
+
+  toolbar.append(
+    imageRangeField(
+      "Taille",
+      40,
+      600,
+      Math.round(image.w),
+      value => `${value} px`,
+      value => {
+        image.w = value;
+        image.h = Math.max(20,Math.round(value/image.aspect));
+        updateImageVisual(image);
+        queueSave();
+      }
+    ),
+    imageRangeField(
+      "Transparence",
+      0,
+      100,
+      Math.round(image.transparency),
+      value => `${value} %`,
+      value => {
+        image.transparency = value;
+        updateImageVisual(image);
+        queueSave();
+      }
+    ),
+    imageRangeField(
+      "Luminosité",
+      0,
+      200,
+      Math.round(image.brightness),
+      value => `${value} %`,
+      value => {
+        image.brightness = value;
+        updateImageVisual(image);
+        queueSave();
+      }
+    ),
+    imageRangeField(
+      "Contraste",
+      0,
+      200,
+      Math.round(image.contrast),
+      value => `${value} %`,
+      value => {
+        image.contrast = value;
+        updateImageVisual(image);
+        queueSave();
+      }
+    )
+  );
+
+  const cropTitle =
+    document.createElement("div");
+
+  cropTitle.className =
+    "image-toolbar-section";
+
+  cropTitle.textContent =
+    "Recadrage";
+
+  toolbar.append(cropTitle);
+
+  toolbar.append(
+    imageRangeField(
+      "Rognage",
+      0,
+      45,
+      Math.round(image.crop),
+      value => `${value} % des bords`,
+      value => {
+        image.crop = value;
+        updateImageVisual(image);
+        queueSave();
+      }
+    ),
+    imageRangeField(
+      "Cadrage horizontal",
+      0,
+      100,
+      Math.round(image.cropX),
+      value => `${value} %`,
+      value => {
+        image.cropX = value;
+        updateImageVisual(image);
+        queueSave();
+      }
+    ),
+    imageRangeField(
+      "Cadrage vertical",
+      0,
+      100,
+      Math.round(image.cropY),
+      value => `${value} %`,
+      value => {
+        image.cropY = value;
+        updateImageVisual(image);
+        queueSave();
+      }
+    )
+  );
+
+  const actions =
+    document.createElement("div");
+
+  actions.className =
+    "image-toolbar-actions";
+
+  const forwardButton =
+    document.createElement("button");
+
+  forwardButton.type = "button";
+  forwardButton.className = "image-layer";
+  forwardButton.textContent = "Avancer";
+  forwardButton.title =
+    "Avancer l'image d'un niveau dans l'ordre d'affichage";
+
+  forwardButton.addEventListener(
+    "click",
+    event => {
+      event.stopPropagation();
+
+      if(
+        moveLayer(
+          tokenForImage(image.id),
+          1
+        )
+      ){
+        selectedImageId = image.id;
+        $("status").textContent =
+          "Image avancée d'un niveau.";
+      }
+    }
+  );
+
+  const backButton =
+    document.createElement("button");
+
+  backButton.type = "button";
+  backButton.className = "image-layer";
+  backButton.textContent = "Reculer";
+  backButton.title =
+    "Reculer l'image d'un niveau dans l'ordre d'affichage";
+
+  backButton.addEventListener(
+    "click",
+    event => {
+      event.stopPropagation();
+
+      if(
+        moveLayer(
+          tokenForImage(image.id),
+          -1
+        )
+      ){
+        selectedImageId = image.id;
+        $("status").textContent =
+          "Image reculée d'un niveau.";
+      }
+    }
+  );
+
+  const duplicateButton =
+    document.createElement("button");
+
+  duplicateButton.type = "button";
+  duplicateButton.className = "image-layer";
+  duplicateButton.textContent = "Dupliquer";
+  duplicateButton.title = "Dupliquer cette image";
+
+  duplicateButton.addEventListener(
+    "click",
+    event => {
+      event.stopPropagation();
+      copiedImage = copy(image);
+      duplicateImageFromData(
+        image,
+        image.id
+      );
+    }
+  );
+
+  const deleteButton =
+    document.createElement("button");
+
+  deleteButton.type = "button";
+  deleteButton.className = "image-delete";
+  deleteButton.textContent = "Supprimer";
+  deleteButton.title = "Supprimer cette image";
+
+  deleteButton.addEventListener(
+    "click",
+    event => {
+      event.stopPropagation();
+      state.images = state.images.filter(
+        item => item.id !== image.id
+      );
+
+      ensureLayerOrder();
+
+      state.layerOrder =
+        state.layerOrder.filter(
+          token => token !== tokenForImage(image.id)
+        );
+
+      selectedImageId = null;
+      renderImages();
+      queueSave();
+      $("status").textContent = "Image supprimée.";
+    }
+  );
+
+  const imageLayerIndex =
+    layerIndex(tokenForImage(image.id));
+
+  const lastLayerIndex =
+    ensureLayerOrder().length - 1;
+
+  forwardButton.disabled =
+    imageLayerIndex >= lastLayerIndex;
+
+  backButton.disabled =
+    imageLayerIndex <= 0;
+
+  actions.append(
+    forwardButton,
+    backButton,
+    duplicateButton,
+    deleteButton
+  );
+
+  toolbar.append(actions);
+
+  return toolbar;
+
+}
+
+
+function selectImage(id){
+
+  if(!imageById(id)){
+    return;
+  }
+
+  selectedImageId = id;
+
+  document
+    .querySelectorAll(".petal.selected")
+    .forEach(petal => petal.classList.remove("selected"));
+
+  document
+    .querySelectorAll(".petal-editor.selected")
+    .forEach(editor => editor.classList.remove("selected"));
+
+  $("status").textContent =
+    "Image sélectionnée — réglages affichés sur l'image.";
+
+  renderImages();
+
+}
+
+
+function startImageDrag(
+  event,
+  id
+){
+
+  if(event.button !== 0){
+    return;
+  }
+
+  const image = imageById(id);
+
+  if(!image){
+    return;
+  }
+
+  selectImage(id);
+  event.preventDefault();
+
+  const page = PAGES[state.page.key];
+  const rect = $("flower").getBoundingClientRect();
+
+  drag = {
+    type:"image",
+    imageId:id,
+    startClientX:event.clientX,
+    startClientY:event.clientY,
+    startX:image.x,
+    startY:image.y,
+    pageW:page.w,
+    pageH:page.h,
+    screenW:rect.width,
+    screenH:rect.height,
+    scale:state.composition.scale
+  };
+
+  document.body.style.userSelect = "none";
+
+  window.addEventListener(
+    "pointermove",
+    dragMove
+  );
+
+  window.addEventListener(
+    "pointerup",
+    dragStop,
+    {once:true}
+  );
+
+}
+
+
+function renderImages(){
+
+  ensureLayerOrder();
+
+  const wrap = $("images");
+
+  if(!wrap){
+    return;
+  }
+
+  wrap.innerHTML = "";
+
+  state.images.forEach(image => {
+
+    const element =
+      document.createElement("div");
+
+    element.className =
+      `imported-image ${image.layer === "front" ? "image-front" : "image-back"}`;
+
+    element.dataset.id = image.id;
+
+    element.style.zIndex =
+      String(layerZ(tokenForImage(image.id)));
+
+    const inner =
+      document.createElement("img");
+
+    inner.className =
+      "imported-image-inner";
+
+    inner.src = image.src;
+    inner.alt = image.name || "Image importée";
+    inner.draggable = false;
+
+    element.append(inner);
+
+    updateImageVisualForElement(
+      element,
+      image
+    );
+
+    if(selectedImageId === image.id){
+      element.classList.add("selected");
+    }
+
+    element.addEventListener(
+      "pointerdown",
+      event => startImageDrag(event,image.id)
+    );
+
+    element.addEventListener(
+      "click",
+      event => {
+        event.stopPropagation();
+        selectImage(image.id);
+      }
+    );
+
+    wrap.append(element);
+
+  });
+
+  const selected =
+    selectedImageId
+      ? imageById(selectedImageId)
+      : null;
+
+  if(selected){
+    wrap.append(
+      createImageToolbar(selected)
+    );
+
+    requestAnimationFrame(positionImageToolbar);
+  }
+
+}
+
+
+
+/* =========================================================
+   ORDRE D'AFFICHAGE UNIFIE
+   ========================================================= */
+
+function tokenForPetal(index){
+  return `petal:${index}`;
+}
+
+
+function tokenForImage(id){
+  return `image:${id}`;
+}
+
+
+function layerTokenIsValid(token){
+  if(token === "stem" || token === "center"){
+    return true;
+  }
+
+  if(typeof token !== "string"){
+    return false;
+  }
+
+  if(token.startsWith("petal:")){
+    const index = Number(token.slice(6));
+    return Number.isInteger(index) &&
+      index >= 0 &&
+      index < state.petals.length;
+  }
+
+  if(token.startsWith("image:")){
+    const id = token.slice(6);
+    return Boolean(id) && Boolean(imageById(id));
+  }
+
+  return false;
+}
+
+
+function defaultLayerOrder(){
+  const backImages =
+    state.images
+      .filter(image => image.layer !== "front")
+      .map(image => tokenForImage(image.id));
+
+  const frontImages =
+    state.images
+      .filter(image => image.layer === "front")
+      .map(image => tokenForImage(image.id));
+
+  return [
+    "stem",
+    ...backImages,
+    ...state.petals.map(
+      (_,index) => tokenForPetal(index)
+    ),
+    ...frontImages,
+    "center"
+  ];
+}
+
+
+function ensureLayerOrder(){
+  const defaults =
+    defaultLayerOrder();
+
+  const raw =
+    Array.isArray(state.layerOrder)
+      ? state.layerOrder
+      : [];
+
+  const seen =
+    new Set();
+
+  const order =
+    raw.filter(token => {
+      if(!layerTokenIsValid(token) || seen.has(token)){
+        return false;
+      }
+
+      seen.add(token);
+      return true;
+    });
+
+  if(!order.length){
+    state.layerOrder = defaults.slice();
+    return state.layerOrder;
+  }
+
+  defaults.forEach(token => {
+    if(seen.has(token)){
+      return;
+    }
+
+    /* Insérer au plus près de la position prévue par défaut. */
+    const defaultIndex =
+      defaults.indexOf(token);
+
+    let insertAt = order.length;
+
+    for(let i=defaultIndex-1;i>=0;i--){
+      const previousToken = defaults[i];
+      const previousIndex = order.indexOf(previousToken);
+      if(previousIndex >= 0){
+        insertAt = previousIndex + 1;
+        break;
+      }
+    }
+
+    order.splice(insertAt,0,token);
+    seen.add(token);
+  });
+
+  state.layerOrder = order;
+  return state.layerOrder;
+}
+
+
+function layerIndex(token){
+  const order = ensureLayerOrder();
+  return order.indexOf(token);
+}
+
+
+function layerZ(token){
+  const index = layerIndex(token);
+  /* Aucun objet ne peut passer sous le fond blanc : même le niveau 0
+     reste dans le plan interactif de la fleur. */
+  return 100 + Math.max(0,index);
+}
+
+
+function moveLayer(token,direction){
+  const order = ensureLayerOrder();
+  const index = order.indexOf(token);
+
+  if(index < 0){
+    return false;
+  }
+
+  const nextIndex =
+    direction > 0
+      ? index + 1
+      : index - 1;
+
+  if(nextIndex < 0 || nextIndex >= order.length){
+    return false;
+  }
+
+  [
+    order[index],
+    order[nextIndex]
+  ] = [
+    order[nextIndex],
+    order[index]
+  ];
+
+  /* Maintien d'une information de compatibilité pour les anciennes sauvegardes. */
+  if(token.startsWith("image:")){
+    const image = imageById(token.slice(6));
+
+    if(image){
+      const highestPetal =
+        Math.max(
+          ...state.petals.map(
+            (_,i) => layerIndex(tokenForPetal(i))
+          ),
+          -1
+        );
+
+      image.layer =
+        layerIndex(token) > highestPetal
+          ? "front"
+          : "back";
+    }
+  }
+
+  render();
+  return true;
+}
+
+
+function refreshLayerButtons(){
+  ensureLayerOrder();
+
+  const controls = [
+    [
+      $("centerForwardBtn"),
+      $("centerBackBtn"),
+      "center"
+    ],
+    [
+      $("stemForwardBtn"),
+      $("stemBackBtn"),
+      "stem"
+    ]
+  ];
+
+  controls.forEach(
+    ([forward,back,token]) => {
+      if(!forward || !back){
+        return;
+      }
+
+      const index = layerIndex(token);
+      const length = state.layerOrder.length;
+
+      forward.disabled =
+        index >= length-1;
+
+      back.disabled =
+        index <= 0;
+    }
+  );
+}
+
+
+/* =========================================================
+   RENDU
+   ========================================================= */
+
+function render(){
+
+  try{
+
+    readControls();
+
+
+    state.petals =
+      state.petals.map(
+        (petal,index) =>
+          normalizePetal(
+            petal,
+            index,
+            state.font
+          )
+      );
+
+
+    ensureLayerOrder();
+
+    const page =
+      PAGES[
+        state.page.key
+      ];
+
+
+    document.documentElement.style
+      .setProperty(
+        "--page-width",
+        `${page.w}px`
+      );
+
+
+    document.documentElement.style
+      .setProperty(
+        "--page-height",
+        `${page.h}px`
+      );
+
+
+    renderBackground();
+
+    renderHeader();
+
+    renderCenter();
+
+    renderStem();
+
+    renderPetals();
+
+    renderImages();
+
+    refreshOutputs();
+
+    refreshLayerButtons();
+
+    queueSave();
+
+  }
+  catch(error){
+
+    console.error(
+      "Erreur de rendu :",
+      error
+    );
+
+
+    $("status").textContent =
+      "Erreur de rendu. Appuie sur F12 pour voir le détail.";
+
+  }
+
+}
+
+
+/* =========================================================
+   DRAG PETAL
+   ========================================================= */
+
+function startPetalDrag(
+  event,
+  index
+){
+
+  if(
+    event.button !==
+    0
+  ){
+
+    return;
+
+  }
+
+
+  event.preventDefault();
+
+
+  const page =
+    PAGES[
+      state.page.key
+    ];
+
+
+  const rect =
+    $("flower")
+      .getBoundingClientRect();
+
+
+  const scale =
+    state.composition.scale;
+
+
+  const data =
+    state.petals[index];
+
+
+  drag = {
+
+    type:"petal",
+
+    index,
+
+    startClientX:
+      event.clientX,
+
+    startClientY:
+      event.clientY,
+
+    startX:
+      state.composition.mode ===
+      "auto"
+        ? data.x
+        : data.freeX,
+
+    startY:
+      state.composition.mode ===
+      "auto"
+        ? data.y
+        : data.freeY,
+
+    pageW:
+      page.w,
+
+    pageH:
+      page.h,
+
+    screenW:
+      rect.width,
+
+    screenH:
+      rect.height,
+
+    scale
+
+  };
+
+
+  document.body.style.userSelect =
+    "none";
+
+
+  window.addEventListener(
+    "pointermove",
+    dragMove
+  );
+
+
+  window.addEventListener(
+    "pointerup",
+    dragStop,
+    {
+      once:true
+    }
+  );
+
+}
+
+
+/* =========================================================
+   SECURITE DE CLIC DES CALQUES
+   ========================================================= */
+
+/*
+  Certains calques pleine feuille (notamment le SVG de la tige) peuvent
+  encore apparaître dans la chaîne de hit-test alors qu'ils sont visuellement
+  derrière un autre objet. On utilise donc elementsFromPoint() comme filet de
+  sécurité : on recherche tous les objets présents sous le pointeur puis on
+  choisit celui qui est réellement le plus haut dans layerOrder.
+
+  Le fond blanc n'est jamais candidat et aucun objet n'est autorisé à passer
+  sous lui. Cela permet de conserver le clic et le déplacement même au niveau
+  de calque le plus reculé.
+*/
+
+let fallbackPointerDispatching = false;
+
+function tokenFromHitElement(element){
+
+  if(!element){
+    return null;
+  }
+
+  const petal =
+    element.closest
+      ? element.closest('.petal')
+      : null;
+
+  if(petal && petal.dataset.index !== undefined){
+    return {
+      token:tokenForPetal(Number(petal.dataset.index)),
+      element:petal
+    };
+  }
+
+  const image =
+    element.closest
+      ? element.closest('.imported-image')
+      : null;
+
+  if(image && image.dataset.id){
+    return {
+      token:tokenForImage(image.dataset.id),
+      element:image
+    };
+  }
+
+  if(
+    element.id === 'center' ||
+    (element.closest && element.closest('#center'))
+  ){
+    return {
+      token:'center',
+      element:$('center')
+    };
+  }
+
+  if(
+    element.id === 'stemHitPath' ||
+    element.id === 'stemPath' ||
+    element.id === 'leafLP' ||
+    element.id === 'leafRP'
+  ){
+    return {
+      token:'stem',
+      element:$('stemHitPath')
+    };
+  }
+
+  return null;
+}
+
+function clonePointerEvent(event){
+
+  return new PointerEvent(
+    'pointerdown',
+    {
+      bubbles:true,
+      cancelable:true,
+      composed:true,
+      pointerId:event.pointerId,
+      pointerType:event.pointerType || 'mouse',
+      isPrimary:event.isPrimary !== false,
+      button:event.button,
+      buttons:event.buttons,
+      clientX:event.clientX,
+      clientY:event.clientY,
+      screenX:event.screenX,
+      screenY:event.screenY,
+      ctrlKey:event.ctrlKey,
+      shiftKey:event.shiftKey,
+      altKey:event.altKey,
+      metaKey:event.metaKey
+    }
+  );
+}
+
+document.addEventListener(
+  'pointerdown',
+  event => {
+
+    if(
+      fallbackPointerDispatching ||
+      event.button !== 0
+    ){
+      return;
+    }
+
+    const flower = $('flower');
+
+    if(
+      !flower ||
+      !flower.contains(event.target)
+    ){
+      return;
+    }
+
+    if(
+      event.target.closest &&
+      event.target.closest('.image-toolbar')
+    ){
+      return;
+    }
+
+    /* Les vrais objets interactifs n'ont pas besoin du filet de sécurité. */
+    const directTarget =
+      event.target.closest
+        ? event.target.closest('.petal,.imported-image,#center,#stemHitPath')
+        : null;
+
+    if(directTarget){
+      return;
+    }
+
+    const underPointer =
+      document.elementsFromPoint(
+        event.clientX,
+        event.clientY
+      );
+
+    const candidates = [];
+    const seen = new Set();
+
+    underPointer.forEach(element => {
+
+      const hit =
+        tokenFromHitElement(element);
+
+      if(!hit || seen.has(hit.token)){
+        return;
+      }
+
+      seen.add(hit.token);
+
+      if(
+        layerTokenIsValid(hit.token)
+      ){
+        candidates.push(hit);
+      }
+
+    });
+
+    if(!candidates.length){
+      return;
+    }
+
+    candidates.sort(
+      (a,b) =>
+        layerIndex(b.token) -
+        layerIndex(a.token)
+    );
+
+    const chosen =
+      candidates[0];
+
+    if(!chosen || !chosen.element){
+      return;
+    }
+
+    fallbackPointerDispatching = true;
+
+    try{
+      chosen.element.dispatchEvent(
+        clonePointerEvent(event)
+      );
+
+      event.preventDefault();
+
+    }
+    finally{
+      fallbackPointerDispatching = false;
+    }
+
+  },
+  true
+);
+
+
+/* =========================================================
+   DRAG COEUR
+   ========================================================= */
+
+$("center").addEventListener(
+  "pointerdown",
+  event => {
+
+    const imageWasSelected =
+      selectedImageId !== null;
+
+    selectedImageId = null;
+
+    if(imageWasSelected){
+      renderImages();
+    }
+
+    if(
+      event.button !==
+      0
+    ){
+
+      return;
+
+    }
+
+
+    const controlsPane =
+      document.querySelector(".controls");
+
+    const centerSection =
+      $("centerSection");
+
+    if(controlsPane && centerSection){
+
+      const paneRect =
+        controlsPane.getBoundingClientRect();
+
+      const sectionRect =
+        centerSection.getBoundingClientRect();
+
+      const targetTop =
+        controlsPane.scrollTop +
+        sectionRect.top -
+        paneRect.top -
+        8;
+
+      controlsPane.scrollTo({
+        top:Math.max(0,targetTop),
+        behavior:"smooth"
+      });
+
+    }
+
+
+    event.preventDefault();
+
+
+    const page =
+      PAGES[
+        state.page.key
+      ];
+
+
+    const rect =
+      $("flower")
+        .getBoundingClientRect();
+
+
+    drag = {
+
+      type:"center",
+
+      startClientX:
+        event.clientX,
+
+      startClientY:
+        event.clientY,
+
+      startX:
+        state.center.x,
+
+      startY:
+        state.center.y,
+
+      pageW:
+        page.w,
+
+      pageH:
+        page.h,
+
+      screenW:
+        rect.width,
+
+      screenH:
+        rect.height,
+
+      scale:
+        state.composition.scale
+
+    };
+
+
+    $("status").textContent =
+      "Déplacement du cœur";
+
+
+    document.body.style.userSelect =
+      "none";
+
+
+    window.addEventListener(
+      "pointermove",
+      dragMove
+    );
+
+
+    window.addEventListener(
+      "pointerup",
+      dragStop,
+      {
+        once:true
+      }
+    );
+
+  }
+);
+
+
+/* =========================================================
+   SELECTION TIGE
+   ========================================================= */
+
+$("stemHitPath").addEventListener(
+  "pointerdown",
+  event => {
+
+    if(event.button !== 0){
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    selectedImageId = null;
+    renderImages();
+
+    const controlsPane =
+      document.querySelector(".controls");
+
+    const stemSection =
+      $("stemSection");
+
+    if(controlsPane && stemSection){
+
+      const paneRect =
+        controlsPane.getBoundingClientRect();
+
+      const sectionRect =
+        stemSection.getBoundingClientRect();
+
+      const targetTop =
+        controlsPane.scrollTop +
+        sectionRect.top -
+        paneRect.top -
+        8;
+
+      controlsPane.scrollTo({
+        top:Math.max(0,targetTop),
+        behavior:"smooth"
+      });
+
+    }
+
+    $("status").textContent =
+      "Tige sélectionnée — réglages affichés.";
+
+  }
+);
+
+
+/* =========================================================
+   DRAG MOUVEMENT
+   ========================================================= */
+
+function dragMove(
+  event
+){
+
+  if(!drag){
+    return;
+  }
+
+
+  const dx =
+    (
+      event.clientX -
+      drag.startClientX
+    ) *
+    drag.pageW /
+    drag.screenW /
+    drag.scale;
+
+
+  const dy =
+    (
+      event.clientY -
+      drag.startClientY
+    ) *
+    drag.pageH /
+    drag.screenH /
+    drag.scale;
+
+
+  if(
+    drag.type ===
+    "center"
+  ){
+
+    state.center.x =
+      Math.round(
+        drag.startX +
+        dx
+      );
+
+
+    state.center.y =
+      Math.round(
+        drag.startY +
+        dy
+      );
+
+
+    $("centerX").value =
+      state.center.x;
+
+
+    $("centerY").value =
+      state.center.y;
+
+
+    render();
+
+  }
+  else if(
+    drag.type ===
+    "image"
+  ){
+
+    const image =
+      imageById(drag.imageId);
+
+    if(!image){
+      return;
+    }
+
+    image.x =
+      Math.round(
+        drag.startX +
+        dx
+      );
+
+    image.y =
+      Math.round(
+        drag.startY +
+        dy
+      );
+
+    updateImageVisual(image);
+    positionImageToolbar();
+
+  }
+  else{
+
+    const data =
+      state.petals[
+        drag.index
+      ];
+
+
+    if(
+      state.composition.mode ===
+      "auto"
+    ){
+
+      data.x =
+        Math.round(
+          drag.startX +
+          dx
+        );
+
+
+      data.y =
+        Math.round(
+          drag.startY +
+          dy
+        );
+
+    }
+    else{
+
+      data.freeX =
+        Math.round(
+          drag.startX +
+          dx
+        );
+
+
+      data.freeY =
+        Math.round(
+          drag.startY +
+          dy
+        );
+
+    }
+
+
+    renderPetals();
+
+    updatePetalPositionControls(
+      drag.index
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   FIN DRAG
+   ========================================================= */
+
+function dragStop(){
+
+  window.removeEventListener(
+    "pointermove",
+    dragMove
+  );
+
+
+  document.body.style.userSelect =
+    "";
+
+
+  queueSave();
+
+
+  drag =
+    null;
+
+}
+
+
+/* =========================================================
+   CONTROLES POSITION PETAL
+   ========================================================= */
+
+function updatePetalPositionControls(
+  index
+){
+
+  const editor =
+    document.querySelector(
+      `.petal-editor[data-index="${index}"]`
+    );
+
+
+  if(!editor){
+    return;
+  }
+
+
+  const data =
+    state.petals[index];
+
+
+  const x =
+    editor.querySelector(
+      ".p-x"
+    );
+
+
+  const y =
+    editor.querySelector(
+      ".p-y"
+    );
+
+
+  if(
+    state.composition.mode ===
+    "auto"
+  ){
+
+    x.value =
+      data.x;
+
+    y.value =
+      data.y;
+
+  }
+  else{
+
+    x.value =
+      data.freeX;
+
+    y.value =
+      data.freeY;
+
+  }
+
+
+  refreshOutputs();
+
+}
+
+
+/* =========================================================
+   MODE AUTO / LIBRE
+   ========================================================= */
+
+function changeMode(
+  value
+){
+
+  if(
+    value ===
+    state.composition.mode
+  ){
+
+    return;
+
+  }
+
+
+  if(
+    value ===
+    "free"
+  ){
+
+    state.petals.forEach(
+      (petal,index) => {
+
+        const position =
+          autoPosition(
+            index
+          );
+
+
+        const origin =
+          petalsOrigin();
+
+
+        const scale =
+          state.composition.scale;
+
+
+        petal.freeX =
+          Math.round(
+            (
+              position.x -
+              origin.x
+            ) /
+            scale
+          );
+
+
+        petal.freeY =
+          Math.round(
+            (
+              position.y -
+              origin.y
+            ) /
+            scale
+          );
+
+      }
+    );
+
+  }
+
+
+  state.composition.mode =
+    value;
+
+
+  buildEditors();
+
+  render();
+
+}
+
+
+/* =========================================================
+   AUTO
+   ========================================================= */
+
+function autoArrange(){
+
+  state.composition.mode =
+    "auto";
+
+
+  $("mode").value =
+    "auto";
+
+
+  state.petals.forEach(
+    petal => {
+
+      petal.x =
+        0;
+
+      petal.y =
+        0;
+
+    }
+  );
+
+
+  applySixPetalPresetCoordinates();
+
+  buildEditors();
+
+  render();
+
+}
+
+
+/* =========================================================
+   OPTIMISATION
+   ========================================================= */
+
+function optimizeLayout(){
+
+  state.composition.mode =
+    "auto";
+
+
+  $("mode").value =
+    "auto";
+
+
+  state.petals.forEach(
+    petal => {
+
+      petal.x =
+        0;
+
+      petal.y =
+        0;
+
+    }
+  );
+
+
+  const radiusMap = {
+
+    3:160,
+    4:170,
+    5:180,
+    6:190,
+    7:200,
+    8:210
+
+  };
+
+
+  state.composition.radius =
+    radiusMap[
+      state.petals.length
+    ] ||
+    190;
+
+
+  $("radius").value =
+    state.composition.radius;
+
+
+  buildEditors();
+
+  render();
+
+}
+
+
+/* =========================================================
+   COORDONNEES STANDARD POUR LES FLEURS A 6 PETALES
+   ========================================================= */
+
+function applySixPetalPresetCoordinates(){
+
+  if(state.petals.length !== 6){
+    return false;
+  }
+
+  state.composition.globalX = -247;
+  state.composition.globalY = -111;
+
+  /* Annule un éventuel décalage interne issu du centrage manuel. */
+  state.composition.centerOffsetX = 0;
+  state.composition.centerOffsetY = 0;
+
+  const offsets = [
+    {x:-2,  y:21},
+    {x:-25, y:16},
+    {x:-28, y:-31},
+    {x:1,   y:-48},
+    {x:19,  y:-26},
+    {x:28,  y:28}
+  ];
+
+  state.petals.forEach((petal,index) => {
+    const offset = offsets[index];
+
+    if(state.composition.mode === "auto"){
+      petal.x = offset.x;
+      petal.y = offset.y;
+    }
+    else{
+      petal.freeX = offset.x;
+      petal.freeY = offset.y;
+    }
+  });
+
+  state.center.x = -97;
+  state.center.y = -108;
+
+  state.decor.x = 0;
+  state.decor.y = 95;
+
+  return true;
+
+}
+
+
+/* =========================================================
+   NOUVELLE FLEUR
+   ========================================================= */
+
+function newBlank(){
+
+  selectedImageId = null;
+
+  state =
+    copy(
+      DEFAULT
+    );
+
+
+  state.center.text =
+    "Thème principal";
+
+
+  state.header.title =
+    "Fleur lexicale";
+
+
+  state.header.sub =
+    "";
+
+
+  state.petals =
+    state.petals.map(
+      petal => ({
+
+        ...petal,
+
+        title:"",
+        contentHtml:"",
+
+        x:0,
+        y:0
+
+      })
+    );
+
+
+  applySixPetalPresetCoordinates();
+
+  writeControls();
+
+  buildEditors();
+
+  render();
+
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+function resetAll(){
+
+  selectedImageId = null;
+
+  state =
+    copy(
+      DEFAULT
+    );
+
+
+  selectedPetal =
+    0;
+
+
+  applySixPetalPresetCoordinates();
+
+  writeControls();
+
+  buildEditors();
+
+  render();
+
+}
+
+
+/* =========================================================
+   PALETTE
+   ========================================================= */
+
+function applyPalette(){
+
+  const colors =
+    PALETTES[
+      $("palette").value
+    ];
+
+
+  if(!colors){
+    return;
+  }
+
+
+  state.petals.forEach(
+    (petal,index) => {
+
+      petal.color =
+        colors[
+          index %
+          colors.length
+        ];
+
+    }
+  );
+
+
+  buildEditors();
+
+  render();
+
+}
+
+
+/* =========================================================
+   SAUVEGARDE LOCALE
+   ========================================================= */
+
+function queueSave(){
+
+  scheduleHistoryCommit();
+
+  if(
+    !state.autosave
+  ){
+
+    return;
+
+  }
+
+
+  clearTimeout(
+    saveTimer
+  );
+
+
+  saveTimer =
+    setTimeout(
+      () => {
+
+        try{
+
+          localStorage.setItem(
+            "fleurLexicaleState",
+            JSON.stringify(
+              state
+            )
+          );
+
+
+          $("saveState").textContent =
+            `Sauvegardé à ${
+              new Date()
+                .toLocaleTimeString(
+                  "fr-FR",
+                  {
+                    hour:"2-digit",
+                    minute:"2-digit"
+                  }
+                )
+            }`;
+
+        }
+        catch(error){
+
+          console.warn(
+            "Sauvegarde locale impossible :",
+            error
+          );
+
+        }
+
+      },
+      500
+    );
+
+}
+
+
+function restoreLocal(){
+
+  try{
+
+    const saved =
+      localStorage.getItem(
+        "fleurLexicaleState"
+      );
+
+
+    if(!saved){
+      return false;
+    }
+
+
+    state =
+      normalizeState(
+        JSON.parse(
+          saved
+        )
+      );
+
+
+    selectedPetal =
+      0;
+
+    selectedImageId =
+      null;
+
+
+    writeControls();
+
+    buildEditors();
+
+    render();
+
+
+    $("saveState").textContent =
+      "Dernière création restaurée.";
+
+
+    return true;
+
+  }
+  catch(error){
+
+    console.warn(
+      "Restauration impossible :",
+      error
+    );
+
+
+    return false;
+
+  }
+
+}
+
+
+/* =========================================================
+   DOWNLOAD
+   ========================================================= */
+
+function downloadBlob(
+  blob,
+  filename
+){
+
+  const url =
+    URL.createObjectURL(
+      blob
+    );
+
+
+  const link =
+    document.createElement(
+      "a"
+    );
+
+
+  link.href =
+    url;
+
+  link.download =
+    filename;
+
+
+  document.body.append(
+    link
+  );
+
+
+  link.click();
+
+  link.remove();
+
+
+  setTimeout(
+    () => {
+
+      URL.revokeObjectURL(
+        url
+      );
+
+    },
+    1500
+  );
+
+}
+
+
+/* =========================================================
+   JSON
+   ========================================================= */
+
+$("saveBtn").addEventListener(
+  "click",
+  () => {
+
+    readControls();
+
+    syncEditors();
+
+
+    const blob =
+      new Blob(
+        [
+          JSON.stringify(
+            state,
+            null,
+            2
+          )
+        ],
+        {
+          type:
+            "application/json;charset=utf-8"
+        }
+      );
+
+
+    downloadBlob(
+      blob,
+      `${safeName(
+        state.header.title ||
+        state.center.text
+      )}.generafleur`
+    );
+
+
+    $("saveState").textContent =
+      "Projet enregistré.";
+
+  }
+);
+
+
+$("loadBtn").addEventListener(
+  "click",
+  () => {
+
+    $("fileInput").click();
+
+  }
+);
+
+
+$("fileInput").addEventListener(
+  "change",
+  event => {
+
+    const file =
+      event.target.files &&
+      event.target.files[0];
+
+
+    if(!file){
+      return;
+    }
+
+
+    const reader =
+      new FileReader();
+
+
+    reader.onload =
+      () => {
+
+        try{
+
+          state =
+            normalizeState(
+              JSON.parse(
+                reader.result
+              )
+            );
+
+
+          selectedPetal =
+            0;
+
+          selectedImageId =
+            null;
+
+
+          writeControls();
+
+          buildEditors();
+
+          render();
+
+
+          $("saveState").textContent =
+            "Fichier chargé.";
+
+        }
+        catch(error){
+
+          console.error(
+            error
+          );
+
+
+          alert(
+            "Le fichier projet GénéraFleur n'est pas valide."
+          );
+
+        }
+
+      };
+
+
+    reader.readAsText(
+      file,
+      "UTF-8"
+    );
+
+
+    event.target.value =
+      "";
+
+  }
+);
+
+
+/* =========================================================
+   IMPORT D'IMAGES
+   ========================================================= */
+
+$("fixedImageImportBtn").addEventListener(
+  "click",
+  () => {
+    $("imageInput").click();
+  }
+);
+
+
+$("imageInput").addEventListener(
+  "change",
+  event => {
+
+    const files =
+      Array.from(event.target.files || [])
+        .filter(file => file.type.startsWith("image/"));
+
+    if(!files.length){
+      return;
+    }
+
+    Promise.all(
+      files.map(file => new Promise((resolve,reject) => {
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+
+          const src = String(reader.result || "");
+          const probe = new Image();
+
+          probe.onload = () => {
+
+            const maxW = 260;
+            const naturalW = probe.naturalWidth || maxW;
+            const naturalH = probe.naturalHeight || Math.round(maxW/1.5);
+            const factor = Math.min(1,maxW/naturalW);
+            const w = Math.max(40,Math.round(naturalW*factor));
+            const h = Math.max(20,Math.round(naturalH*factor));
+
+            resolve({
+              id:makeImageId(),
+              name:file.name,
+              src,
+              aspect:w/h,
+              w,
+              h,
+              x:0,
+              y:0,
+              transparency:0,
+              brightness:100,
+              contrast:100,
+              crop:0,
+              cropX:50,
+              cropY:50,
+              layer:"front"
+            });
+
+          };
+
+          probe.onerror = () => reject(
+            new Error(`Impossible de lire l'image ${file.name}.`)
+          );
+
+          probe.src = src;
+
+        };
+
+        reader.onerror = () => reject(
+          new Error(`Impossible de charger ${file.name}.`)
+        );
+
+        reader.readAsDataURL(file);
+
+      }))
+    )
+    .then(images => {
+
+      const page = PAGES[state.page.key];
+
+      images.forEach((image,index) => {
+
+        const absoluteIndex =
+          state.images.length + index;
+
+        const column = absoluteIndex % 3;
+        const row = Math.floor(absoluteIndex/3);
+
+        image.x =
+          page.w/2 + (column-1)*220;
+
+        image.y =
+          Math.max(100,page.h/2 - 180 + row*170);
+
+        state.images.push(image);
+
+        ensureLayerOrder();
+
+        const imageToken =
+          tokenForImage(image.id);
+
+        const petalLayerIndices =
+          state.petals.map(
+            (_,petalIndex) =>
+              state.layerOrder.indexOf(
+                tokenForPetal(petalIndex)
+              )
+          ).filter(
+            index => index >= 0
+          );
+
+        const highestPetalIndex =
+          petalLayerIndices.length
+            ? Math.max(...petalLayerIndices)
+            : -1;
+
+        state.layerOrder.splice(
+          highestPetalIndex + 1,
+          0,
+          imageToken
+        );
+
+      });
+
+      selectedImageId =
+        images[images.length-1]?.id || null;
+
+      renderImages();
+      queueSave();
+
+      $("status").textContent =
+        `${images.length} image${images.length > 1 ? "s" : ""} importée${images.length > 1 ? "s" : ""}.`;
+
+    })
+    .catch(error => {
+
+      console.error("Import image :",error);
+
+      alert(
+        `Impossible d'importer une ou plusieurs images.\n\n${error.message}`
+      );
+
+    })
+    .finally(() => {
+      event.target.value = "";
+    });
+
+  }
+);
+
+
+/* =========================================================
+   NAVIGATION RAPIDE DU VOLET
+   ========================================================= */
+
+function jumpToSection(sectionId){
+
+  const controlsPane =
+    document.querySelector(".controls");
+
+  const section =
+    document.getElementById(sectionId);
+
+  if(!controlsPane || !section){
+    return;
+  }
+
+  const paneRect =
+    controlsPane.getBoundingClientRect();
+
+  const sectionRect =
+    section.getBoundingClientRect();
+
+  const targetTop =
+    controlsPane.scrollTop +
+    sectionRect.top -
+    paneRect.top -
+    8;
+
+  controlsPane.scrollTo({
+    top:Math.max(0,targetTop),
+    behavior:"smooth"
+  });
+
+  $("status").textContent =
+    `Section « ${section.querySelector(".section-title")?.textContent.trim() || "partie"} ».`;
+}
+
+document
+  .querySelectorAll("[data-jump-target]")
+  .forEach(button => {
+
+    button.addEventListener(
+      "click",
+      () => {
+        jumpToSection(button.dataset.jumpTarget);
+      }
+    );
+
+  });
+
+
+/* =========================================================
+   ACTIONS FIXES
+   ========================================================= */
+
+$("topBtn").addEventListener(
+  "click",
+  () => {
+    const controlsPane =
+      document.querySelector(".controls");
+
+    if(controlsPane){
+      controlsPane.scrollTo({
+        top:0,
+        behavior:"smooth"
+      });
+    }
+
+    $("status").textContent = "Haut de page.";
+  }
+);
+
+
+$("undoBtn").addEventListener(
+  "click",
+  undoAction
+);
+
+
+$("redoBtn").addEventListener(
+  "click",
+  redoAction
+);
+
+
+$("fixedSaveBtn").addEventListener(
+  "click",
+  () => {
+
+    const controlsPane =
+      document.querySelector(".controls");
+
+    const saveSection =
+      document.getElementById("saveBtn")
+        ?.closest("section");
+
+    if(controlsPane && saveSection){
+      controlsPane.scrollTo({
+        top:Math.max(0,saveSection.offsetTop-10),
+        behavior:"smooth"
+      });
+    }
+
+    $("status").textContent =
+      "Section Sauvegarde.";
+  }
+);
+
+
+$("finishBtn").addEventListener(
+  "click",
+  () => {
+
+    const controlsPane =
+      document.querySelector(".controls");
+
+    const exportSection =
+      $("exportSection");
+
+    if(controlsPane && exportSection){
+      controlsPane.scrollTo({
+        top:Math.max(0,exportSection.offsetTop-10),
+        behavior:"smooth"
+      });
+    }
+
+    selectedImageId = null;
+    renderImages();
+    $("status").textContent = "Prêt à exporter la fleur.";
+  }
+);
+
+
+/* =========================================================
+   EVENEMENTS CONTROLES GENERAUX
+   ========================================================= */
+
+const generalIds = [
+
+  "centerText",
+  "centerColor",
+  "centerShape",
+  "centerFontFamily",
+  "centerFont",
+  "centerSize",
+  "centerX",
+  "centerY",
+
+  "radius",
+  "scale",
+  "globalX",
+  "globalY",
+
+  "page",
+
+  "headerOn",
+  "headerTitle",
+  "headerSub",
+  "name",
+  "date",
+  "className",
+
+
+  "defaultShape",
+  "borderColor",
+  "borderWidth",
+  "shadow",
+  "hand",
+  "numbers",
+
+  "stemOn",
+  "stemH",
+  "stemW",
+  "stemColor",
+  "stemCurve",
+  "stemX",
+  "stemY",
+  "leafL",
+  "leafR",
+  "leafSize",
+  "leafColor",
+
+  "blank",
+  "blankCount"
+
+];
+
+
+generalIds.forEach(
+  id => {
+
+    const control =
+      $(id);
+
+
+    if(!control){
+      return;
+    }
+
+
+    control.addEventListener(
+      "input",
+      () => {
+
+        readControls();
+
+        refreshOutputs();
+
+        render();
+
+      }
+    );
+
+
+    control.addEventListener(
+      "change",
+      () => {
+
+        readControls();
+
+        refreshOutputs();
+
+        render();
+
+      }
+    );
+
+  }
+);
+
+
+/* =========================================================
+   POLICE GLOBALE
+   ========================================================= */
+
+$("font").addEventListener(
+  "change",
+  () => {
+
+    const requestedFont =
+      $("font").value;
+
+    const previousFont =
+      state.font ||
+      "Calibri";
+
+    if(
+      requestedFont ===
+      previousFont
+    ){
+
+      return;
+
+    }
+
+
+    const confirmed =
+      window.confirm(
+        "Cette action va appliquer la police « " +
+        requestedFont +
+        " » à toute la fleur : au cœur et à tous les pétales.\n\n" +
+        "Les choix de police individuels actuellement définis pour les pétales et le cœur seront remplacés.\n\n" +
+        "Continuer ?"
+      );
+
+
+    if(!confirmed){
+
+      $("font").value =
+        previousFont;
+
+      return;
+
+    }
+
+
+    state.font =
+      requestedFont;
+
+    state.center.fontFamily =
+      requestedFont;
+
+    state.petals.forEach(
+      petal => {
+
+        petal.fontFamily =
+          requestedFont;
+
+      }
+    );
+
+
+    buildEditors();
+
+    render();
+
+  }
+);
+
+
+/* =========================================================
+   MODE COMPOSITION
+   ========================================================= */
+
+$("mode").addEventListener(
+  "change",
+  event => {
+
+    changeMode(
+      event.target.value
+    );
+
+  }
+);
+
+
+/* =========================================================
+   NOMBRE PETALES
+   ========================================================= */
+
+$("count").addEventListener(
+  "change",
+  () => {
+
+    readControls();
+
+
+    const desired =
+      clamp(
+        Number(
+          $("count").value
+        ),
+        3,
+        8
+      );
+
+
+    while(
+      state.petals.length <
+      desired
+    ){
+
+      const index =
+        state.petals.length;
+
+
+      state.petals.push(
+        normalizePetal(
+          {
+            title:
+              `Pétale ${index+1}`,
+
+            color:
+              PALETTES.pastel[
+                index %
+                PALETTES.pastel.length
+              ],
+
+            contentHtml:"",
+
+            fontFamily:
+              state.font,
+
+            freeX:0,
+
+            freeY:
+              -state.composition.radius
+
+          },
+          index,
+          state.font
+        )
+      );
+
+      ensureLayerOrder();
+
+    }
+
+
+    if(
+      state.petals.length >
+      desired
+    ){
+
+      state.petals =
+        state.petals.slice(
+          0,
+          desired
+        );
+
+      ensureLayerOrder();
+
+      state.layerOrder =
+        state.layerOrder.filter(token => {
+          if(!token.startsWith("petal:")){
+            return true;
+          }
+
+          const index =
+            Number(token.slice(6));
+
+          return index < desired;
+        });
+
+    }
+
+
+    selectedPetal =
+      clamp(
+        selectedPetal,
+        0,
+        state.petals.length-1
+      );
+
+
+    buildEditors();
+
+    render();
+
+  }
+);
+
+
+/* =========================================================
+   ORDRE D'AFFICHAGE — COEUR ET TIGE
+   ========================================================= */
+
+$("centerForwardBtn").addEventListener(
+  "click",
+  () => {
+    moveLayer("center",1);
+    refreshLayerButtons();
+  }
+);
+
+
+$("centerBackBtn").addEventListener(
+  "click",
+  () => {
+    moveLayer("center",-1);
+    refreshLayerButtons();
+  }
+);
+
+
+$("stemForwardBtn").addEventListener(
+  "click",
+  () => {
+    moveLayer("stem",1);
+    refreshLayerButtons();
+  }
+);
+
+
+$("stemBackBtn").addEventListener(
+  "click",
+  () => {
+    moveLayer("stem",-1);
+    refreshLayerButtons();
+  }
+);
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+$("newBtn").onclick =
+  newBlank;
+
+
+
+
+$("autoBtn").onclick =
+  autoArrange;
+
+
+$("optBtn").onclick =
+  optimizeLayout;
+
+
+$("printBtn").addEventListener(
+  "click",
+  openPrintPreview
+);
+
+
+$("applyPalette").onclick =
+  applyPalette;
+
+
+$("resetBtn").onclick =
+  resetAll;
+
+
+/* =========================================================
+   AUTO SAVE
+   ========================================================= */
+
+$("autosave").addEventListener(
+  "change",
+  () => {
+
+    state.autosave =
+      $("autosave").checked;
+
+
+    queueSave();
+
+  }
+);
+
+
+/* =========================================================
+   PRESENTATION
+   ========================================================= */
+
+$("presentBtn").addEventListener(
+  "click",
+  () => {
+
+    document.body.classList.add(
+      "presentation-mode"
+    );
+
+
+    const page =
+      PAGES[
+        state.page.key
+      ];
+
+
+    const scale =
+      Math.min(
+
+        (
+          window.innerWidth -
+          30
+        ) /
+        page.w,
+
+        (
+          window.innerHeight -
+          30
+        ) /
+        page.h
+
+      );
+
+
+    $("flower").style.transform =
+      `scale(${Math.max(
+        .2,
+        Math.min(
+          scale,
+          1
+        )
+      )})`;
+
+  }
+);
+
+
+$("presentationExit").addEventListener(
+  "click",
+  () => {
+
+    document.body.classList.remove(
+      "presentation-mode"
+    );
+
+
+    $("flower").style.transform =
+      "";
+
+  }
+);
+
+
+/* =========================================================
+   PREPARATION EXPORT
+   =========================================================
+
+   Les pétales sont capturés sans rotation, puis leur rotation
+   est appliquée directement dans Canvas 2D. Cela évite le bug
+   de rendu du texte observé avec les transform CSS.
+   ========================================================= */
+
+async function waitForImagesIn(root){
+
+  const images =
+    Array.from(
+      root.querySelectorAll("img")
+    );
+
+  if(!images.length){
+    return;
+  }
+
+  await Promise.all(
+    images.map(
+      image => {
+        if(image.complete && image.naturalWidth > 0){
+          return Promise.resolve();
+        }
+
+        return new Promise(resolve => {
+          const done = () => {
+            image.removeEventListener("load",done);
+            image.removeEventListener("error",done);
+            resolve();
+          };
+
+          image.addEventListener("load",done,{once:true});
+          image.addEventListener("error",done,{once:true});
+        });
+      }
+    )
+  );
+
+}
+
+
+async function captureExport(){
+
+  const previousSelectedPetal =
+    selectedPetal;
+
+  const previousSelectedImageId =
+    selectedImageId;
+
+  if(typeof html2canvas !== "function"){
+    throw new Error("html2canvas n'est pas disponible.");
+  }
+
+  readControls();
+  syncEditors();
+
+  await waitFonts();
+  await waitFrames();
+
+  const page =
+    PAGES[state.page.key];
+
+  const flower =
+    $("flower");
+
+  const exportScale = 2;
+
+  const master =
+    document.createElement("canvas");
+
+  master.width =
+    Math.round(page.w*exportScale);
+
+  master.height =
+    Math.round(page.h*exportScale);
+
+  const ctx =
+    master.getContext("2d");
+
+  if(!ctx){
+    throw new Error("Le contexte Canvas n'est pas disponible.");
+  }
+
+  ctx.clearRect(
+    0,
+    0,
+    master.width,
+    master.height
+  );
+
+  const tempHost =
+    document.createElement("div");
+
+  tempHost.style.position = "fixed";
+  tempHost.style.left = "-100000px";
+  tempHost.style.top = "0";
+  tempHost.style.width = `${page.w}px`;
+  tempHost.style.height = `${page.h}px`;
+  tempHost.style.overflow = "visible";
+  tempHost.style.pointerEvents = "none";
+  tempHost.style.zIndex = "-2147483648";
+
+  document.body.appendChild(tempHost);
+
+  const makeFlowerClone = () => {
+    const clone = flower.cloneNode(true);
+
+    clone.removeAttribute("id");
+    clone.style.position = "relative";
+    clone.style.left = "0";
+    clone.style.top = "0";
+    clone.style.margin = "0";
+    clone.style.transform = "none";
+    clone.style.width = `${page.w}px`;
+    clone.style.height = `${page.h}px`;
+    clone.style.overflow = "hidden";
+    clone.style.backgroundColor =
+      state.page.whiteExport ? "#ffffff" : "transparent";
+    clone.style.backgroundImage = "none";
+
+    clone.querySelectorAll(".image-toolbar").forEach(
+      element => element.remove()
+    );
+
+    clone.querySelectorAll(".imported-image.selected").forEach(
+      element => element.classList.remove("selected")
+    );
+
+    return clone;
+  };
+
+  const captureClone = async (
+    clone,
+    backgroundColor=null
+  ) => {
+
+    tempHost.innerHTML = "";
+    tempHost.appendChild(clone);
+
+    await waitForImagesIn(clone);
+    await waitFrames();
+
+    return html2canvas(
+      clone,
+      {
+        scale:exportScale,
+        width:page.w,
+        height:page.h,
+        windowWidth:page.w,
+        windowHeight:page.h,
+        scrollX:0,
+        scrollY:0,
+        backgroundColor,
+        useCORS:true,
+        allowTaint:false,
+        logging:false,
+        foreignObjectRendering:false
+      }
+    );
+
+  };
+
+  try{
+
+    /* -------------------------------------------------------
+       FOND + EN-TÊTE : couche permanente la plus basse.
+       La tige, les images, les pétales et le cœur sont ensuite
+       dessinés dans l'ordre exact de la pile d'affichage.
+       ------------------------------------------------------- */
+
+    const baseClone =
+      makeFlowerClone();
+
+    const basePetals =
+      baseClone.querySelector("#petals");
+
+    const baseImages =
+      baseClone.querySelector("#images");
+
+    const baseCenter =
+      baseClone.querySelector("#center");
+
+    const baseStem =
+      baseClone.querySelector("#stemSvg");
+
+    if(basePetals){
+      basePetals.style.display = "none";
+    }
+
+    if(baseImages){
+      baseImages.style.display = "none";
+    }
+
+    if(baseCenter){
+      baseCenter.style.display = "none";
+    }
+
+    if(baseStem){
+      baseStem.style.display = "none";
+    }
+
+    const baseCanvas =
+      await captureClone(
+        baseClone,
+        state.page.whiteExport ? "#ffffff" : null
+      );
+
+    if(!baseCanvas || baseCanvas.width <= 0 || baseCanvas.height <= 0){
+      throw new Error("La couche de base est vide.");
+    }
+
+    ctx.drawImage(baseCanvas,0,0);
+
+    /* -------------------------------------------------------
+       IMAGES : dessin direct dans Canvas 2D.
+       ------------------------------------------------------- */
+
+    const loadExportImage = src => {
+
+      return new Promise((resolve,reject) => {
+
+        const image =
+          new Image();
+
+        image.onload =
+          () => resolve(image);
+
+        image.onerror =
+          () =>
+            reject(
+              new Error(
+                "Une image importée n'a pas pu être chargée pour l'export."
+              )
+            );
+
+        image.src =
+          src;
+
+      });
+
+    };
+
+    const exportImageCache =
+      new Map();
+
+    const drawImportedImage =
+      async image => {
+
+        if(!image){
+          return;
+        }
+
+        let source =
+          exportImageCache.get(image.src);
+
+        if(!source){
+
+          source =
+            await loadExportImage(
+              image.src
+            );
+
+          exportImageCache.set(
+            image.src,
+            source
+          );
+
+        }
+
+        const sourceWidth =
+          source.naturalWidth ||
+          source.width;
+
+        const sourceHeight =
+          source.naturalHeight ||
+          source.height;
+
+        if(
+          !sourceWidth ||
+          !sourceHeight
+        ){
+          return;
+        }
+
+        const crop =
+          clamp(
+            Number(image.crop ?? 0),
+            0,
+            45
+          ) / 100;
+
+        const visible =
+          Math.max(
+            .1,
+            1 - crop*2
+          );
+
+        const focusX =
+          clamp(
+            Number(image.cropX ?? 50),
+            0,
+            100
+          ) / 100;
+
+        const focusY =
+          clamp(
+            Number(image.cropY ?? 50),
+            0,
+            100
+          ) / 100;
+
+        const sourceX =
+          clamp(
+            focusX - visible/2,
+            0,
+            1-visible
+          );
+
+        const sourceY =
+          clamp(
+            focusY - visible/2,
+            0,
+            1-visible
+          );
+
+        const sx =
+          sourceWidth *
+          sourceX;
+
+        const sy =
+          sourceHeight *
+          sourceY;
+
+        const sw =
+          sourceWidth *
+          visible;
+
+        const sh =
+          sourceHeight *
+          visible;
+
+        const imageX =
+          image.x +
+          state.composition.globalX +
+          state.composition.centerOffsetX;
+
+        const imageY =
+          image.y +
+          state.composition.globalY +
+          state.composition.centerOffsetY;
+
+        const dx =
+          (
+            imageX -
+            image.w/2
+          ) * exportScale;
+
+        const dy =
+          (
+            imageY -
+            image.h/2
+          ) * exportScale;
+
+        const dw =
+          image.w *
+          exportScale;
+
+        const dh =
+          image.h *
+          exportScale;
+
+        ctx.save();
+
+        ctx.globalAlpha =
+          1 -
+          clamp(
+            Number(image.transparency ?? 0),
+            0,
+            100
+          ) / 100;
+
+        ctx.filter =
+          `brightness(${clamp(
+            Number(image.brightness ?? 100),
+            0,
+            200
+          )}%) contrast(${clamp(
+            Number(image.contrast ?? 100),
+            0,
+            200
+          )}%)`;
+
+        ctx.imageSmoothingEnabled =
+          true;
+
+        ctx.imageSmoothingQuality =
+          "high";
+
+        ctx.drawImage(
+          source,
+          sx,
+          sy,
+          sw,
+          sh,
+          dx,
+          dy,
+          dw,
+          dh
+        );
+
+        ctx.restore();
+
+      };
+
+
+    /* -------------------------------------------------------
+       PÉTALE : capture à plat, puis rotation Canvas.
+       ------------------------------------------------------- */
+
+    const petalPositions =
+      state.petals.map(
+        (_,index) =>
+          state.composition.mode === "auto"
+            ? autoPosition(index)
+            : freePosition(index)
+      );
+
+
+    const drawPetal =
+      async index => {
+
+        const originalPetal =
+          flower.querySelector(
+            `.petal[data-index="${index}"]`
+          );
+
+        if(!originalPetal){
+          return;
+        }
+
+        const clone =
+          originalPetal.cloneNode(true);
+
+        clone.classList.remove("selected");
+        clone.style.position = "relative";
+        clone.style.left = "0px";
+        clone.style.top = "0px";
+        clone.style.margin = "0";
+        clone.style.transform = "none";
+        clone.style.boxShadow = "none";
+        clone.style.cursor = "default";
+        clone.style.touchAction = "none";
+        clone.style.width = getComputedStyle(originalPetal).width;
+        clone.style.height = getComputedStyle(originalPetal).height;
+        clone.style.minHeight = getComputedStyle(originalPetal).minHeight;
+
+        tempHost.innerHTML = "";
+        tempHost.appendChild(clone);
+
+        await waitFrames();
+
+        const width =
+          Math.ceil(clone.getBoundingClientRect().width);
+
+        const height =
+          Math.ceil(clone.getBoundingClientRect().height);
+
+        if(width<=0 || height<=0){
+          return;
+        }
+
+        const petalCanvas =
+          await html2canvas(
+            clone,
+            {
+              scale:exportScale,
+              width,
+              height,
+              windowWidth:width,
+              windowHeight:height,
+              scrollX:0,
+              scrollY:0,
+              backgroundColor:null,
+              useCORS:true,
+              allowTaint:false,
+              logging:false,
+              foreignObjectRendering:false
+            }
+          );
+
+        if(
+          !petalCanvas ||
+          petalCanvas.width<=0 ||
+          petalCanvas.height<=0
+        ){
+          return;
+        }
+
+        const position =
+          petalPositions[index];
+
+        const jitter =
+          state.style.hand
+            ? [-1.4,.9,-.8,1.1,-1.1,.7,-.5,1.3][index%8]
+            : 0;
+
+        const angle =
+          (state.petals[index].rot+jitter)*Math.PI/180;
+
+        ctx.save();
+
+        ctx.translate(
+          position.x*exportScale,
+          position.y*exportScale
+        );
+
+        ctx.rotate(angle);
+
+        ctx.drawImage(
+          petalCanvas,
+          -petalCanvas.width/2,
+          -petalCanvas.height/2
+        );
+
+        ctx.restore();
+
+      };
+
+
+    /* -------------------------------------------------------
+       TIGE : capture seule, dans sa couche.
+       ------------------------------------------------------- */
+
+    const drawStem =
+      async () => {
+
+        const clone =
+          makeFlowerClone();
+
+        const header =
+          clone.querySelector("#header");
+
+        const petalsLayer =
+          clone.querySelector("#petals");
+
+        const imagesLayer =
+          clone.querySelector("#images");
+
+        const centerLayer =
+          clone.querySelector("#center");
+
+        if(header){
+          header.style.display = "none";
+        }
+
+        if(petalsLayer){
+          petalsLayer.style.display = "none";
+        }
+
+        if(imagesLayer){
+          imagesLayer.style.display = "none";
+        }
+
+        if(centerLayer){
+          centerLayer.style.display = "none";
+        }
+
+        /* La couche tige doit être transparente pour ne pas
+           recouvrir les éléments placés dessous. */
+        clone.style.backgroundColor = "transparent";
+        clone.style.backgroundImage = "none";
+
+        await captureClone(
+          clone,
+          null
+        ).then(stemCanvas => {
+          if(stemCanvas && stemCanvas.width>0 && stemCanvas.height>0){
+            ctx.drawImage(stemCanvas,0,0);
+          }
+        });
+
+      };
+
+
+    /* -------------------------------------------------------
+       COEUR : capture seule, dans sa couche.
+       ------------------------------------------------------- */
+
+    const drawCenter =
+      async () => {
+
+        const center =
+          $("center");
+
+        const centerClone =
+          center.cloneNode(true);
+
+        centerClone.removeAttribute("id");
+        centerClone.style.position = "relative";
+        centerClone.style.left = "0px";
+        centerClone.style.top = "0px";
+        centerClone.style.margin = "0";
+
+        tempHost.innerHTML = "";
+        tempHost.appendChild(centerClone);
+
+        await waitFrames();
+
+        const centerWidth =
+          Math.ceil(centerClone.getBoundingClientRect().width);
+
+        const centerHeight =
+          Math.ceil(centerClone.getBoundingClientRect().height);
+
+        if(centerWidth<=0 || centerHeight<=0){
+          return;
+        }
+
+        const centerCanvas =
+          await html2canvas(
+            centerClone,
+            {
+              scale:exportScale,
+              width:centerWidth,
+              height:centerHeight,
+              windowWidth:centerWidth,
+              windowHeight:centerHeight,
+              scrollX:0,
+              scrollY:0,
+              backgroundColor:null,
+              useCORS:true,
+              allowTaint:false,
+              logging:false,
+              foreignObjectRendering:false
+            }
+          );
+
+        if(
+          !centerCanvas ||
+          centerCanvas.width<=0 ||
+          centerCanvas.height<=0
+        ){
+          return;
+        }
+
+        const centerPointValue =
+          centerPoint();
+
+        const centerSize =
+          state.center.size*state.composition.scale;
+
+        const centerX =
+          (centerPointValue.x+centerSize/2)*exportScale;
+
+        const centerY =
+          (centerPointValue.y+centerSize/2)*exportScale;
+
+        ctx.save();
+
+        ctx.translate(
+          centerX,
+          centerY
+        );
+
+        ctx.drawImage(
+          centerCanvas,
+          -centerCanvas.width/2,
+          -centerCanvas.height/2
+        );
+
+        ctx.restore();
+
+      };
+
+
+    /* -------------------------------------------------------
+       COUCHES DANS L'ORDRE EXACTEMENT UTILISÉ À L'ÉCRAN.
+       ------------------------------------------------------- */
+
+    const order =
+      ensureLayerOrder().slice();
+
+    for(const token of order){
+
+      if(token === "stem"){
+        await drawStem();
+        continue;
+      }
+
+      if(token === "center"){
+        await drawCenter();
+        continue;
+      }
+
+      if(token.startsWith("petal:")){
+
+        const index =
+          Number(token.slice(6));
+
+        if(
+          Number.isInteger(index) &&
+          index >= 0 &&
+          index < state.petals.length
+        ){
+          await drawPetal(index);
+        }
+
+        continue;
+      }
+
+      if(token.startsWith("image:")){
+
+        const image =
+          imageById(
+            token.slice(6)
+          );
+
+        if(image){
+          await drawImportedImage(image);
+        }
+
+      }
+
+    }
+
+    return master;
+
+  }
+  finally{
+
+    tempHost.remove();
+
+    selectedImageId =
+      previousSelectedImageId;
+
+    if(previousSelectedImageId && imageById(previousSelectedImageId)){
+      renderImages();
+    }
+    else{
+      selectPetal(previousSelectedPetal,false);
+    }
+
+  }
+
+}
+
+
+/* =========================================================
+   CENTRAGE GLOBAL DU CONTENU
+   ========================================================= */
+
+function rectRelativeToFlower(element,flowerRect){
+
+  if(!element || !flowerRect){
+    return null;
+  }
+
+  const rect = element.getBoundingClientRect();
+
+  if(
+    !Number.isFinite(rect.width) ||
+    !Number.isFinite(rect.height) ||
+    rect.width <= 0 ||
+    rect.height <= 0
+  ){
+    return null;
+  }
+
+  return {
+    left:rect.left-flowerRect.left,
+    top:rect.top-flowerRect.top,
+    right:rect.right-flowerRect.left,
+    bottom:rect.bottom-flowerRect.top
+  };
+}
+
+
+function centerAllOnSheet(){
+
+  /*
+    Le centrage ne doit pas être calculé à partir des rectangles HTML :
+    ces rectangles dépendent de la taille de la fenêtre, du zoom et des
+    transformations CSS et peuvent donc produire un décalage massif lors
+    de l'export.
+
+    On prend comme ancrage unique le coeur de la fleur. Sur la feuille, son
+    point de référence doit être exactement au centre géométrique de la page.
+    Tous les autres éléments de la composition utilisent déjà les mêmes
+    offsets globaux / de centrage ; ils se déplacent donc avec le coeur et
+    conservent exactement leurs positions relatives.
+  */
+
+  const page = PAGES[state.page.key];
+
+  if(!page){
+    return false;
+  }
+
+  flushHistoryCommit();
+  readControls();
+  syncEditors();
+  ensureLayerOrder();
+
+  /*
+    centerPoint() donne le COIN SUPÉRIEUR GAUCHE du coeur (le CSS
+    positionne le coeur avec left/top, sans translate(-50%,-50%)).
+    Pour que le CENTRE VISUEL du coeur tombe exactement au centre de la
+    feuille, son point left/top doit donc être décalé d'une demi-taille.
+  */
+  const centerSize =
+    state.center.size * state.composition.scale;
+
+  const targetTopLeftX =
+    page.w/2 - centerSize/2;
+
+  const targetTopLeftY =
+    page.h/2 - centerSize/2;
+
+  state.composition.centerOffsetX =
+    targetTopLeftX -
+    page.w/2 -
+    state.center.x -
+    state.composition.globalX;
+
+  state.composition.centerOffsetY =
+    targetTopLeftY -
+    page.h/2 -
+    state.center.y -
+    state.composition.globalY;
+
+  render();
+  commitHistory();
+
+  const point = centerPoint();
+  const actualCenterX = point.x + centerSize/2;
+  const actualCenterY = point.y + centerSize/2;
+  const epsilon = 0.01;
+
+  if(
+    Math.abs(actualCenterX - page.w/2) > epsilon ||
+    Math.abs(actualCenterY - page.h/2) > epsilon
+  ){
+    return false;
+  }
+
+  $("status").textContent =
+    `Coeur centré exactement au centre de la feuille (${Math.round(page.w/2)} × ${Math.round(page.h/2)} px).`;
+
+  return true;
+
+}
+
+
+/* =========================================================
+   PNG
+   ========================================================= */
+
+async function exportPNG(){
+
+  const button =
+    $("pngBtn");
+
+
+  button.disabled =
+    true;
+
+
+  button.textContent =
+    "Préparation…";
+
+
+  try{
+
+    const canvas =
+      await captureExport();
+
+
+    const blob =
+      await new Promise(
+        resolve =>
+          canvas.toBlob(
+            resolve,
+            "image/png"
+          )
+      );
+
+
+    if(!blob){
+
+      throw new Error(
+        "Création du PNG impossible."
+      );
+
+    }
+
+
+    downloadBlob(
+      blob,
+      `${safeName(
+        state.header.title ||
+        state.center.text
+      )}.png`
+    );
+
+  }
+  catch(error){
+
+    console.error(
+      "PNG :",
+      error
+    );
+
+
+    alert(
+      `Impossible de créer le PNG.\n\n${error.message}`
+    );
+
+  }
+  finally{
+
+    button.disabled =
+      false;
+
+    button.textContent =
+      "Exporter en PNG";
+
+  }
+
+}
+
+
+/* =========================================================
+   JPG
+   ========================================================= */
+
+async function exportJPG(){
+
+  const button =
+    $("jpgBtn");
+
+
+  button.disabled =
+    true;
+
+
+  button.textContent =
+    "Préparation…";
+
+
+  try{
+
+    const canvas =
+      await captureExport();
+
+
+    const blob =
+      await new Promise(
+        resolve =>
+          canvas.toBlob(
+            resolve,
+            "image/jpeg",
+            .95
+          )
+      );
+
+
+    if(!blob){
+
+      throw new Error(
+        "Création du JPG impossible."
+      );
+
+    }
+
+
+    downloadBlob(
+      blob,
+      `${safeName(
+        state.header.title ||
+        state.center.text
+      )}.jpg`
+    );
+
+  }
+  catch(error){
+
+    console.error(
+      "JPG :",
+      error
+    );
+
+
+    alert(
+      `Impossible de créer le JPG.\n\n${error.message}`
+    );
+
+  }
+  finally{
+
+    button.disabled =
+      false;
+
+    button.textContent =
+      "Exporter en JPG";
+
+  }
+
+}
+
+
+/* =========================================================
+   PDF
+   ========================================================= */
+
+function dataUrlToBytes(dataUrl){
+
+  const comma =
+    dataUrl.indexOf(",");
+
+  if(comma < 0){
+    throw new Error(
+      "Image JPEG invalide."
+    );
+  }
+
+  const binary =
+    atob(
+      dataUrl.slice(
+        comma+1
+      )
+    );
+
+  const bytes =
+    new Uint8Array(
+      binary.length
+    );
+
+  for(
+    let i=0;
+    i<binary.length;
+    i++
+  ){
+    bytes[i] =
+      binary.charCodeAt(i);
+  }
+
+  return bytes;
+}
+
+
+function asciiBytes(text){
+
+  return new TextEncoder()
+    .encode(text);
+}
+
+
+function concatBytes(...arrays){
+
+  const total =
+    arrays.reduce(
+      (sum,array) =>
+        sum + array.length,
+      0
+    );
+
+  const result =
+    new Uint8Array(total);
+
+  let offset =
+    0;
+
+  arrays.forEach(
+    array => {
+
+      result.set(
+        array,
+        offset
+      );
+
+      offset +=
+        array.length;
+    }
+  );
+
+  return result;
+}
+
+
+/*
+  PDF autonome à une page.
+
+  Le PDF est construit directement à partir du JPEG du canvas
+  final. Aucun CDN, aucune bibliothèque PDF et aucun calcul de
+  mise en page supplémentaire ne sont nécessaires.
+*/
+function buildPdfFromCanvas(
+  canvas,
+  page
+){
+
+  const jpegDataUrl =
+    canvas.toDataURL(
+      "image/jpeg",
+      .95
+    );
+
+  const jpegBytes =
+    dataUrlToBytes(
+      jpegDataUrl
+    );
+
+  const objects = [];
+
+  /* Les dimensions PDF sont en points (72 pt par pouce). */
+  const pdfWidth =
+    page.mmW *
+    72 /
+    25.4;
+
+  const pdfHeight =
+    page.mmH *
+    72 /
+    25.4;
+
+  /* Objet 1 : catalogue */
+  objects.push(
+    asciiBytes(
+      "1 0 obj\n" +
+      "<< /Type /Catalog /Pages 2 0 R >>\n" +
+      "endobj\n"
+    )
+  );
+
+  /* Objet 2 : arbre des pages */
+  objects.push(
+    asciiBytes(
+      "2 0 obj\n" +
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>\n" +
+      "endobj\n"
+    )
+  );
+
+  /* Objet 3 : page */
+  objects.push(
+    asciiBytes(
+      "3 0 obj\n" +
+      "<< /Type /Page /Parent 2 0 R " +
+      "/MediaBox [0 0 " +
+      pdfWidth +
+      " " +
+      pdfHeight +
+      "] " +
+      "/Resources << /XObject << /Im1 4 0 R >> >> " +
+      "/Contents 5 0 R >>\n" +
+      "endobj\n"
+    )
+  );
+
+  /* Objet 4 : JPEG */
+  const imageHeader =
+    "4 0 obj\n" +
+    "<< /Type /XObject " +
+    "/Subtype /Image " +
+    "/Width " +
+    canvas.width +
+    " " +
+    "/Height " +
+    canvas.height +
+    " " +
+    "/ColorSpace /DeviceRGB " +
+    "/BitsPerComponent 8 " +
+    "/Filter /DCTDecode " +
+    "/Length " +
+    jpegBytes.length +
+    " >>\n" +
+    "stream\n";
+
+  objects.push(
+    concatBytes(
+      asciiBytes(
+        imageHeader
+      ),
+      jpegBytes,
+      asciiBytes(
+        "\nendstream\nendobj\n"
+      )
+    )
+  );
+
+  /* Objet 5 : contenu de la page */
+  const content =
+    "q\n" +
+    pdfWidth +
+    " 0 0 " +
+    pdfHeight +
+    " 0 0 cm\n" +
+    "/Im1 Do\n" +
+    "Q\n";
+
+  const contentLength =
+    asciiBytes(
+      content
+    ).length;
+
+  objects.push(
+    asciiBytes(
+      "5 0 obj\n" +
+      "<< /Length " +
+      contentLength +
+      " >>\n" +
+      "stream\n" +
+      content +
+      "endstream\n" +
+      "endobj\n"
+    )
+  );
+
+  /* Header PDF */
+  const header =
+    new Uint8Array([
+      37,80,68,70,45,49,46,51,10,
+      37,255,255,255,255,10
+    ]);
+
+  const chunks = [
+    header
+  ];
+
+  const offsets = [
+    0
+  ];
+
+  let position =
+    header.length;
+
+  objects.forEach(
+    objectBytes => {
+
+      offsets.push(
+        position
+      );
+
+      chunks.push(
+        objectBytes
+      );
+
+      position +=
+        objectBytes.length;
+    }
+  );
+
+  const xrefOffset =
+    position;
+
+  let xref =
+    "xref\n" +
+    "0 6\n" +
+    "0000000000 65535 f \n";
+
+  for(
+    let i=1;
+    i<=5;
+    i++
+  ){
+
+    xref +=
+      String(
+        offsets[i]
+      ).padStart(
+        10,
+        "0"
+      ) +
+      " 00000 n \n";
+  }
+
+  const trailer =
+    "trailer\n" +
+    "<< /Size 6 /Root 1 0 R >>\n" +
+    "startxref\n" +
+    xrefOffset +
+    "\n%%EOF\n";
+
+  chunks.push(
+    asciiBytes(
+      xref +
+      trailer
+    )
+  );
+
+  return concatBytes(
+    ...chunks
+  );
+}
+
+
+async function exportPDF(){
+
+  const button =
+    $("pdfBtn");
+
+  button.disabled =
+    true;
+
+  button.textContent =
+    "Préparation du PDF…";
+
+  try{
+
+    const canvas =
+      await captureExport();
+
+    const page =
+      PAGES[
+        state.page.key
+      ];
+
+    const pdfBytes =
+      buildPdfFromCanvas(
+        canvas,
+        page
+      );
+
+    const blob =
+      new Blob(
+        [pdfBytes],
+        {
+          type:
+            "application/pdf"
+        }
+      );
+
+    downloadBlob(
+      blob,
+      `${safeName(
+        state.header.title ||
+        state.center.text
+      )}.pdf`
+    );
+
+  }
+  catch(error){
+
+    console.error(
+      "PDF :",
+      error
+    );
+
+    alert(
+      `Impossible de créer le PDF.\n\n${error.message}`
+    );
+
+  }
+  finally{
+
+    button.disabled =
+      false;
+
+    button.textContent =
+      "Exporter en PDF";
+
+  }
+}
+
+
+/* =========================================================
+   SVG
+   ========================================================= */
+
+async function exportSVG(){
+
+  const button =
+    $("svgBtn");
+
+
+  button.disabled =
+    true;
+
+
+  button.textContent =
+    "Préparation…";
+
+
+  try{
+
+    const canvas =
+      await captureExport();
+
+
+    const page =
+      PAGES[
+        state.page.key
+      ];
+
+
+    const image =
+      canvas.toDataURL(
+        "image/png"
+      );
+
+
+    const svg =
+`
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="${page.w}"
+  height="${page.h}"
+  viewBox="0 0 ${page.w} ${page.h}">
+
+  <image
+    href="${image}"
+    x="0"
+    y="0"
+    width="${page.w}"
+    height="${page.h}">
+  </image>
+
+</svg>
+`.trim();
+
+
+    const blob =
+      new Blob(
+        [svg],
+        {
+          type:
+            "image/svg+xml;charset=utf-8"
+        }
+      );
+
+
+    downloadBlob(
+      blob,
+      `${safeName(
+        state.header.title ||
+        state.center.text
+      )}.svg`
+    );
+
+  }
+  catch(error){
+
+    console.error(
+      "SVG :",
+      error
+    );
+
+
+    alert(
+      `Impossible de créer le SVG.\n\n${error.message}`
+    );
+
+  }
+  finally{
+
+    button.disabled =
+      false;
+
+    button.textContent =
+      "Exporter en SVG";
+
+  }
+
+}
+
+
+/* =========================================================
+   APERCU IMPRESSION
+   ========================================================= */
+
+async function openPrintPreview(){
+
+  try{
+
+    modalCanvas =
+      await captureExport();
+
+
+    $("modalImg").src =
+      modalCanvas.toDataURL(
+        "image/png"
+      );
+
+
+    $("modal")
+      .classList
+      .add(
+        "on"
+      );
+
+  }
+  catch(error){
+
+    console.error(
+      error
+    );
+
+
+    alert(
+      `Impossible de préparer l'aperçu.\n\n${error.message}`
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   IMPRESSION
+   ========================================================= */
+
+function printNow(){
+
+  if(!modalCanvas){
+
+    return;
+
+  }
+
+
+  const page =
+    PAGES[
+      state.page.key
+    ];
+
+
+  const image =
+    modalCanvas.toDataURL(
+      "image/png"
+    );
+
+
+  const popup =
+    window.open(
+      "",
+      "_blank",
+      "width=1200,height=900"
+    );
+
+
+  if(!popup){
+
+    alert(
+      "Le navigateur a bloqué la fenêtre d'impression."
+    );
+
+    return;
+
+  }
+
+
+  popup.document.open();
+
+
+  popup.document.write(
+`
+<!doctype html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<style>
+
+@page{
+
+  size:
+    ${page.mmW}mm
+    ${page.mmH}mm;
+
+  margin:0;
+
+}
+
+html,
+body{
+
+  width:100%;
+  height:100%;
+
+  margin:0;
+  padding:0;
+
+  background:#fff;
+
+}
+
+img{
+
+  display:block;
+
+  width:100%;
+  height:100%;
+
+  object-fit:contain;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img
+  src="${image}"
+  alt="GénéraFleur">
+
+<script>
+
+window.onload =
+function(){
+
+  setTimeout(
+    function(){
+
+      window.print();
+
+    },
+    300
+  );
+
+};
+
+<\/script>
+
+</body>
+
+</html>
+`
+  );
+
+
+  popup.document.close();
+
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+$("closeModal").onclick =
+  () => {
+
+    $("modal")
+      .classList
+      .remove(
+        "on"
+      );
+
+  };
+
+
+$("closeModal2").onclick =
+  () => {
+
+    $("modal")
+      .classList
+      .remove(
+        "on"
+      );
+
+  };
+
+
+$("printNow").onclick =
+  printNow;
+
+
+$("modal").addEventListener(
+  "click",
+  event => {
+
+    if(
+      event.target ===
+      $("modal")
+    ){
+
+      $("modal")
+        .classList
+        .remove(
+          "on"
+        );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   EXPORT BOUTONS
+   ========================================================= */
+
+$("centerAllBtn").onclick =
+  () => {
+    if(!centerAllOnSheet()){
+      $("status").textContent = "Impossible de centrer le contenu.";
+    }
+  };
+
+
+$("pdfBtn").onclick =
+  exportPDF;
+
+
+$("pngBtn").onclick =
+  exportPNG;
+
+
+$("jpgBtn").onclick =
+  exportJPG;
+
+
+$("svgBtn").onclick =
+  exportSVG;
+
+
+/* =========================================================
+   RESIZE
+   ========================================================= */
+
+window.addEventListener(
+  "resize",
+  () => {
+
+    if(
+      document.body
+        .classList
+        .contains(
+          "presentation-mode"
+        )
+    ){
+
+      $("presentBtn").click();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   RACCOURCIS CLAVIER
+   ========================================================= */
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    const modifier =
+      event.ctrlKey || event.metaKey;
+
+    if(!modifier){
+      return;
+    }
+
+    const key =
+      String(event.key).toLowerCase();
+
+    const editable =
+      isEditableTarget(event.target);
+
+    if(key === "c" && !editable && selectedImageId){
+      if(copySelectedImage()){
+        event.preventDefault();
+      }
+      return;
+    }
+
+    if(key === "v" && !editable && copiedImage){
+      event.preventDefault();
+      duplicateImageFromData(copiedImage);
+      return;
+    }
+
+    /* Dans un champ de texte, on conserve le Ctrl+Z/Y natif du navigateur. */
+    if(editable){
+      return;
+    }
+
+    if(key === "z" && !event.shiftKey){
+      event.preventDefault();
+      undoAction();
+      return;
+    }
+
+    if(key === "y" || (key === "z" && event.shiftKey)){
+      event.preventDefault();
+      redoAction();
+    }
+
+  }
+);
+
+
+/* =========================================================
+   ESCAPE
+   ========================================================= */
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    if(
+      event.key !==
+      "Escape"
+    ){
+
+      return;
+
+    }
+
+
+    document.body
+      .classList
+      .remove(
+        "presentation-mode"
+      );
+
+
+    $("flower").style.transform =
+      "";
+
+
+    $("modal")
+      .classList
+      .remove(
+        "on"
+      );
+
+  }
+);
+
+
+/* =========================================================
+   INITIALISATION
+   ========================================================= */
+
+(function(){
+
+  const restored =
+    restoreLocal();
+
+
+  if(!restored){
+
+    state =
+      copy(
+        DEFAULT
+      );
+
+
+    selectedPetal =
+      0;
+
+
+    writeControls();
+
+    buildEditors();
+
+    render();
+
+  }
+
+
+  refreshOutputs();
+  initHistory();
+
+})();
+
+</script>
+
+</body>
+</html>

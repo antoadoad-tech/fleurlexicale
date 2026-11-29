@@ -12,4 +12,4 @@ Faciliter la création de **fleurs lexicales** par les enseignants (cœur = mot/
 - **Utilisateurs :** moi et mes collègues (cycles 1, 2, 3) → simplicité prioritaire.
 - **Usages :** projection, impression fleur complète, fleur à compléter, impression 2 fleurs par page ; contenu texte et images.
 - **Rien n'est figé** dans le code existant.
-- Plan des améliorations : à définir (voir `docs/IDEES.md`).
+- **Refonte complète** décidée (ancienne version gardée à `/ancienne.html`). Plan : `docs/PLAN.md`.

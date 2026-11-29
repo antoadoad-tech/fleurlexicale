@@ -20,3 +20,6 @@
 6. Panneau : **réorganiser** (onglets ou modes Simple / Avancé).
 7. Rien n'est figé : on peut tout modifier (première appli).
 8. Prochaine étape : **définir ensemble la liste des améliorations et un plan détaillé par étapes** avant tout codage.
+
+## 29/11/2026
+- Reprendre l'onglet « Jeux » (travail des mots) de mon appli de dictées → itération 7 du plan (nom du dépôt à me demander).

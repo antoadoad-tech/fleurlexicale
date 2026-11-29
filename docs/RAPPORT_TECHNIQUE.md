@@ -19,3 +19,10 @@ html2canvas 1.4.1 (capture PNG/PDF), jsPDF 2.5.1 (PDF), Google Fonts Andika, Ope
 - `fitText()` : recherche dichotomique de la taille de police qui tient dans chaque pétale / le cœur.
 - Feuille rendue en pixels à 96 ppp (A4 paysage = 1123 × 794) puis réduite à l'écran par `transform: scale`.
 - Exports : clone de la feuille hors écran → html2canvas ×2 → PNG ou jsPDF. Impression : clone dans `#printArea` + `@page` dynamique. Projection : clone en plein écran.
+
+## Suivi d'audience (GoatCounter, depuis le 29/11/2026)
+
+- Bloc placé juste avant `</body>` de `index.html` (repris tel quel dans la refonte ; absent de `ancienne.html`) : script `//gc.zgo.at/count.js` (compte `outils-pe`, `data-goatcounter-settings='{"path": "/fleurlexicale"}'`), puis un petit script autonome.
+- Visite comptée sous `/fleurlexicale` au chargement. Signal de temps : `setInterval` de 60 s ; si `document.visibilityState === 'visible'` et une activité (`click`, `pointerdown`, `keydown`, `scroll`, `wheel`, `touchstart`, écoutés en capture) date de moins de 2 min (l'ouverture de la page compte), envoi de l'événement `/temps/fleurlexicale` (1 = une minute).
+- L'adresse est construite avec `goatcounter.url()` + `&ns=true` (sans session : chaque minute est comptée) et envoyée par `navigator.sendBeacon` (image en secours) ; `goatcounter.filter()` est respecté (`#toggle-goatcounter`). À défaut, `goatcounter.count()`.
+- Tout est dans des `try/catch` et vérifie que `window.goatcounter` existe : un bloqueur de pub ou l'absence de réseau n'a aucun effet sur l'appli. Aucun cookie, aucune donnée de l'appli n'est envoyée.

@@ -34,6 +34,12 @@ Sauf indication contraire dans `CLAUDE.md` :
 - **Export / import JSON** de toutes les données, pour sauvegarder sur clé USB ou changer d'ordinateur.
 - **Hébergement :** dépôt GitHub relié à Vercel (redéploiement automatique à chaque push).
 - **Support (ordinateur et/ou téléphone) :** certaines de mes applis sont pour ordinateur, d'autres pour téléphone (ex. iPhone). Si `CLAUDE.md` ne le précise pas, demande-le moi au début du projet. Pour une appli téléphone : pensée « mobile d'abord », gros boutons faciles à toucher, respect de l'encoche de l'iPhone, installable comme une appli (PWA) si c'est utile.
+- **Suivi d'audience (GoatCounter) :** Toute appli doit inclure le script de suivi GoatCounter (compte outils-pe, visites + signal de temps) avec son nom d'appli, et toute nouvelle appli doit être ajoutée à la vitrine.
+  - Script : `<script data-goatcounter="https://outils-pe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`, avec `data-goatcounter-settings='{"path": "/<nom-de-l-appli>"}'` ; nom de l'appli = nom du dépôt, en minuscules avec tirets.
+  - Visites comptées sous `/<nom-de-l-appli>` ; signal de temps : toutes les 60 s, si l'onglet est visible et qu'il y a eu une activité (clic, touche, défilement, toucher) dans les 2 dernières minutes, un événement `/temps/<nom-de-l-appli>` (= 1 minute d'utilisation), envoyé avec `ns=true` pour que chaque minute compte (sinon GoatCounter ne compte un même chemin qu'une fois par visiteur).
+  - Bloc complet à recopier tel quel depuis la fin du `index.html` d'une appli déjà suivie (ex. GénéraFleur), en changeant seulement le nom. Tout est protégé (`try/catch`, vérification de `window.goatcounter`) : si GoatCounter est bloqué (bloqueur de pub) ou hors ligne, l'appli fonctionne normalement.
+  - Aucun cookie, aucune donnée personnelle, rien sur les élèves. C'est la seule exception admise aux règles « aucune requête réseau / aucun CDN / aucun traçage » d'un `CLAUDE.md`.
+  - Exclure ses propres visites : ouvrir l'appli avec `#toggle-goatcounter` à la fin de l'adresse (une fois par appli et par navigateur). Statistiques : https://outils-pe.goatcounter.com
 
 ## 3 bis. Signature
 

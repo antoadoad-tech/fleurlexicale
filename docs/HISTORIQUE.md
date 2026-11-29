@@ -4,9 +4,13 @@
 - Demande : mettre en ligne le code existant de GénéraFleur (créé avec Claude Cowork) pour le voir sur Vercel.
 - Fait : `index.html` = code importé sans modification ; ajout de `vercel.json`, `CLAUDE.md`, dossier `docs/`.
 
-## Itération 2 – étape E1 — 29/11/2026
+## Itération 2 — 29/11/2026
+- Demande : suivre l'utilisation de toutes les applis (visites et temps passé) avec GoatCounter, sans cookie ni donnée personnelle.
+- Fait : script GoatCounter (compte outils-pe) : visites sous `/fleurlexicale` ; toutes les 60 s, si l'onglet est visible et qu'il y a eu une activité dans les 2 dernières minutes, une minute comptée sous `/temps/fleurlexicale` (avec `ns=true`) ; aucun effet si GoatCounter est bloqué. Règle ajoutée à `METHODE_DE_TRAVAIL.md` et `CLAUDE.md`. Itération 2 bis (même jour) : correctif pour que chaque minute soit comptée (`ns=true`).
+
+## Itération 3 – étape E1 — 29/11/2026
 - Demande : démarrer la refonte (plan `docs/PLAN.md`), étape E1.
-- Fait : nouvelle appli écrite de zéro (~1 000 lignes au lieu de 12 600). Ancienne version conservée dans `ancienne.html` (lien dans l'onglet ③).
+- Fait : nouvelle appli (bloc GoatCounter de l'itération 2 conservé tel quel) écrite de zéro (~1 000 lignes au lieu de 12 600). Ancienne version conservée dans `ancienne.html` (lien dans l'onglet ③).
   - 3 onglets : ① Contenu, ② Apparence, ③ Imprimer ; interrupteur Simple / Avancé.
   - Fleur toujours centrée dans la zone libre de la page ; texte qui rétrécit tout seul pour tenir dans chaque pétale (en avance sur E2).
   - Cœur : cercle, ovale, étoile, cœur. Pétales : 5 formes, 3 à 8 pétales, 6 palettes (dont gris pour économiser l'encre).

@@ -338,7 +338,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 2 – étape E1";
+const APP_VERSION = "Itération 3 – étape E1";
 const STORE_KEY = "generafleur.v2";
 const PREFS_KEY = "generafleur.prefs";
 const MARGIN = 57; // 15 mm
@@ -1096,5 +1096,74 @@ render();
 pushHistory();
 if(document.fonts) document.fonts.ready.then(render);
 </script>
+
+<!-- =========================================================
+     MESURE D'AUDIENCE — GoatCounter (compte outils-pe)
+     Sans cookie, aucune donnée personnelle, rien sur les élèves.
+     - Visites comptées sous /fleurlexicale
+     - Signal de temps : 1 événement /temps/fleurlexicale
+       par minute d'utilisation active (onglet visible + activité
+       dans les 2 dernières minutes)
+     Si GoatCounter est bloqué (bloqueur de pub), l'appli
+     fonctionne normalement : rien n'est envoyé, aucune erreur.
+     ========================================================= -->
+<script data-goatcounter="https://outils-pe.goatcounter.com/count"
+        data-goatcounter-settings='{"path": "/fleurlexicale"}'
+        async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function () {
+  try {
+    var NOM_APPLI = 'fleurlexicale';
+    var INTERVALLE_MS = 60 * 1000;        // un signal par minute
+    var INACTIVITE_MAX_MS = 2 * 60 * 1000; // activité dans les 2 dernières minutes
+
+    // L'ouverture de la page compte comme une activité.
+    var derniereActivite = Date.now();
+
+    function noterActivite() {
+      derniereActivite = Date.now();
+    }
+
+    var evenementsActivite = ['click', 'pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart'];
+    for (var i = 0; i < evenementsActivite.length; i++) {
+      try {
+        // capture: true pour capter aussi le défilement des zones internes
+        document.addEventListener(evenementsActivite[i], noterActivite, { capture: true, passive: true });
+      } catch (e) { /* ignoré */ }
+    }
+
+    function envoyerMinute() {
+      try {
+        if (document.visibilityState !== 'visible') return;
+        if (Date.now() - derniereActivite > INACTIVITE_MAX_MS) return;
+        var gc = window.goatcounter;
+        if (!gc || typeof gc.count !== 'function') return; // GoatCounter absent ou bloqué
+        var vars = { path: '/temps/' + NOM_APPLI, event: true };
+
+        // Par défaut, GoatCounter ne compte un même chemin qu'une fois par
+        // visiteur et par session : toutes les minutes ne compteraient que
+        // pour 1. Le paramètre « ns=true » (no session) demande de compter
+        // chaque minute. On construit donc l'adresse nous-mêmes.
+        if (typeof gc.url === 'function' && typeof gc.filter === 'function') {
+          if (gc.filter()) return; // ex. désactivé avec #toggle-goatcounter
+          var url = gc.url(vars);
+          if (!url) return;
+          url += '&ns=true';
+          if (!navigator.sendBeacon || !navigator.sendBeacon(url)) {
+            var img = new Image();
+            img.src = url;
+          }
+        } else {
+          gc.count(vars);
+        }
+      } catch (e) { /* ne jamais casser l'appli */ }
+    }
+
+    setInterval(envoyerMinute, INTERVALLE_MS);
+  } catch (e) { /* ne jamais casser l'appli */ }
+})();
+</script>
+
 </body>
 </html>

@@ -14,3 +14,9 @@ Faciliter la création de **fleurs lexicales** par les enseignants (cœur = mot/
 - **Usages :** projection, impression fleur complète, fleur à compléter, impression 2 fleurs par page ; contenu texte et images.
 - **Rien n'est figé** dans le code existant.
 - **Refonte complète** décidée (ancienne version gardée à `/ancienne.html`). Plan : `docs/PLAN.md`.
+
+## Suivi d'audience (GoatCounter)
+
+- **Règle :** Toute appli doit inclure le script de suivi GoatCounter (compte outils-pe, visites + signal de temps) avec son nom d'appli, et toute nouvelle appli doit être ajoutée à la vitrine.
+- Nom d'appli pour le suivi : `fleurlexicale` — visites `/fleurlexicale`, temps `/temps/fleurlexicale` ; adresse : https://fleurlexicale.vercel.app/. En place depuis le 29/11/2026.
+- Détail technique et marche à suivre : `METHODE_DE_TRAVAIL.md` (section 3) ; bloc à la fin de `index.html`, à garder tel quel (ne jamais le retirer sans demander).

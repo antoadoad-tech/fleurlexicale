@@ -16,12 +16,14 @@
 
 - Réponds toujours en français, simplement. Si tu utilises un terme technique, explique-le en une phrase.
 - Quand tu me proposes plusieurs options, marque celle que tu recommandes d'une ⭐ et justifie ton choix en quelques mots (même un seul, ex. « plus simple », « esthétique »).
+- Présente toujours ces options sous forme de liste lettrée **a), b), c)…** (et numérote les questions 1, 2, 3…), pour que je puisse répondre rapidement (ex. « 1b, 2a »).
 - Si ma demande est floue, incomplète ou contradictoire avec l'existant, pose-moi la question AVANT de coder.
 - **Demande-moi toujours avant de coder une nouvelle demande** (pour économiser les tokens) : elle peut peut-être être regroupée avec d'autres modifications prévues juste après. Note-la d'abord dans `docs/IDEES.md` (une ligne suffit, tout de suite, pour qu'aucune idée ne se perde), propose-moi un regroupement, et attends mon feu vert.
+- **Ne prends jamais de décision de conception à ma place.** Avant chaque étape, présente-moi tes choix (fonctionnement, présentation, règles) sous forme de questions, avec ta ⭐, et attends mes réponses. Une phrase comme « passe à la suite » ou « si t'as pas de question, feu vert » vaut **seulement pour l'étape en cours** : elle ne t'autorise jamais à décider seul pour les étapes suivantes.
 - Si une de mes idées risque de casser quelque chose, de faire perdre des données ou de compliquer l'appli inutilement, dis-le moi franchement et propose une alternative.
 - À la fin de chaque session de travail, donne-moi :
   1. un résumé court de ce qui a changé ;
-  2. la liste de ce que je dois tester, sous forme de cases à cocher **numérotées** (1, 2, 3…, pour que je puisse te répondre « 3 ok, 5 non : … ») — **uniquement après mon feu vert 🟢**, une fois la version en ligne (quand je peux réellement tester) ; ne pas la donner avant, cela encombre la conversation ;
+  2. la liste de ce que je dois tester, sous forme de cases à cocher **numérotées** (1, 2, 3…, pour que je puisse te répondre « 3 ok, 5 non : … ») — **uniquement après mon feu vert 🚦🟢**, une fois la version en ligne (quand je peux réellement tester) ; ne pas la donner avant, cela encombre la conversation ;
   3. ce qui reste à faire ou les points en suspens.
 
 ## 3. Règles techniques par défaut
@@ -34,7 +36,7 @@ Sauf indication contraire dans `CLAUDE.md` :
 - **Export / import JSON** de toutes les données, pour sauvegarder sur clé USB ou changer d'ordinateur.
 - **Hébergement :** dépôt GitHub relié à Vercel (redéploiement automatique à chaque push).
 - **Support (ordinateur et/ou téléphone) :** certaines de mes applis sont pour ordinateur, d'autres pour téléphone (ex. iPhone). Si `CLAUDE.md` ne le précise pas, demande-le moi au début du projet. Pour une appli téléphone : pensée « mobile d'abord », gros boutons faciles à toucher, respect de l'encoche de l'iPhone, installable comme une appli (PWA) si c'est utile.
-- **Suivi d'audience (GoatCounter) :** Toute appli doit inclure le script de suivi GoatCounter (compte outils-pe, visites + signal de temps) avec son nom d'appli, et toute nouvelle appli doit être ajoutée à la vitrine.
+- **Suivi d'audience (GoatCounter) :** Toute appli doit inclure le script de suivi GoatCounter (compte outils-pe, visites + signal de temps) avec son nom d'appli, et toute nouvelle appli doit être ajoutée à la vitrine. *Seule exception :* la vitrine elle-même (dépôt `vitrine-d-outils`) n'a pas ce script ; ses règles particulières sont dans son `CLAUDE.md`.
   - Script : `<script data-goatcounter="https://outils-pe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`, avec `data-goatcounter-settings='{"path": "/<nom-de-l-appli>"}'` ; nom de l'appli = nom du dépôt, en minuscules avec tirets.
   - Visites comptées sous `/<nom-de-l-appli>` ; signal de temps : toutes les 60 s, si l'onglet est visible et qu'il y a eu une activité (clic, touche, défilement, toucher) dans les 2 dernières minutes, un événement `/temps/<nom-de-l-appli>` (= 1 minute d'utilisation), envoyé avec `ns=true` pour que chaque minute compte (sinon GoatCounter ne compte un même chemin qu'une fois par visiteur).
   - Bloc complet à recopier tel quel depuis la fin du `index.html` d'une appli déjà suivie (ex. GénéraFleur), en changeant seulement le nom. Tout est protégé (`try/catch`, vérification de `window.goatcounter`) : si GoatCounter est bloqué (bloqueur de pub) ou hors ligne, l'appli fonctionne normalement.
@@ -85,9 +87,9 @@ Le rythme de mise à jour de ces fichiers suit les « Directives d'économie des
 
 - Tu peux modifier les fichiers librement (j'active le mode « accept edits »).
 - Tu fais les commits toi-même, avec un message clair en français (ex. « Itération 3 : ajout de l'export PDF »).
-- **Tu ne pousses JAMAIS une modification de l'appli (`index.html`) sur GitHub sans mon feu vert explicite.** Quand une modification de l'appli est prête, dis-le moi, rappelle ce qui va être mis en ligne, puis affiche-moi une **question à boutons** (outil de choix intégré à la conversation) avec le bouton **« 🟢 Feu vert : mettre en ligne »** (et « Pas encore »). Je clique dessus au lieu d'écrire « OK pousse » (un « OK pousse » écrit reste valable).
+- **Tu ne pousses JAMAIS une modification de l'appli (`index.html`) sur GitHub sans mon feu vert explicite.** Quand une modification de l'appli est prête, dis-le moi, rappelle ce qui va être mis en ligne, puis affiche-moi une **question à boutons** (outil de choix intégré à la conversation) avec le bouton **« 🚦🟢 Feu vert : mettre en ligne »** (et « 🚦🔴 Pas encore »). Je clique dessus au lieu d'écrire « OK pousse » (un « OK pousse » écrit reste valable).
 - **Exception : les fichiers de mémoire du projet** (`docs/IDEES.md`, `docs/HISTORIQUE.md`, `docs/RAPPORT_TECHNIQUE.md`, ainsi que les notes de méthode / cahier des charges) : tu peux les remplir, les committer et les pousser (branche de travail + `main`) **sans attendre mon feu vert**, tant que le commit ne contient aucune modification de l'appli.
-- **Mise en ligne 100 % automatique :** après mon feu vert 🟢, tu pousses ta branche de travail **puis tu mets aussi la nouvelle version directement sur la branche principale `main`** (`git push origin HEAD:main`). Vercel met alors à jour mon adresse habituelle tout seul. Je ne veux jamais avoir à aller sur GitHub ou Vercel pour autoriser quoi que ce soit (pas de pull request à valider). Si `main` a changé entre-temps, récupère-la et intègre-la d'abord à ta branche, sans jamais écraser son contenu.
+- **Mise en ligne 100 % automatique :** après mon feu vert 🚦🟢, tu pousses ta branche de travail **puis tu mets aussi la nouvelle version directement sur la branche principale `main`** (`git push origin HEAD:main`). Vercel met alors à jour mon adresse habituelle tout seul. Je ne veux jamais avoir à aller sur GitHub ou Vercel pour autoriser quoi que ce soit (pas de pull request à valider). Si `main` a changé entre-temps, récupère-la et intègre-la d'abord à ta branche, sans jamais écraser son contenu.
 - Après un push, rappelle-moi d'attendre quelques secondes puis de rafraîchir l'adresse Vercel (Ctrl+F5) pour voir la nouvelle version.
 
 ## 7 bis. Limite de mises en ligne Vercel (à respecter absolument)
@@ -109,6 +111,7 @@ Le rythme de mise à jour de ces fichiers suit les « Directives d'économie des
 
   - Seule la branche `main` est mise en ligne ; les branches de travail `claude/...` ne le sont plus.
   - Un envoi est ignoré si le fichier de l'appli (`index.html`) n'a pas changé depuis la **dernière mise en ligne réussie** (`$VERCEL_GIT_PREVIOUS_SHA`). Ne pas comparer avec le commit précédent (`HEAD^`) : sinon, une version bloquée par la limite ne serait jamais publiée ensuite. Si l'information manque, la mise en ligne a lieu.
+  - Si l'appli a d'autres fichiers indispensables que `index.html` (ex. `sw.js` pour une appli installable), son `CLAUDE.md` les cite et ils sont ajoutés à la fin de l'`ignoreCommand` (ex. `-- index.html sw.js`).
 - **Envois groupés :** les notes (`docs/`, `CLAUDE.md`, `METHODE_DE_TRAVAIL.md`) sont committées tout de suite, mais poussées **en une seule fois** (avec la prochaine mise en ligne de l'appli, ou en fin de session), et plus après chaque petite note.
 - **Numéro de version visible :** l'appli affiche un numéro de version (constante `APP_VERSION`, ex. « itération 13 bis »), visible au survol du titre de l'appli et dans une aide. Il est mis à jour à chaque mise en ligne de l'appli, pour que je puisse vérifier que la bonne version est en ligne.
 - **Si une mise à jour n'apparaît pas** (mauvais numéro de version malgré Ctrl+F5) : suspecte d'abord la limite Vercel. Explique-le moi, attends jusqu'à 24 h, puis relance la mise en ligne par un nouvel envoi sur `main` (ou je clique « Redeploy » dans Vercel, onglet « Deployments »).

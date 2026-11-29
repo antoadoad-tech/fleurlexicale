@@ -20,3 +20,10 @@ Décidé le 29/11/2026. Chaque itération : test en ligne → validation → sui
 | **7** | **Bibliothèque et modèles** : fleurs enregistrées avec miniatures, modèles prêts par cycle, export/import JSON de toute la bibliothèque. |
 | **8** | **Jeux sur les mots** : reprendre le contenu de l'onglet « Jeux » de l'appli de dictées de A. D'ORIO (dépôt à préciser). |
 | **9** | **En classe et partage** : projection « révélation » pétale par pétale, partage d'une fleur par fichier. |
+
+## Décisions du 29/11/2026 (après inventaire des fonctions supprimées)
+- **Tout revient en mode Avancé** : réglages individuels des pétales (police, tailles, couleur du texte, forme, largeur/hauteur, interligne, alignement, rotation, position, dupliquer, effacer), texte mis en forme (gras, italique, souligné, surligné, liste), déplacement de la fleur et du cœur, ordre d'affichage, police et taille du texte du cœur, réglages complets de la tige et des feuilles, Marelle, Calibri Light, interligne global, aspect dessiné, champ Classe, Prénom/Date/Classe pré-remplis.
+- **Bouton ✨ Optimiser** sur chaque élément (pétale, cœur, tige) + **✨ Tout optimiser** : remet taille, position, rotation et taille de texte en automatique, sans toucher à la police, à la mise en forme, aux couleurs ni au texte.
+- Taille, position et rotation : **poignées à la souris** (E3) **et** curseurs en Avancé (E2).
+- **Abandonnés** (arguments acceptés) : Réorganiser / Optimiser l'espace / Centrer (remplacés par ✨ Tout optimiser), export JPG, export SVG, aperçu avant impression, interrupteur de sauvegarde automatique, boutons « J'ai fini » / « Haut de page » / navigation rapide.
+- **Itération 3 – E2** : retour de ces réglages + ✨ Optimiser + texte mis en forme + amélioration de la mise en page. **E3** : poignées à la souris, ouverture des anciens fichiers.

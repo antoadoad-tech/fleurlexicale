@@ -180,6 +180,25 @@ details.more[open] summary{margin-bottom:8px}
 }
 </style>
 <style id="pageStyle"></style>
+<!-- Icône de l'onglet : gérée depuis l'administration de la vitrine (ne rien modifier ici) -->
+<script>
+(function () {
+  var NOM_ICONE = 'fleurlexicale';
+  fetch('https://vitrine-d-outils.vercel.app/api/config?icone=' + encodeURIComponent(NOM_ICONE))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var e = d && typeof d.icone === 'string' ? d.icone.trim() : '';
+      if (!e) return; // rien de choisi : l'appli garde son icône d'origine
+      e = e.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>" + e + "</text></svg>";
+      document.querySelectorAll('link[rel~="icon"]').forEach(function (l) { l.remove(); });
+      var l = document.createElement('link'); l.rel = 'icon';
+      l.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+      document.head.appendChild(l);
+    })
+    .catch(function () { /* vitrine indisponible : on garde l'icône d'origine */ });
+})();
+</script>
 </head>
 <body class="simple">
 
@@ -426,7 +445,7 @@ details.more[open] summary{margin-bottom:8px}
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 3 – étape E2";
+const APP_VERSION = "Itération 3 – étape E2 + icône d'onglet";
 const STORE_KEY = "generafleur.v2";
 const PREFS_KEY = "generafleur.prefs";
 const MARGIN = 57; // 15 mm

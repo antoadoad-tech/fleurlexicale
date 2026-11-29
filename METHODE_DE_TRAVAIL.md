@@ -40,6 +40,8 @@ Sauf indication contraire dans `CLAUDE.md` :
   - Bloc complet à recopier tel quel depuis la fin du `index.html` d'une appli déjà suivie (ex. GénéraFleur), en changeant seulement le nom. Tout est protégé (`try/catch`, vérification de `window.goatcounter`) : si GoatCounter est bloqué (bloqueur de pub) ou hors ligne, l'appli fonctionne normalement.
   - Aucun cookie, aucune donnée personnelle, rien sur les élèves. C'est la seule exception admise aux règles « aucune requête réseau / aucun CDN / aucun traçage » d'un `CLAUDE.md`.
   - Exclure ses propres visites : ouvrir l'appli avec `#toggle-goatcounter` à la fin de l'adresse (une fois par appli et par navigateur). Statistiques : https://outils-pe.goatcounter.com
+- **Icône de l'onglet (favicon) :** L'icône d'onglet se change depuis la vitrine (🔒 Administration → fiche de l'appli → Icône de l'onglet). Toute nouvelle appli reçoit le bloc "Icône de l'onglet" avec son nom de suivi.
+  - Le bloc se place juste avant `</head>` dans `index.html` ; `NOM_ICONE` = même nom que `NOM_APPLI` du bloc GoatCounter. Il interroge `https://vitrine-d-outils.vercel.app/api/config?icone=<nom>` ; si aucune icône n'est choisie ou si la vitrine ne répond pas, l'icône d'origine de l'appli est gardée (ne jamais la supprimer : c'est l'icône de secours). Les icônes d'écran d'accueil (manifest, apple-touch-icon) ne sont pas concernées.
 
 ## 3 bis. Signature
 

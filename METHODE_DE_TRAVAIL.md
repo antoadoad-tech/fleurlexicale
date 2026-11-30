@@ -49,6 +49,7 @@ Sauf indication contraire dans `CLAUDE.md` :
 
 - Toutes mes applis portent une signature fixe et discrète, en bas à droite de l'écran (petite, grise, qui ne gêne jamais l'utilisation).
 - La formule de base est : « Outil créé par A. D'ORIO », complétée selon le contexte de l'appli (ex. « professeur des écoles » pour un outil de classe, rien de plus ou une autre mention pour une appli de courses ou de jeu de rôle).
+- **La signature est un lien vers ma vitrine** (`https://vitrine-d-outils.vercel.app/`), ouvert dans un nouvel onglet : aspect inchangé au repos, souligné au survol, bulle « Voir tous mes outils ». Chaque clic est compté dans GoatCounter sous `/vers-vitrine/<nom-de-l-appli>`. Code à recopier depuis une appli existante (ex. GénéraFleur) : balise `<a … data-lien-vitrine>`, règle CSS `a[data-lien-vitrine]` et écouteur de clic à la fin du bloc GoatCounter. *Exception :* la signature de la vitrine elle-même n'est pas un lien.
 - **Au début de chaque projet, si `CLAUDE.md` ne précise pas la signature, demande-moi quelle formule utiliser** en me proposant 2 ou 3 versions adaptées au contexte (avec ta ⭐ recommandée).
 - Une fois choisie, note-la dans `CLAUDE.md`.
 

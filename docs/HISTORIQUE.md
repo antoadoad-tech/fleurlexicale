@@ -30,3 +30,8 @@
   - Polices Marelle (cursive) et Marelle bâton (script) intégrées (`fonts/`, licence SIL OFL jointe), Calibri Light.
   - Pétales qui ne se chevauchent plus (texte jamais caché par le voisin).
   - Les fleurs de l'étape E1 gardées dans le navigateur sont converties automatiquement.
+
+## Itération 4 — signature-lien vers la vitrine — 30/11/2026
+
+**Demande :** que ma signature soit aussi un lien vers ma vitrine, pour accéder à toutes mes applis.
+**Fait :** signature transformée en lien vers `https://vitrine-d-outils.vercel.app/` (nouvel onglet, aspect inchangé, souligné au survol, bulle « Voir tous mes outils ») ; clic compté dans GoatCounter sous `/vers-vitrine/fleurlexicale`. Version « itération 4 ».

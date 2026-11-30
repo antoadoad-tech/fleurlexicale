@@ -178,6 +178,10 @@ details.more[open] summary{margin-bottom:8px}
 @media (max-width:900px){
   .app{grid-template-columns:1fr;height:auto}
 }
+
+/* Signature = lien vers la vitrine (nouvel onglet) : discrète au repos, soulignée au survol */
+a[data-lien-vitrine] { pointer-events: auto !important; cursor: pointer; text-decoration: none; }
+a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration: underline; }
 </style>
 <style id="pageStyle"></style>
 <!-- Icône de l'onglet : gérée depuis l'administration de la vitrine (ne rien modifier ici) -->
@@ -436,7 +440,7 @@ details.more[open] summary{margin-bottom:8px}
 </main>
 </div>
 
-<div class="signature">Outil créé par A. D'ORIO, professeur des écoles.</div>
+<a class="signature" href="https://vitrine-d-outils.vercel.app/" target="_blank" rel="noopener" title="Voir tous mes outils" data-lien-vitrine>Outil créé par A. D'ORIO, professeur des écoles.</a>
 <div id="exportHost"></div>
 <div id="printArea"></div>
 
@@ -445,7 +449,7 @@ details.more[open] summary{margin-bottom:8px}
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 3 – étape E2 + icône d'onglet";
+const APP_VERSION = "Itération 4 – signature-lien vers la vitrine";
 const STORE_KEY = "generafleur.v2";
 const PREFS_KEY = "generafleur.prefs";
 const MARGIN = 57; // 15 mm
@@ -1498,6 +1502,17 @@ if(document.fonts){
     }
 
     setInterval(envoyerMinute, INTERVALLE_MS);
+
+    // Clic sur la signature (lien vers la vitrine) : compté sous /vers-vitrine/<appli>
+    document.addEventListener('click', function (e) {
+      try {
+        var lien = e.target && e.target.closest ? e.target.closest('a[data-lien-vitrine]') : null;
+        if (!lien) return;
+        var gc = window.goatcounter;
+        if (!gc || typeof gc.count !== 'function') return; // GoatCounter absent ou bloqué
+        gc.count({ path: '/vers-vitrine/' + NOM_APPLI, title: 'Clic sur la signature', event: true });
+      } catch (err) { /* ne jamais casser l'appli */ }
+    }, true);
   } catch (e) { /* ne jamais casser l'appli */ }
 })();
 </script>

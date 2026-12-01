@@ -25,6 +25,9 @@
 - Reprendre l'onglet « Jeux » (travail des mots) de mon appli de dictées → itération 8 du plan (nom du dépôt à me demander).
 - **Bouton « Utiliser hors ligne »** : permettre aux enseignants qui n'ont pas internet en classe d'utiliser l'outil quand même avec leurs élèves (ex. : télécharger l'appli en un seul fichier HTML à ouvrir sans connexion, ou mode hors ligne via le navigateur). *(noté le 29/11/2026)*
 
+## 01/12/2026
+- **Définitions par clic droit + encart « En savoir plus »** (retour d'une collègue) : clic droit sur un mot → lui ajouter une définition ; un encart « En savoir plus » en bas de la page liste chaque mot avec sa définition. Avantages : pétales moins chargés en texte, et moins de vide sur la page à l'export.
+
 ## Suivi d'audience
 
 - ✅ **Suivi d'audience GoatCounter en place depuis le 29/11/2026** (compte outils-pe, sans cookie ni donnée personnelle) : visites sous `/fleurlexicale`, minutes d'utilisation active sous `/temps/fleurlexicale`. Les totaux seront affichés dans l'appli vitrine (gérée ailleurs).

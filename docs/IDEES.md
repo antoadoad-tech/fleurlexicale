@@ -55,3 +55,8 @@
 - **Ne plus détecter les chevauchements** pour réarranger le texte (trop énervant, moche).
 - Faire tourner le pétale entier **ou seulement le texte** ; bouton « texte à l'horizontale » quelle que soit l'orientation du pétale (le texte se réorganise pour rentrer).
 - 📽️ Projeter : ouvrir la projection dans **une nouvelle fenêtre** (à glisser sur le vidéoprojecteur en affichage étendu), **mise à jour en direct** quand on modifie la fleur (comme dans « Mes-dict-es-projeter »).
+
+## Retours des tests A bis (01/12/2026) — tous les tests OK, sauf : → à corriger au début de l'étape B
+- 🌼 **Nouvelle fleur vide** : partir en **A4 portrait** par défaut (plus joli). Garder A4 paysage pour « Exemple » sauf avis contraire.
+- 🐞 **Numérotation des pétales** (case « Numéroter les pétales ») : en disposition en étoile, la pastille tourne avec le pétale, se pose sur le titre ou le texte, à des endroits incohérents (ex. sur « Végétaux », au milieu de « Verbes »). → Pastille toujours droite (non tournée), placée à la pointe extérieure du pétale, hors du texte.
+- 📽️ **Projeter** : le bouton est déjà dans la barre du haut → **le retirer de l'onglet ③ Imprimer** (ne garder que la barre du haut).

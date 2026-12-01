@@ -36,3 +36,12 @@ Décidé le 29/11/2026. Chaque itération : test en ligne → validation → sui
 | **B – Images et impression** | Images (pétales, à côté des mots, libres, pictogrammes ARASAAC, reprise des anciens fichiers) ; impression 1 ou 2 fleurs par page ; exports aux courbes nettes. |
 | **C – En classe** | Fleur à compléter (mots cachés, version élève auto, niveaux, étiquettes à découper) ; projection « révélation ». |
 | **D – Bibliothèque et partage** | Bibliothèque avec miniatures, modèles par cycle, jeux sur les mots (appli de dictées), partage, « Utiliser hors ligne ». |
+
+## État au 01/12/2026 (fin de la 1re conversation Claude Code) — à lire pour reprendre
+- **Fait et en ligne** : refonte (itérations 3 et 5), étape A (itération 6), étape A bis (itération 7, version affichée « Itération 7 – étape A bis »). Les itérations 2 et 4 viennent d'autres sessions (GoatCounter, icône d'onglet, signature-lien vers la vitrine) : toujours garder leurs blocs tels quels.
+- **Prochaine conversation = étape B + correctifs A bis** (voir `docs/IDEES.md`, section « Retours des tests A bis ») :
+  1. Correctifs A bis : nouvelle fleur en A4 portrait ; numéros des pétales (pastille droite, à la pointe, hors texte) ; bouton Projeter seulement dans la barre du haut.
+  2. Étape B : images (dans un pétale, à côté d'un mot, libres sur la page, glisser-déposer / Ctrl+V, pictogrammes ARASAAC avec mention de la source, reprise des images des anciens fichiers `.generafleur`) ; impression 1 ou 2 fleurs par page ; exports PNG/PDF aux courbes nettes (html2canvas aplatit les ellipses).
+- **Ensuite** : étape C (fleur à compléter + projection « révélation »), étape D (bibliothèque + modèles + jeux de l'appli « Mes-dict-es-projeter » + partage + hors ligne).
+- Idées en réserve : plus de place aux pétales très remplis ; même taille de texte (option déjà là).
+- Méthode : demander le feu vert 🟢 avant toute mise en ligne de `index.html` ; les notes peuvent être poussées sans feu vert ; vérifier `main` avant de pousser (d'autres sessions y écrivent).

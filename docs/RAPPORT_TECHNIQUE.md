@@ -30,6 +30,12 @@ html2canvas 1.4.1 (capture PNG/PDF), jsPDF 2.5.1 (PDF), Google Fonts Andika, Ope
 - L'adresse est construite avec `goatcounter.url()` + `&ns=true` (sans session : chaque minute est comptée) et envoyée par `navigator.sendBeacon` (image en secours) ; `goatcounter.filter()` est respecté (`#toggle-goatcounter`). À défaut, `goatcounter.count()`.
 - Tout est dans des `try/catch` et vérifie que `window.goatcounter` existe : un bloqueur de pub ou l'absence de réseau n'a aucun effet sur l'appli. Aucun cookie, aucune donnée de l'appli n'est envoyée.
 
+## Signature-lien vers la vitrine (30/11/2026)
+
+- La signature est une balise `<a … data-lien-vitrine>` (au lieu d'un `<div>`) vers `https://vitrine-d-outils.vercel.app/`, `target="_blank" rel="noopener"`, `title="Voir tous mes outils"`. Mêmes classe / identifiant et même aspect qu'avant.
+- CSS commun `a[data-lien-vitrine]` : `pointer-events: auto !important` (la règle de la signature gardait `pointer-events: none`), pas de soulignement au repos, souligné au survol et au focus clavier.
+- Bloc GoatCounter : écouteur de clic (phase de capture) qui envoie `goatcounter.count({ path: '/vers-vitrine/fleurlexicale', event: true })`, dans un `try/catch`, sans effet si GoatCounter est absent ou bloqué.
+
 ## Interactions sur la fleur (E3)
 - `sel` = élément sélectionné (`{kind:"petal", i}` ou `{kind:"center"}`), `lastL` = dernière disposition calculée. `drawSelection()` ajoute un `.selframe` (cadre + poignées `.hd-size`, `.hd-rot`) recopiant position/taille/rotation de l'élément ; retiré des clones (export, impression, projection).
 - `onSheetDown/Move/Up` (Pointer Events, capture sur la feuille) : coordonnées converties en px de feuille (`toSheet`) ; pendant le geste on ne modifie que le style de l'élément (pas de nouveau rendu), puis `changed(true)` au relâchement. Clic sans mouvement = ouvrir les réglages.

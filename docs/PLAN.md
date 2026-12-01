@@ -9,6 +9,7 @@ Décidé le 29/11/2026. Chaque itération : test en ligne → validation → sui
 - L'**impression 2 par page** est avancée.
 
 ## Itérations
+> Les numéros d'itération réels suivent `docs/HISTORIQUE.md` (d'autres sessions en utilisent aussi : itération 4 = signature-lien). Ce tableau donne l'**ordre** des étapes : prochaine étape = **Impression 1 ou 2 fleurs par page**.
 (L'itération 2 a été utilisée pour le suivi d'audience GoatCounter : la refonte commence à l'itération 3.)
 
 | N° | Contenu |

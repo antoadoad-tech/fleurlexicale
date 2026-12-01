@@ -31,7 +31,12 @@
   - Pétales qui ne se chevauchent plus (texte jamais caché par le voisin).
   - Les fleurs de l'étape E1 gardées dans le navigateur sont converties automatiquement.
 
-## Itération 3 – étape E3 — 01/12/2026
+## Itération 4 — signature-lien vers la vitrine — 30/11/2026
+
+**Demande :** que ma signature soit aussi un lien vers ma vitrine, pour accéder à toutes mes applis.
+**Fait :** signature transformée en lien vers `https://vitrine-d-outils.vercel.app/` (nouvel onglet, aspect inchangé, souligné au survol, bulle « Voir tous mes outils ») ; clic compté dans GoatCounter sous `/vers-vitrine/fleurlexicale`. Version « itération 4 ».
+
+## Itération 5 — refonte, étape E3 — 01/12/2026
 - Demande : retrouver le glisser-déposer libre des pétales (chevauchement autorisé), poignées taille/rotation, ouverture des anciens fichiers ; correctifs des tests E2 (interligne par pétale, élément « Derrière » plus cliquable).
 - Fait :
   - Sur la fleur : clic = sélection (cadre bleu) + ouverture des réglages ; glisser = déplacer pétale ou cœur n'importe où, chevauchement libre ; poignée carrée = taille (pétale : largeur/hauteur ; cœur : taille) ; poignée ronde = rotation (Maj = pas de 15°, aimant à 0/90°) ; flèches du clavier = déplacement fin (Maj = ×10), Échap = désélection.

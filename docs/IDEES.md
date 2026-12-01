@@ -75,3 +75,5 @@
 ## 🔥 TRÈS URGENT (01/12/2026) — à discuter avant de coder
 - **Mise en page des cartes de manipulation du vocabulaire** (cartes à imprimer et découper).
 - Directement lié : **outil de catégorisation en projection**, glisser-déposer des cartes directement sur l'écran de projection.
+- Réponses : 1b (C + cartes en une seule mise en ligne), 2 dès que possible, 3c (mot + image / mot seul / image seule ; chaque mot peut avoir son image), 5a (blanches par défaut) mais couleurs **entièrement personnalisables** (son usage : couleur selon la nature du mot — noms bleu, verbes rose, adjectifs vert — pas selon le pétale ; aucun choix imposé par l'appli), 6a, 7a+b au choix (pétales ou colonnes), 8a (bouton Vérifier).
+- Modèle fourni (zip « cartes et étiquettes », fleur Automne) : cartes = les 18 mots **surlignés** ; 9 cartes par A4 paysage (3×3), mot en gras en haut + photo ; versions avec déterminant / sans déterminant (ordre alphabétique) / images seules ; 2× et 4× exemplaires.

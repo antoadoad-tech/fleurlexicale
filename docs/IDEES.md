@@ -78,3 +78,11 @@
 - Réponses : 1b (C + cartes en une seule mise en ligne), 2 dès que possible, 3c (mot + image / mot seul / image seule ; chaque mot peut avoir son image), 5a (blanches par défaut) mais couleurs **entièrement personnalisables** (son usage : couleur selon la nature du mot — noms bleu, verbes rose, adjectifs vert — pas selon le pétale ; aucun choix imposé par l'appli), 6a, 7a+b au choix (pétales ou colonnes), 8a (bouton Vérifier).
 - Modèle fourni (zip « cartes et étiquettes », fleur Automne) : cartes = les 18 mots **surlignés** ; 9 cartes par A4 paysage (3×3), mot en gras en haut + photo ; versions avec déterminant / sans déterminant (ordre alphabétique) / images seules ; 2× et 4× exemplaires.
 - Réponses finales cartes (01/12/2026) : 1b (cartes = tous les mots, à décocher ; l'outil Surligner reste), 2a (texte modifiable carte par carte + ordre fleur / alphabétique / mélangé), 3c (familles de couleurs + couleur libre par carte), 4a (familles vides au départ), 5a (petites 20 / moyennes 12 / grandes 9 par feuille + nombre d'exemplaires), 6a (image reprise de la fleur, mais modifiable sur la carte sans toucher la fleur), 7a+b (tri en pétales ou en colonnes = familles, au choix), 8a (cartes blanches pendant le tri, couleurs révélées par « Vérifier »), 9a (onglet ④ Cartes). Feu vert donné → itération 9.
+
+## Retours des tests de l'itération 9 (02/12/2026) — à corriger AVANT l'étape D
+- Test 3 : cacher un mot est très compliqué → montrer la **zone cliquable du mot au survol** (ne plus cliquer « au pif ») ; le concept cacher / montrer est difficile à comprendre.
+- **Zoomer sur la fleur** sans zoomer toute la page du navigateur.
+- Tri en projection : une carte posée cache le pétale → **zones de la couleur pâle du pétale étendues jusqu'au bord de l'écran**, qui s'éclairent au survol ; **cartes plus petites**.
+- Bouton **« Créer des colonnes à partir des noms des pétales »** dans le tri en colonnes, et le même bouton dans l'onglet ④ → Familles.
+- Test 5 : niveaux introuvables / incompris ; test 6 : banque de mots introuvable.
+- (vu sur capture) dans la fenêtre de tri, le message et le score se superposent au titre de la fiche.

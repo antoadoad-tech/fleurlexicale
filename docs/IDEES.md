@@ -38,3 +38,12 @@
 - 01/12/2026 (tests E2, test 5) : interligne réglable par pétale plus visible/plus large (aujourd'hui menu 1 à 2) ; en Marelle les lignes se chevauchent → interligne plus grand par défaut pour Marelle. → ✅ corrigé en E3.
 - 01/12/2026 (tests E2, test 8) : 🐞 un élément envoyé tout « Derrière » passe sous le calque de la tige (SVG pleine page) et n'est plus cliquable → rendre la tige et l'en-tête « transparents aux clics ». → ✅ corrigé en E3.
 - Tests E2 : 1-4, 6, 7, 9-16 OK.
+
+## Retours du 01/12/2026 (tests E3 tous OK)
+- Barre du haut fixe : y mettre Enregistrer, Ouvrir, Nouvelle fleur vide, Remettre l'exemple (à côté de ✨ Tout optimiser).
+- « Nouvelle fleur vide » et « ✨ Tout optimiser » : disposition **compacte et esthétique** (pétales serrés qui se chevauchent et passent sous le cœur, **aucun blanc entre le cœur et les pétales**), quitte à jouer sur l'orientation et la largeur/hauteur des pétales, **sans que les textes se chevauchent**.
+- Clic sur le titre de la fiche → section Titre ; clic sur la tige ou les feuilles → section Tige.
+- Ctrl+A = tout sélectionner ; clic-glisser sur le fond = sélection multiple (lasso) ; déplacer plusieurs éléments à la fois.
+- Définitions par clic droit + encart « En savoir plus » → à intégrer à la prochaine étape.
+- Impression 2 par page à faire **en même temps** que les images.
+- Condenser au maximum la suite du plan.

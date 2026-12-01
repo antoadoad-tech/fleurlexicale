@@ -28,3 +28,11 @@ Décidé le 29/11/2026. Chaque itération : test en ligne → validation → sui
 - Taille, position et rotation : **poignées à la souris** (E3) **et** curseurs en Avancé (E2).
 - **Abandonnés** (arguments acceptés) : Réorganiser / Optimiser l'espace / Centrer (remplacés par ✨ Tout optimiser), export JPG, export SVG, aperçu avant impression, interrupteur de sauvegarde automatique, boutons « J'ai fini » / « Haut de page » / navigation rapide.
 - **Itération 3 – E2** : retour de ces réglages + ✨ Optimiser + texte mis en forme + amélioration de la mise en page. **E3** : poignées à la souris, ouverture des anciens fichiers.
+
+## Plan condensé (décidé le 01/12/2026)
+| Étape | Contenu |
+|---|---|
+| **A – Belle fleur et ergonomie** | Boutons Enregistrer/Ouvrir/Nouvelle/Exemple dans la barre du haut ; disposition automatique compacte et esthétique (pas de blanc cœur-pétales, texte jamais caché) ; clic titre/tige → sa section ; Ctrl+A, lasso, déplacement groupé ; définitions par clic droit (repère ¹ ² ³) + encart « En savoir plus » en bas de page. |
+| **B – Images et impression** | Images (pétales, à côté des mots, libres, pictogrammes ARASAAC, reprise des anciens fichiers) ; impression 1 ou 2 fleurs par page ; exports aux courbes nettes. |
+| **C – En classe** | Fleur à compléter (mots cachés, version élève auto, niveaux, étiquettes à découper) ; projection « révélation ». |
+| **D – Bibliothèque et partage** | Bibliothèque avec miniatures, modèles par cycle, jeux sur les mots (appli de dictées), partage, « Utiliser hors ligne ». |

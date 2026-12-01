@@ -64,3 +64,7 @@
 ## Étape B (01/12/2026) → ✅ faite (itération 8)
 - Réponses : 1b (Exemple aussi en portrait), 2b (tout en une fois), 3a + image de pétale déplaçable ultra-librement (plus rattachée ensuite), redimensionnable et tournable avec les poignées, 4a, 5a, 6a, 7a, 8a, 9a.
 - À vérifier en ligne : la recherche ARASAAC (non testable depuis l'environnement de Claude).
+
+## Retours des tests B (01/12/2026) — tous OK (« bravo »), sauf : → à faire avec l'étape C
+- 2 fleurs par page : fiche en **paysage** → feuille **A4 portrait** avec 2 fleurs l'une au-dessus de l'autre (trait de découpe horizontal). Portrait → paysage côte à côte (déjà fait).
+- Numéros des pétales : **beaucoup moins d'incidence sur le texte** (ne plus décaler ni rétrécir le texte) ; pastille **sur le bord, à l'extérieur**.

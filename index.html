@@ -62,7 +62,7 @@ body.simple .adv{display:none!important}
 /* ============ STRUCTURE ============ */
 .app{display:grid;grid-template-columns:420px minmax(0,1fr);height:calc(100vh - 56px)}
 .panel{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--border)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
 .tab{border:0;border-bottom:3px solid transparent;background:none;padding:12px 4px;font-weight:700;font-size:14px;color:var(--muted)}
 .tab.on{color:var(--accent);border-bottom-color:var(--accent)}
 .pane{display:none;flex:1;overflow:auto;padding:14px 16px 70px}
@@ -172,7 +172,8 @@ path.hit{pointer-events:visiblePainted;cursor:grab}
 .ptext{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .stem path,.stem ellipse{pointer-events:visiblePainted;cursor:grab}
 .sh-title,.sh-sub,.sh-fields{pointer-events:auto;cursor:pointer}
-.sh-defs{position:absolute;left:57px;right:57px;bottom:36px;z-index:40;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 14px;line-height:1.35;cursor:pointer;text-align:left}
+.sh-bottom{position:absolute;left:57px;right:57px;bottom:36px;z-index:40;display:flex;flex-direction:column;gap:8px}
+.sh-defs{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 14px;line-height:1.35;cursor:pointer;text-align:left}
 .sh-defs-title{font-weight:700;font-size:1.08em;margin-bottom:3px}
 .sh-defs-list.two{columns:2;column-gap:28px}
 .sh-def{break-inside:avoid;margin:1px 0}
@@ -189,6 +190,67 @@ body.projmode .app{display:block;height:100vh}
 body.projmode .preview{height:100vh;padding:0;background:#111827}
 body.projmode #sheetWrap{box-shadow:none}
 body.projmode #sheet{pointer-events:none}
+body.projmode #sheet .gap,body.projmode.revealing #sheet path.hit{pointer-events:auto;cursor:pointer}
+body.projmode.revealing #sheet{pointer-events:auto}
+/* Fleur à compléter */
+.gap{display:inline}
+.gap1{letter-spacing:.06em}
+.gap2{display:inline-block;max-width:100%;border-bottom:2px solid currentColor;height:1em;vertical-align:baseline}
+.gap.shown{color:#15803d;font-weight:700}
+.sheet.marks .hidw{text-decoration:underline dotted #b42318 2px;text-underline-offset:.18em;background:rgba(180,35,24,.08);border-radius:3px}
+.sh-bank{background:#fff;border:1.5px solid #94a3b8;border-radius:12px;padding:8px 14px;line-height:1.5;text-align:center}
+.sh-bank-title{font-weight:700;margin-bottom:4px}
+.sh-bank .bw{display:inline-block;margin:2px 10px}
+.sh-bank.cut .bw{border:1.5px dashed #64748b;border-radius:6px;padding:3px 12px;margin:4px 5px}
+.veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.2em;font-weight:700;opacity:.55}
+.seg.stu button{padding:8px 10px}
+/* Cartes */
+#cardsView{display:none;position:absolute;inset:0;overflow:auto;padding:24px;flex-direction:column;align-items:center;gap:18px}
+body.cardsmode #cardsView{display:flex}
+body.cardsmode .hint{display:none}
+body.cardsmode #sheetWrap{visibility:hidden;position:absolute;left:-30000px;top:0} /* reste mesurable (impression de la fleur depuis l'onglet ④) */
+.cpage{position:relative;background:#fff;color:#1f2937;flex:none;box-shadow:0 6px 26px rgba(15,23,42,.18)}
+.cpage-in{position:absolute;inset:38px;display:grid}
+.vcard{position:relative;border:1.5px solid #1f2937;margin:-0.75px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:6px;text-align:center;cursor:pointer}
+.vcard .cw{font-weight:700;line-height:1.15;flex:none;max-width:100%;overflow-wrap:normal}
+.vcard .ci{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.vcard .ci img{width:100%;height:100%;object-fit:contain}
+.vcard.only .cw{flex:1;display:flex;align-items:center}
+.cpage-num{position:absolute;right:38px;bottom:10px;font-size:11px;color:#94a3b8}
+.crow{display:grid;grid-template-columns:22px 44px 1fr;gap:6px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:6px;margin-bottom:6px;background:var(--panel)}
+.crow.off{opacity:.45}
+.crow .thumb{width:44px;height:44px;border:1px solid var(--border);border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;overflow:hidden}
+.crow .thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.crow .cfields{display:flex;flex-direction:column;gap:4px;min-width:0}
+.crow .cline{display:flex;gap:4px;align-items:center}
+.crow .cline select{flex:1;min-width:0;padding:4px 6px;font-size:12px}
+.crow .cline input[type=color]{width:34px;height:28px}
+.crow .cline .ibtn{min-width:28px;height:28px;font-size:12px;padding:0 5px}
+.crow input[type=text]{padding:5px 8px}
+.famrow{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.famrow input[type=text]{flex:1}
+.famrow .ibtn{min-width:32px;height:32px;font-size:14px}
+.printcards .cpage{box-shadow:none;break-after:page;page-break-after:always}
+.printcards .cpage:last-child{break-after:auto;page-break-after:auto}
+/* Tri en projection */
+#sortStage{display:none}
+body.sortmode #sortStage{display:block}
+body.sortmode .preview{height:68vh!important}
+body.sortmode.cols .preview{display:none}
+#sortTray{position:fixed;left:0;right:0;bottom:0;height:32vh;background:#1f2937;border-top:2px solid #374151}
+body.sortmode.cols #sortTray{height:34vh}
+#sortCols{display:none;position:fixed;left:0;right:0;top:0;height:66vh;padding:64px 16px 16px;gap:12px}
+body.sortmode.cols #sortCols{display:flex}
+.scol{flex:1;border:3px dashed #64748b;border-radius:16px;background:#111827;color:#e5e7eb;display:flex;flex-direction:column;align-items:center;padding-top:10px;font-size:26px;font-weight:700}
+.scard{position:fixed;z-index:960;background:#fff;color:#1f2937;border:2px solid #1f2937;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center;cursor:grab;touch-action:none;user-select:none;box-shadow:0 4px 12px rgba(0,0,0,.35);overflow:hidden}
+.scard.drag{cursor:grabbing;z-index:970;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.scard .cw{font-weight:700;line-height:1.1;overflow-wrap:normal;word-break:normal;max-width:100%}
+.scard .ci{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.scard .ci img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.scard.ok{outline:6px solid #16a34a}
+.scard.ko{outline:6px solid #dc2626}
+.scard .mark{position:absolute;right:3px;top:1px;font-size:18px}
+#sortScore{color:#f9fafb;font-weight:700;font-size:16px;margin-right:6px}
 #projBar{position:fixed;top:12px;right:12px;z-index:950;display:none;gap:8px;align-items:center;transition:opacity .4s}
 body.projmode #projBar{display:flex}
 #projBar.idle{opacity:0}
@@ -196,7 +258,11 @@ body.projmode #projBar{display:flex}
 .tbgroup{display:flex;gap:6px;padding:0 8px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
 .tbtn{height:40px;border:1px solid var(--border);border-radius:10px;background:var(--panel);font-weight:700;font-size:13px;padding:0 10px;white-space:nowrap}
 .tbtn:hover{background:var(--accent-soft)}
-@media (max-width:1480px){ .tblabel{display:none} .tbtn{padding:0 9px;font-size:16px} }
+@media (max-width:1760px){ .tbgroup .tblabel{display:none} .tbtn{padding:0 9px;font-size:16px} .brand span{display:none} }
+@media (max-width:1300px){ .seg.stu .tblabel{display:none} }
+.topbar{gap:8px}
+.optall,.seg button{white-space:nowrap}
+.tab{font-size:13px;white-space:nowrap;padding:12px 2px}
 .hd-rot::after{content:"";position:absolute;left:50%;top:17px;width:2px;height:20px;background:#3557c5;margin-left:-1px}
 .pin{width:100%;overflow-wrap:normal;word-break:normal}
 .p-title{font-weight:700;line-height:1.15;margin-bottom:.25em}
@@ -278,6 +344,10 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     <button type="button" class="help" data-help="save" style="align-self:center">?</button>
     <input type="file" id="fileIn" accept=".generafleur,.json,application/json" hidden>
   </div>
+  <div class="seg stu" role="group" aria-label="Version de la fleur">
+    <button type="button" data-student="0" title="Version complète (enseignant) : tous les mots visibles">👩‍🏫<span class="tblabel"> Complète</span></button>
+    <button type="button" data-student="1" title="Version élève : les mots cachés deviennent des trous à compléter">✏️<span class="tblabel"> Élève</span></button>
+  </div>
   <div class="seg" role="group" aria-label="Mode d'affichage">
     <button type="button" data-mode="simple">Simple</button>
     <button type="button" data-mode="advanced">Avancé</button>
@@ -295,6 +365,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     <button type="button" class="tab" data-tab="contenu">① Contenu</button>
     <button type="button" class="tab" data-tab="apparence">② Apparence</button>
     <button type="button" class="tab" data-tab="sortie">③ Imprimer</button>
+    <button type="button" class="tab" data-tab="cartes">④ Cartes</button>
   </nav>
 
   <!-- ===================== ONGLET 1 : CONTENU ===================== -->
@@ -352,6 +423,27 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       </div>
     </div>
     <div id="petalCards"></div>
+
+    <div class="card" id="gapCard">
+      <h3>✏️ Fleur à compléter <button type="button" class="help" data-help="gaps">?</button></h3>
+      <p class="small" style="margin:0 0 8px">Clic droit sur un mot de la fleur → « Cacher ce mot ». Les mots cachés sont soulignés en rouge dans la version complète ; dans la <b>version élève</b> (bouton ✏️ en haut), ils deviennent des trous.</p>
+      <div class="btns">
+        <button type="button" class="btn sm" id="hideAllBtn">🙈 Tout cacher sauf les titres</button>
+        <button type="button" class="btn sm" id="showAllBtn">👁 Tout réafficher</button>
+      </div>
+      <div class="field" style="margin-top:10px"><label class="l">Cacher des mots au hasard</label>
+        <div class="row" style="align-items:center">
+          <div class="rng"><input type="range" min="10" max="100" step="5" value="30" id="randPct"><output id="randOut">30 %</output></div>
+          <button type="button" class="btn sm" id="randBtn" style="flex:none">🎲 Tirer</button>
+        </div>
+      </div>
+      <p class="small" id="gapCount"></p>
+      <div class="field"><label class="l">Niveau (version élève)</label>
+        <select data-k="gap.level"><option value="1">★ Facile : première lettre + une case par lettre</option><option value="2">★★ Moyen : une ligne de la longueur du mot</option><option value="3">★★★ Difficile : pétale vide avec des lignes</option></select>
+      </div>
+      <label class="check"><input type="checkbox" data-k="gap.bank"> Banque de mots en bas de la fiche</label>
+      <label class="check"><input type="checkbox" data-k="gap.cut"> … sous forme d'étiquettes à découper</label>
+    </div>
 
     <div class="card" id="imgCard">
       <h3>🖼️ Images <button type="button" class="help" data-help="images">?</button></h3>
@@ -489,7 +581,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     <div class="card">
       <h3>Imprimer et télécharger <button type="button" class="help" data-help="print">?</button></h3>
       <div class="field"><label class="l">Fleurs par feuille</label>
-        <select data-k="perPage"><option value="1">1 fleur par feuille</option><option value="2">2 fleurs par feuille (A4 paysage, à découper)</option></select>
+        <select data-k="perPage"><option value="1">1 fleur par feuille</option><option value="2">2 fois la même fleur par feuille (à découper)</option><option value="2mix">2 fleurs par feuille : une complète + une à compléter</option></select>
       </div>
       <div class="btns">
         <button type="button" class="btn primary" id="printBtn">🖨️ Imprimer</button>
@@ -503,16 +595,72 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     <p class="small">Besoin d'une ancienne fonction ? <a href="ancienne.html" target="_blank" rel="noopener">Ouvrir l'ancienne version de GénéraFleur</a>.</p>
     <p class="small">Police Marelle : © Ministère de l'Éducation nationale, licence SIL Open Font License (<a href="fonts/LICENSE-Marelle.txt" target="_blank" rel="noopener">texte de la licence</a>).</p>
   </section>
+
+  <!-- ===================== ONGLET 4 : CARTES ===================== -->
+  <section class="pane" id="pane-cartes">
+    <div class="card">
+      <h3>🃏 Cartes de vocabulaire <button type="button" class="help" data-help="cards">?</button></h3>
+      <p class="small" style="margin:0 0 8px">Chaque mot de la fleur devient une carte (aperçu à droite). Décoche celles dont tu ne veux pas ; le texte et l'image d'une carte se modifient sans toucher la fleur.</p>
+      <div class="grid2">
+        <div class="field"><label class="l">Contenu</label>
+          <select data-k="cards.show"><option value="both">Mot + image</option><option value="word">Mot seul</option><option value="image">Image seule</option></select></div>
+        <div class="field"><label class="l">Taille</label>
+          <select data-k="cards.size"><option value="L">Grandes (9 par feuille)</option><option value="M">Moyennes (12 par feuille)</option><option value="S">Petites (20 par feuille)</option></select></div>
+        <div class="field"><label class="l">Ordre</label>
+          <select data-k="cards.order"><option value="flower">Comme dans la fleur</option><option value="alpha">Alphabétique</option><option value="shuffle">Mélangé</option></select></div>
+        <div class="field"><label class="l">Exemplaires de chaque jeu</label>
+          <select data-k="cards.copies"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" data-k="cards.colored"> Imprimer en couleur (couleurs des familles / des cartes)</label>
+      <div class="btns" style="margin-top:8px">
+        <button type="button" class="btn primary" id="printCardsBtn">🖨️ Imprimer les cartes</button>
+        <button type="button" class="btn" id="pdfCardsBtn">📄 PDF des cartes</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🧩 Trier en projection <button type="button" class="help" data-help="sort">?</button></h3>
+      <div class="field"><label class="l">Trier dans</label>
+        <select data-k="cards.sortMode"><option value="petals">Les pétales de la fleur (titres seulement)</option><option value="columns">Des colonnes = les familles de couleurs</option></select></div>
+      <button type="button" class="btn primary full" id="sortBtn">🧩 Ouvrir le tri (nouvelle fenêtre)</button>
+    </div>
+
+    <div class="card">
+      <h3>🎨 Familles de couleurs</h3>
+      <p class="small" style="margin:0 0 8px">Crée tes familles (ex. noms, verbes…), puis choisis la famille de chaque carte. Changer la couleur d'une famille recolore toutes ses cartes.</p>
+      <div id="famList"></div>
+      <button type="button" class="btn sm" id="addFamBtn">+ Ajouter une famille</button>
+    </div>
+
+    <div class="card">
+      <h3>Les cartes <span class="small" id="cardCount" style="margin:0"></span></h3>
+      <div class="btns3" style="margin-bottom:8px">
+        <button type="button" class="btn sm" id="cardsAllBtn">☑ Toutes</button>
+        <button type="button" class="btn sm" id="cardsNoneBtn">☐ Aucune</button>
+        <button type="button" class="btn sm" id="cardsHlBtn" title="Ne garder que les mots surlignés dans la fleur">🖍 Surlignées</button>
+      </div>
+      <div id="cardList"></div>
+      <button type="button" class="btn sm" id="addCardBtn">+ Ajouter une carte</button>
+    </div>
+  </section>
 </aside>
 
 <main class="preview" id="preview">
   <div class="hint">Clic : modifier · glisser : déplacer · Maj+clic ou glisser sur le fond : plusieurs éléments · Ctrl+A : tout · clic droit sur un mot : définition</div>
   <div id="sheetWrap"><div class="sheet" id="sheet"></div></div>
+  <div id="cardsView"></div>
 </main>
 </div>
 
 <a class="signature" href="https://vitrine-d-outils.vercel.app/" target="_blank" rel="noopener" title="Voir tous mes outils" data-lien-vitrine>Outil créé par A. D'ORIO, professeur des écoles.</a>
-<div id="projBar"><span>Glisse cette fenêtre sur le vidéoprojecteur, puis clique sur « Plein écran ». Elle se met à jour toute seule.</span><button type="button" class="btn primary" id="projFull">⛶ Plein écran</button></div>
+<div id="projBar"><span id="projMsg">Glisse cette fenêtre sur le vidéoprojecteur, puis clique sur « Plein écran ». Elle se met à jour toute seule.</span>
+  <span id="sortScore"></span>
+  <button type="button" class="btn" id="revealBtn" title="Cacher les pétales, puis les révéler un par un en cliquant dessus">🎭 Révélation</button>
+  <button type="button" class="btn" id="sortModeBtn" hidden></button>
+  <button type="button" class="btn" id="sortResetBtn" hidden>🔀 Recommencer</button>
+  <button type="button" class="btn primary" id="sortCheckBtn" hidden>✔ Vérifier</button>
+  <button type="button" class="btn primary" id="projFull">⛶ Plein écran</button></div>
+<div id="sortStage"><div id="sortCols"></div><div id="sortTray"></div></div>
 <div id="exportHost"></div>
 <div id="printArea"></div>
 
@@ -521,9 +669,10 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 8 – étape B (images, 2 fleurs par page, exports nets)";
+const APP_VERSION = "Itération 9 – étape C (fleur à compléter, révélation) + cartes de vocabulaire et tri";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
+const SORT = PROJ && new URLSearchParams(location.search).has("tri"); // fenêtre de tri des cartes
 if(PROJ) window.goatcounter = {no_onload:true}; // la fenêtre de projection ne compte pas une visite de plus
 const PREFS_KEY = "generafleur.prefs";
 const MARGIN = 57; // 15 mm
@@ -599,6 +748,18 @@ const HELP = {
   print:`<p><b>1 fleur par feuille</b> : la fiche telle que tu la vois.</p>
     <p><b>2 fleurs par feuille</b> : la même fleur est imprimée deux fois côte à côte sur une feuille A4 paysage, avec un trait pour découper (une demi-feuille par élève). Conseil : choisis la page « A4 portrait » (onglet Apparence) pour que chaque fleur remplisse bien sa moitié.</p>
     <p>Le PDF suit ce même choix. L'image PNG contient toujours une seule fleur.</p>`,
+  gaps:`<p><b>Cacher un mot</b> : clic droit sur le mot dans la fleur → « Cacher ce mot » (ou toute l'expression, ex. « pomme de pin »). Les boutons permettent aussi de tout cacher sauf les titres, ou de cacher des mots au hasard.</p>
+    <p>Dans la <b>version complète</b> (👩‍🏫), les mots cachés sont soulignés en rouge (seulement à l'écran). Dans la <b>version élève</b> (✏️), ils deviennent des trous ; l'impression, le PDF et la projection suivent ce choix.</p>
+    <p>Niveaux : ★ première lettre + une case par lettre ; ★★ une ligne de la longueur du mot ; ★★★ pétale vide avec des lignes (le titre reste). Une image placée devant un mot reste visible.</p>
+    <p><b>Banque de mots</b> : les mots cachés, mélangés, en bas de la fiche (option : étiquettes à découper).</p>
+    <p>En projection : clique sur un trou pour révéler le mot ; « 🎭 Révélation » cache les pétales, puis un clic sur un pétale le révèle.</p>`,
+  cards:`<p>Chaque mot ou expression de la fleur (séparés par « - », une virgule ou un retour à la ligne) devient une <b>carte</b>. « pomme de pin » ou « gelé/glacé » restent une seule carte.</p>
+    <p>Pour chaque carte : case à cocher (imprimer ou non), <b>texte</b> modifiable (ex. « un hérisson » : la fleur ne change pas), <b>image</b> (clic sur la vignette : celle de la fleur est reprise si le mot en a une), <b>famille</b> et <b>couleur</b> libre.</p>
+    <p><b>Familles de couleurs</b> : crée-les comme tu veux (noms, verbes, saisons…). Sans famille ni couleur, la carte est blanche.</p>
+    <p>Les cartes s'impriment sur des feuilles A4 paysage, bord à bord (un seul coup de ciseaux entre deux cartes). « Exemplaires » répète tout le jeu, chaque jeu commençant sur une nouvelle feuille.</p>`,
+  sort:`<p>Le tri s'ouvre dans une fenêtre à glisser sur le vidéoprojecteur (ou le tableau interactif).</p>
+    <p>Les cartes mélangées sont en bas. On les fait glisser à la souris ou au doigt dans les <b>pétales</b> (seuls les titres sont affichés) ou dans des <b>colonnes</b> (une par famille de couleurs).</p>
+    <p>Pendant le tri, les cartes sont blanches. <b>✔ Vérifier</b> montre leurs couleurs et entoure en vert les cartes bien placées, en rouge les autres (qu'on peut redéplacer). <b>🔀 Recommencer</b> remet les cartes en bas.</p>`,
   save:`<p><b>Enregistrer</b> crée un fichier <i>.generafleur</i> (sur ton ordinateur ou une clé USB). <b>Ouvrir</b> le recharge plus tard, ici ou sur un autre ordinateur.</p><p>La fleur en cours est aussi gardée automatiquement dans ce navigateur, mais elle peut être effacée si tu vides l'historique : enregistre un fichier pour ne rien perdre.</p>`
 };
 
@@ -610,7 +771,7 @@ const $ = id => document.getElementById(id);
 /* Réglages individuels d'un pétale : "" ou 0 = valeur générale / automatique. */
 function petalDefaults(){
   return {title:"", html:"", color:"#9FC5E8", textColor:"", font:"", shape:"", align:"", lineHeight:0,
-          textSize:0, titleSize:0, w:100, h:100, rot:0, dx:0, dy:0, z:0, textAngle:999};
+          textSize:0, titleSize:0, w:100, h:100, rot:0, dx:0, dy:0, z:0, textAngle:999, hide:[]};
 }
 const PETAL_GEOMETRY = {textSize:0, titleSize:0, w:100, h:100, rot:0, dx:0, dy:0, z:0, textAngle:999};
 
@@ -638,13 +799,18 @@ function example(){
     page:"A4P",
     blank:{lines:true, count:4},
     defs:[], showDefs:true,
-    images:[], perPage:"1"
+    images:[], perPage:"1",
+    student:false, gap:{level:"1", bank:false, cut:false},
+    cards:{items:[], fams:[], show:"both", size:"L", order:"flower", copies:"1", colored:true, sortMode:"petals", seed:1}
   };
 }
 
 /* Image : libre sur la page (petal = -1, x/y = centre en px de la feuille) ou rattachée à un pétale (au-dessus du texte). */
 function imgDefaults(){ return {id:"", src:"", x:0, y:0, w:160, h:160, rot:0, z:0, petal:-1, op:100, ara:false}; }
 function newImgId(){ return Math.random().toString(36).slice(2, 10); }
+/* Carte de vocabulaire : key = mot de la fleur (vide pour une carte ajoutée à la main), text = texte de la carte (vide = le mot),
+   src = image propre à la carte ("" = celle de la fleur, "none" = aucune), fsrc = image du mot dans la fleur. */
+function cardDefaults(){ return {id:"", key:"", word:"", petal:-1, hl:false, text:"", src:"", fsrc:"", ara:false, fara:false, fam:"", color:"", on:true, manual:false}; }
 function validSrc(s){ return typeof s === "string" && (/^data:image\//.test(s) || /^https:\/\//.test(s)); }
 
 function blankFlower(){
@@ -733,7 +899,18 @@ function normalize(raw){
     return q;
   });
   s.defs = s.defs.filter(d=>d && typeof d === "object").map(d=>({word:String(d.word || ""), def:String(d.def || "")}));
-  if(s.perPage !== "2") s.perPage = "1";
+  if(!["1","2","2mix"].includes(s.perPage)) s.perPage = "1";
+  if(!["1","2","3"].includes(s.gap.level)) s.gap.level = "1";
+  s.petals.forEach(p=>p.hide = p.hide.filter(w=>typeof w === "string" && w.trim()).map(w=>w.trim()));
+  const C = s.cards;
+  if(!["both","word","image"].includes(C.show)) C.show = "both";
+  if(!["L","M","S"].includes(C.size)) C.size = "L";
+  if(!["flower","alpha","shuffle"].includes(C.order)) C.order = "flower";
+  if(!["1","2","3","4","5","6"].includes(C.copies)) C.copies = "1";
+  if(!["petals","columns"].includes(C.sortMode)) C.sortMode = "petals";
+  C.fams = C.fams.filter(f=>f && typeof f === "object").map(f=>merge({id:"", name:"", color:"#BFDBFE"}, f)).filter(f=>f.id);
+  C.items = C.items.filter(c=>c && typeof c === "object").map(c=>merge(cardDefaults(), c)).filter(c=>c.id);
+  C.items.forEach(c=>{ if(c.src && c.src !== "none" && !validSrc(c.src)) c.src = ""; if(c.fsrc && !validSrc(c.fsrc)) c.fsrc = ""; if(c.fam && !C.fams.some(f=>f.id === c.fam)) c.fam = ""; });
   s.images = s.images.filter(im=>im && typeof im === "object" && validSrc(im.src)).map(im=>{
     const q = merge(imgDefaults(), im);
     if(!q.id) q.id = newImgId();
@@ -1059,6 +1236,103 @@ function markDefs(containers){
     for(const c of containers) if(insertMark(c, re, k + 1)) break;
   });
 }
+/* ---------- Fleur à compléter : mots cachés → trous ---------- */
+let revealMode = false;              // projection : pétales cachés, révélés au clic
+const shownPetals = new Set();       // projection : pétales révélés
+const shownWords = new Set();        // projection : trous révélés ("i|mot")
+function hiddenRe(words){
+  const list = [...new Set(words.map(w=>w.trim()).filter(Boolean))].sort((a, b)=>b.length - a.length);
+  if(!list.length) return null;
+  return new RegExp(`(?<![\\p{L}\\p{N}])(${list.map(escapeRe).join("|")})(?![\\p{L}\\p{N}])`, "giu");
+}
+function makeGap(word, mode, i){
+  if(mode === "marks") return el("span", "hidw", word);
+  const g = el("span", "gap");
+  g.dataset.w = word; g.dataset.i = i;
+  if(shownWords.has(i + "|" + word.toLowerCase())){ g.classList.add("shown"); g.textContent = word; return g; }
+  if(state.gap.level === "2"){
+    g.classList.add("gap2"); g.style.width = Math.max(2, word.length * 0.58) + "em"; g.textContent = "\u00a0";
+  } else {
+    g.classList.add("gap1"); g.textContent = word[0] + word.slice(1).replace(/[^\s'’-]/g, "_");
+  }
+  return g;
+}
+function applyGaps(container, words, mode, i){
+  const re = hiddenRe(words);
+  if(!re) return;
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for(let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
+  nodes.forEach(n=>{
+    re.lastIndex = 0;
+    if(!re.test(n.data)) return;
+    re.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let last = 0, m;
+    while((m = re.exec(n.data))){
+      frag.append(n.data.slice(last, m.index), makeGap(m[0], mode, i));
+      last = m.index + m[0].length;
+    }
+    frag.append(n.data.slice(last));
+    n.replaceWith(frag);
+  });
+}
+function allHidden(){ return state.petals.flatMap(p=>p.hide); }
+function hashStr(t){ let h = 2166136261; for(const ch of t){ h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function renderBank(host, pg){
+  if(!state.student || !state.gap.bank) return;
+  const words = [...new Set(allHidden())].sort((a, b)=>hashStr(a) - hashStr(b));
+  if(!words.length) return;
+  const box = el("div", "sh-bank" + (state.gap.cut ? " cut" : ""));
+  box.append(el("div", "sh-bank-title", "Banque de mots"));
+  const list = el("div");
+  words.forEach(w=>list.append(el("span", "bw", w)));
+  box.append(list);
+  host.append(box);
+  let fs = 16;
+  box.style.fontSize = fs + "px";
+  while(box.offsetHeight > pg.h * 0.25 && fs > 8){ fs -= 0.5; box.style.fontSize = fs + "px"; }
+}
+
+/* ---------- Découpage du texte d'un pétale en mots / expressions (cartes, « tout cacher ») ---------- */
+function parseItems(p){
+  const tpl = document.createElement("template");
+  tpl.innerHTML = p.html;
+  let txt = "";
+  const hl = [], imgs = [];
+  const walk = (node, light)=>{
+    node.childNodes.forEach(ch=>{
+      if(ch.nodeType === 3){ const d = ch.data.replace(/\n/g, " "); txt += d; for(let k = 0; k < d.length; k++) hl.push(light); return; }
+      if(ch.nodeType !== 1) return;
+      const tag = ch.tagName;
+      if(tag === "BR"){ txt += "\n"; hl.push(false); return; }
+      if(tag === "IMG"){ txt += "\u0001"; hl.push(false); imgs.push({src:ch.getAttribute("src"), ara:ch.getAttribute("alt") === "arasaac"}); return; }
+      const block = /^(DIV|P|LI|UL|OL)$/.test(tag);
+      if(block){ txt += "\n"; hl.push(false); }
+      const bg = ch.style && ch.style.backgroundColor;
+      walk(ch, light || tag === "MARK" || !!(bg && bg !== "transparent" && !/rgba\(.*,\s*0\)/.test(bg)));
+      if(block){ txt += "\n"; hl.push(false); }
+    });
+  };
+  walk(tpl.content, false);
+  const out = [];
+  const sep = /\s+[-–—\/]\s+|\n|[,;]/g;
+  let a = 0, m, mk = 0;
+  const pushSeg = (start, end)=>{
+    const raw = txt.slice(start, end);
+    let img = null, light = false;
+    for(let k = start; k < end; k++){
+      if(txt[k] === "\u0001"){ if(!img) img = imgs[mk]; mk++; }
+      else if(hl[k] && txt[k].trim()) light = true;
+    }
+    const word = raw.replace(/\u0001/g, "").replace(/^[\s\-–—]+|[\s\-–—]+$/g, "").replace(/\s+/g, " ");
+    if(word) out.push({word, src:img ? img.src : "", ara:img ? img.ara : false, hl:light});
+  };
+  while((m = sep.exec(txt))){ pushSeg(a, m.index); a = m.index + m[0].length; }
+  pushSeg(a, txt.length);
+  return out;
+}
+
 function renderDefs(sheet, pg){
   const list = validDefs();
   if(!list.length) return 0;
@@ -1085,6 +1359,7 @@ function render(){
   sheet.style.height = pg.h + "px";
   sheet.style.fontFamily = FONTS[state.style.font].css;
   sheet.classList.toggle("upper", state.style.upper);
+  sheet.classList.toggle("marks", !PROJ && !state.student);
   sheet.innerHTML = "";
 
   // En-tête
@@ -1106,8 +1381,12 @@ function render(){
     if(head.childElementCount) headerBottom = head.offsetTop + head.offsetHeight + 16;
   }
 
-  // Encart « En savoir plus » en bas de page
-  const defsH = renderDefs(sheet, pg);
+  // Bas de page : banque de mots (version élève) puis encart « En savoir plus »
+  const bottom = el("div", "sh-bottom");
+  sheet.append(bottom);
+  if(!SORT){ renderBank(bottom, pg); renderDefs(bottom, pg); }
+  const defsH = bottom.childElementCount ? bottom.offsetHeight : 0;
+  if(!defsH) bottom.remove();
   const bottomLimit = defsH ? pg.h - 36 - defsH - 14 : pg.h - MARGIN;
 
   const L = layout(pg, Math.max(MARGIN, headerBottom), bottomLimit);
@@ -1149,17 +1428,16 @@ function render(){
     const uy = dist > 1 ? (dxh * Math.sin(tr) + dyh * Math.cos(tr)) / dist : -1;
     let ox = 0, oy = 0, num = null;
     if(state.style.numbers){
-      // Pastille droite, à la pointe extérieure du pétale ; le texte se pousse un peu de l'autre côté.
+      // Pastille droite, à cheval sur le contour, à la pointe extérieure du pétale : le texte ne bouge pas.
       let vx = ux, vy = uy;
       if(w > h * 1.15 && Math.abs(vx) > 0.15){ vx = Math.sign(vx); vy = 0; }
       else if(h > w * 1.15 && Math.abs(vy) > 0.15){ vx = 0; vy = Math.sign(vy); }
-      const t = Math.atan2(vy, vx), r = Math.max(0, rad(t) - 17);
+      const t = Math.atan2(vy, vx), r = rad(t) + bw / 2;
       num = el("div", "num", String(i + 1));
       Object.assign(num.style, {left:(bw + a + Math.cos(t) * r - 13) + "px", top:(bw + b + Math.sin(t) * r - 13) + "px",
                                 transform:T ? `rotate(${-T}deg)` : ""});
-      ox = -Math.cos(t) * 14; oy = -Math.sin(t) * 14;
-      hw *= 0.86; hh *= 0.86;
-    } else if(dist > 1 && dist < Math.max(w, h) / 2 + L.cR){
+    }
+    if(dist > 1 && dist < Math.max(w, h) / 2 + L.cR){
       // Petit décalage vers l'extérieur de la fleur (la base du pétale est sous le cœur).
       ox = ux * a * 0.12; oy = uy * b * 0.12;
       hw *= 0.92; hh *= 0.92;
@@ -1176,9 +1454,19 @@ function render(){
       if(fontLh) tt.style.lineHeight = Math.max(1.15, fontLh * 0.85);
       inner.append(tt);
     }
-    if(hasBody(p.html)){
+    const veiled = SORT || (PROJ && revealMode && !shownPetals.has(i));   // tri : titres seuls ; « révélation » : pétale pas encore révélé
+    const level3 = state.student && state.gap.level === "3" && p.hide.length && !(PROJ && shownPetals.has(i));
+    if(veiled){
+      if(!p.title.trim() && !SORT) inner.append(el("div", "p-title", "?"));
+    } else if(level3){
+      for(let k = 0; k < Math.max(3, state.blank.count); k++) inner.append(el("div", "p-line"));
+    } else if(hasBody(p.html)){
       const body = el("div", "p-body");
       body.innerHTML = p.html;
+      if(p.hide.length){
+        if(state.student) applyGaps(body, p.hide, "gaps", i);
+        else if(!PROJ) applyGaps(body, p.hide, "marks", i);
+      }
       inner.append(body);
     } else if(state.blank.lines){
       for(let k = 0; k < state.blank.count; k++) inner.append(el("div", "p-line"));
@@ -1257,6 +1545,12 @@ function render(){
 
   drawSelection();
   fitPreview();
+  if(!PROJ){
+    if(syncCards()) buildCards();
+    updateGapCount();
+    document.querySelectorAll("[data-student]").forEach(b=>b.classList.toggle("on", b.dataset.student === (state.student ? "1" : "0")));
+    renderCardsView();
+  }
 }
 
 /* =========================================================
@@ -1541,6 +1835,17 @@ function onContextMenu(e){
   // Menu d'un mot (on retrouve le texte sous la souris, même si la forme du pétale reçoit le clic)
   const host = e.target.closest(".petal,.center,.sh-title,.sh-sub");
   if(!host) return;
+  if(host.matches(".petal")){
+    // Mot caché (trou ou mot souligné) sous la souris → le réafficher
+    const g = [...host.querySelectorAll(".gap,.hidw")].find(x=>{ const r = x.getBoundingClientRect(); return e.clientX >= r.left - 1 && e.clientX <= r.right + 1 && e.clientY >= r.top - 1 && e.clientY <= r.bottom + 1; });
+    if(g){
+      e.preventDefault();
+      const p = state.petals[Number(host.dataset.i)], w = g.dataset.w || g.textContent;
+      menuEl = el("div", "ctxmenu");
+      item(`👁 Réafficher « ${w} »`, ()=>unhideWord(p, w));
+      showMenu(e); return;
+    }
+  }
   const c = host.matches(".petal") ? host.querySelector(".pin") : host.matches(".center") ? host.querySelector(".ctext") : host;
   const hit = c && wordAtPoint(c, e.clientX, e.clientY);
   if(!hit) return;
@@ -1555,12 +1860,43 @@ function onContextMenu(e){
   }
   if(host.matches(".petal") && hit.node.parentElement.closest(".p-body")){
     const p = state.petals[Number(host.dataset.i)];
+    item(`🙈 Cacher « ${w} »`, ()=>hideWord(p, w));
+    const wre = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(w)}(?![\\p{L}\\p{N}])`, "iu");
+    const it = parseItems(p).find(x=>wre.test(x.word));
+    if(it && it.word.toLowerCase() !== w.toLowerCase() && it.word.split(" ").length <= 5) item(`🙈 Cacher toute l'expression « ${it.word} »`, ()=>hideWord(p, it.word));
     item(`🖼️ Mettre une image devant « ${w} »`, async ()=>{
       const res = await pickImage(INLINE_MAX);
       if(res && insertImgBeforeWord(p, w, res)) changed(true);
     });
   }
   showMenu(e);
+}
+function hideWord(p, w){
+  if(!p.hide.some(x=>x.toLowerCase() === w.toLowerCase())) p.hide.push(w);
+  changed(true);
+}
+function unhideWord(p, w){
+  p.hide = p.hide.filter(x=>x.toLowerCase() !== w.toLowerCase());
+  changed(true);
+}
+function hideAllWords(){
+  state.petals.forEach(p=>p.hide = [...new Set(parseItems(p).map(x=>x.word))]);
+  changed(true);
+  toast("Tous les mots sont cachés (les titres restent)");
+}
+function hideRandom(pct){
+  const pool = [];
+  state.petals.forEach((p, i)=>parseItems(p).forEach(x=>pool.push([i, x.word])));
+  for(let k = pool.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [pool[k], pool[j]] = [pool[j], pool[k]]; }
+  const n = Math.max(1, Math.round(pool.length * pct / 100));
+  state.petals.forEach(p=>p.hide = []);
+  pool.slice(0, n).forEach(([i, w])=>{ const p = state.petals[i]; if(!p.hide.includes(w)) p.hide.push(w); });
+  changed(true);
+  toast(`${n} mot(s) caché(s) au hasard`);
+}
+function updateGapCount(){
+  const n = allHidden().length;
+  $("gapCount").textContent = n ? `${n} mot(s) caché(s).` : "Aucun mot caché pour l'instant.";
 }
 function showMenu(e){
   document.body.append(menuEl);
@@ -1755,6 +2091,301 @@ function buildImages(){
     row.append(th, lab, front, back, del);
     host.append(row);
   });
+}
+
+/* =========================================================
+   CARTES DE VOCABULAIRE (onglet ④)
+   ========================================================= */
+const CARD_GRID = {L:[3, 3], M:[4, 3], S:[5, 4]};
+const CARD_FONT = {L:30, M:24, S:19};
+const CPAGE_W = 1122, CPAGE_H = 793, CPAGE_M = 38;
+const FAM_COLORS = ["#BFDBFE","#FBCFE8","#BBF7D0","#FDE68A","#DDD6FE","#FED7AA","#A5F3FC","#E5E7EB"];
+
+/* Met la liste des cartes à jour d'après la fleur (sans perdre les réglages de chaque carte). Renvoie true si la liste a changé. */
+function syncCards(){
+  const C = state.cards;
+  const before = C.items.map(c=>c.id + c.word + c.fsrc.length).join("|");
+  const seen = new Map(), byKey = new Map(C.items.filter(c=>!c.manual).map(c=>[c.key, c]));
+  const items = [];
+  state.petals.forEach((p, i)=>parseItems(p).forEach(it=>{
+    const base = it.word.toLowerCase(), n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    const key = n > 1 ? base + "#" + n : base;
+    let c = byKey.get(key);
+    if(c) byKey.delete(key); else c = Object.assign(cardDefaults(), {id:newImgId()});
+    Object.assign(c, {key, word:it.word, petal:i, hl:it.hl, fsrc:it.src || "", fara:!!it.ara});
+    items.push(c);
+  }));
+  C.items = [...items, ...C.items.filter(c=>c.manual)];
+  return C.items.map(c=>c.id + c.word + c.fsrc.length).join("|") !== before;
+}
+function famOf(c){ return state.cards.fams.find(f=>f.id === c.fam); }
+function cardText(c){ return c.text.trim() || c.word || "…"; }
+function cardImg(c){ return c.src === "none" ? "" : (c.src || c.fsrc); }
+function cardAra(c){ return c.src ? c.src !== "none" && c.ara : c.fara; }
+function cardColor(c){ const f = famOf(c); return c.color || (f ? f.color : "#ffffff"); }
+function cardsOrdered(){
+  const C = state.cards, list = C.items.filter(c=>c.on);
+  if(C.order === "alpha") return list.sort((a, b)=>cardText(a).localeCompare(cardText(b), "fr", {sensitivity:"base"}));
+  if(C.order === "shuffle") return list.sort((a, b)=>hashStr(a.id + C.seed) - hashStr(b.id + C.seed));
+  return list;
+}
+/* Une carte (aperçu, impression, tri). fs = taille du mot, cw = largeur de la carte (px). */
+function cardEl(c, fs, cw, colored, cls){
+  const d = el("div", cls || "vcard");
+  d.dataset.card = c.id;
+  d.style.background = colored ? cardColor(c) : "#ffffff";
+  const show = state.cards.show, src = cardImg(c);
+  const withImg = show !== "word" && !!src, withWord = show !== "image" || !src;
+  if(withWord){
+    const t = cardText(c);
+    const longest = Math.max(...t.split(/\s+/).map(x=>x.length), 1);
+    const w = el("div", "cw", t);
+    w.style.fontSize = Math.max(10, Math.min(fs * (withImg ? 1 : 1.25), cw * 0.9 / (longest * 0.62))) + "px";
+    d.append(w);
+  }
+  if(withImg){
+    const ci = el("div", "ci"), im = el("img");
+    im.src = src; im.alt = ""; im.draggable = false;
+    ci.append(im); d.append(ci);
+  } else d.classList.add("only");
+  return d;
+}
+function buildCardPages(){
+  const C = state.cards, list = cardsOrdered(), [cols, rows] = CARD_GRID[C.size], per = cols * rows;
+  const groups = [];
+  for(let k = 0; k < Number(C.copies); k++) for(let a = 0; a < list.length; a += per) groups.push(list.slice(a, a + per));
+  const cw = (CPAGE_W - 2 * CPAGE_M) / cols;
+  const ara = list.some(cardAra) && C.show !== "word";
+  return groups.map((cards, n)=>{
+    const pg = el("div", "cpage");
+    Object.assign(pg.style, {width:CPAGE_W + "px", height:CPAGE_H + "px", fontFamily:FONTS[state.style.font].css, textTransform:state.style.upper ? "uppercase" : ""});
+    const inn = el("div", "cpage-in");
+    Object.assign(inn.style, {gridTemplateColumns:`repeat(${cols},1fr)`, gridTemplateRows:`repeat(${rows},1fr)`});
+    cards.forEach(c=>inn.append(cardEl(c, CARD_FONT[C.size], cw, C.colored)));
+    pg.append(inn, el("div", "cpage-num", `${n + 1} / ${groups.length}`));
+    if(ara){ const cr = el("div", "sh-credit", "Pictogrammes : Sergio Palao, ARASAAC (Gouvernement d'Aragon), licence CC BY-NC-SA"); cr.style.left = CPAGE_M + "px"; pg.append(cr); }
+    return pg;
+  });
+}
+function renderCardsView(){
+  if(PROJ || prefs.tab !== "cartes") return;
+  const host = $("cardsView");
+  const top = host.scrollTop;
+  host.innerHTML = "";
+  const pages = buildCardPages();
+  if(!pages.length){ host.append(el("p", "small", "Aucune carte : écris des mots dans les pétales, ou coche des cartes dans la liste.")); return; }
+  const k = Math.min(1, (host.clientWidth - 48) / CPAGE_W);
+  pages.forEach(pg=>{
+    const wrap = el("div");
+    Object.assign(wrap.style, {width:(CPAGE_W * k) + "px", height:(CPAGE_H * k) + "px", position:"relative", flex:"none"});
+    Object.assign(pg.style, {position:"absolute", left:"0", top:"0", transform:`scale(${k})`, transformOrigin:"0 0"});
+    wrap.append(pg); host.append(wrap);
+  });
+  host.scrollTop = top;
+}
+function focusCardRow(id){
+  const row = document.querySelector(`.crow[data-id="${id}"]`);
+  if(!row) return;
+  row.scrollIntoView({behavior:"smooth", block:"center"});
+  row.style.outline = "3px solid var(--accent)"; setTimeout(()=>row.style.outline = "", 1200);
+  const t = row.querySelector('input[type="text"]'); if(t) t.focus({preventScroll:true});
+}
+function buildFams(){
+  const host = $("famList");
+  host.innerHTML = "";
+  if(!state.cards.fams.length) host.append(el("p", "small", "Aucune famille : les cartes sont blanches (ou de la couleur choisie pour chacune)."));
+  state.cards.fams.forEach(f=>{
+    const row = el("div", "famrow");
+    const col = el("input"); col.type = "color"; col.value = f.color; col.oninput = ()=>{ f.color = col.value; changed(); };
+    const name = el("input"); name.type = "text"; name.value = f.name; name.placeholder = "Nom de la famille (ex. noms)";
+    name.oninput = ()=>{ f.name = name.value; changed(); document.querySelectorAll(`option[value="${f.id}"]`).forEach(o=>o.textContent = f.name || "(sans nom)"); };
+    const del = el("button", "ibtn", "🗑"); del.type = "button"; del.title = "Supprimer cette famille";
+    del.onclick = ()=>{ state.cards.fams = state.cards.fams.filter(x=>x !== f); state.cards.items.forEach(c=>{ if(c.fam === f.id) c.fam = ""; }); changed(true); };
+    row.append(col, name, del);
+    host.append(row);
+  });
+}
+function buildCards(){
+  if(PROJ) return;
+  buildFams();
+  const host = $("cardList");
+  host.innerHTML = "";
+  const C = state.cards;
+  const on = C.items.filter(c=>c.on).length;
+  $("cardCount").textContent = `(${on} / ${C.items.length})`;
+  if(!C.items.length) host.append(el("p", "small", "Écris des mots dans les pétales : ils apparaissent ici."));
+  C.items.forEach(c=>{
+    const row = el("div", "crow" + (c.on ? "" : " off")); row.dataset.id = c.id;
+    const chk = el("input"); chk.type = "checkbox"; chk.checked = c.on; chk.title = "Imprimer cette carte";
+    chk.onchange = ()=>{ c.on = chk.checked; row.classList.toggle("off", !c.on); $("cardCount").textContent = `(${C.items.filter(x=>x.on).length} / ${C.items.length})`; changed(); };
+    const th = el("div", "thumb"); th.title = "Choisir l'image de cette carte (la fleur ne change pas)";
+    const src = cardImg(c);
+    if(src){ const im = el("img"); im.src = src; im.alt = ""; th.append(im); } else th.textContent = "🖼️";
+    th.onclick = async ()=>{ const res = await pickImage(600); if(res){ c.src = res.src; c.ara = !!res.ara; changed(true); } };
+    const f = el("div", "cfields");
+    const txt = el("input"); txt.type = "text"; txt.value = c.text; txt.placeholder = c.manual ? "Texte de la carte" : c.word;
+    txt.title = "Texte de la carte (vide = le mot de la fleur ; ex. « un hérisson »)";
+    txt.oninput = ()=>{ c.text = txt.value; changed(); };
+    const line = el("div", "cline");
+    const fam = el("select");
+    fillSelect(fam, [["", "Sans famille"], ...C.fams.map(x=>[x.id, x.name || "(sans nom)"])]);
+    fam.value = c.fam; fam.title = "Famille de couleur";
+    fam.onchange = ()=>{ c.fam = fam.value; changed(true); };
+    const col = el("input"); col.type = "color"; col.value = cardColor(c); col.title = "Couleur de cette carte seulement";
+    col.oninput = ()=>{ c.color = col.value; changed(); };
+    line.append(fam, col);
+    if(c.color){ const r = el("button", "ibtn", "↺"); r.type = "button"; r.title = "Couleur de la famille"; r.onclick = ()=>{ c.color = ""; changed(true); }; line.append(r); }
+    if(src){ const r = el("button", "ibtn", "🚫"); r.type = "button"; r.title = "Pas d'image sur cette carte"; r.onclick = ()=>{ c.src = "none"; changed(true); }; line.append(r); }
+    else if(c.src === "none" && c.fsrc){ const r = el("button", "ibtn", "↺🖼️"); r.type = "button"; r.title = "Reprendre l'image de la fleur"; r.onclick = ()=>{ c.src = ""; changed(true); }; line.append(r); }
+    if(c.manual){ const d = el("button", "ibtn", "🗑"); d.type = "button"; d.title = "Supprimer cette carte"; d.onclick = ()=>{ C.items = C.items.filter(x=>x !== c); changed(true); }; line.append(d); }
+    f.append(txt, line);
+    row.append(chk, th, f);
+    host.append(row);
+  });
+}
+async function printCards(){
+  const pages = buildCardPages();
+  if(!pages.length){ toast("Aucune carte à imprimer"); return; }
+  $("pageStyle").textContent = `@page{size:A4 landscape;margin:0}`;
+  const area = $("printArea");
+  area.innerHTML = "";
+  const wrap = el("div", "printcards");
+  pages.forEach(p=>wrap.append(p));
+  area.append(wrap);
+  window.print();
+}
+async function pdfCards(){
+  try {
+    if(!window.jspdf || typeof html2canvas !== "function") throw new Error("outils indisponibles");
+    const pages = buildCardPages();
+    if(!pages.length){ toast("Aucune carte"); return; }
+    toast("Préparation du PDF…");
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const doc = new window.jspdf.jsPDF({orientation:"landscape", unit:"mm", format:"a4"});
+    const host = $("exportHost");
+    for(let n = 0; n < pages.length; n++){
+      host.innerHTML = "";
+      host.append(pages[n]);
+      await Promise.all([...pages[n].querySelectorAll("img")].map(im=>im.decode ? im.decode().catch(()=>{}) : null));
+      const cv = await html2canvas(pages[n], {scale:2, backgroundColor:"#ffffff", logging:false, useCORS:true});
+      if(n) doc.addPage("a4", "landscape");
+      doc.addImage(cv.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 297, 210);
+    }
+    host.innerHTML = "";
+    doc.save(baseName() + "-cartes.pdf");
+  } catch(e){ exportError(e); }
+}
+
+/* ---------- Tri des cartes en projection (fenêtre ?projection=1&tri=1) ---------- */
+let sortMode = "petals", sortCards = [], sortChecked = false;
+function startSort(){
+  document.body.classList.add("projmode", "sortmode");
+  sortMode = state.cards.sortMode;
+  $("revealBtn").hidden = true;
+  ["sortModeBtn", "sortResetBtn", "sortCheckBtn"].forEach(id=>$(id).hidden = false);
+  $("projMsg").textContent = "Glisse les cartes à leur place, puis « Vérifier ».";
+  $("sortModeBtn").onclick = ()=>{ sortMode = sortMode === "petals" ? "columns" : "petals"; buildSort(true); };
+  $("sortResetBtn").onclick = ()=>buildSort(true);
+  $("sortCheckBtn").onclick = checkSort;
+  addEventListener("resize", ()=>{ fitPreview(); placeSortCards(); });
+  buildSort(true);
+}
+function buildSort(shuffle){
+  document.body.classList.toggle("cols", sortMode === "columns");
+  $("sortModeBtn").textContent = sortMode === "petals" ? "▥ Trier en colonnes" : "🌼 Trier dans les pétales";
+  $("sortScore").textContent = "";
+  sortChecked = false;
+  render();
+  const colsHost = $("sortCols");
+  colsHost.innerHTML = "";
+  if(sortMode === "columns"){
+    if(!state.cards.fams.length) colsHost.append(el("div", "scol", "Crée des familles de couleurs dans l'onglet ④ Cartes"));
+    state.cards.fams.forEach(f=>{ const c = el("div", "scol", f.name || "(sans nom)"); c.dataset.fam = f.id; colsHost.append(c); });
+  }
+  document.querySelectorAll(".scard").forEach(x=>x.remove());
+  const list = state.cards.items.filter(c=>c.on);
+  if(shuffle) for(let k = list.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [list[k], list[j]] = [list[j], list[k]]; }
+  sortCards = list.map(c=>({c, el:null, target:null, rx:null, ry:null}));
+  placeSortCards();
+}
+function sortTrayRect(){ const t = $("sortTray").getBoundingClientRect(); return {x:t.left + 10, y:t.top + 10, w:t.width - 20, h:t.height - 20}; }
+function placeSortCards(){
+  const n = sortCards.length;
+  if(!n) return;
+  const T = sortTrayRect();
+  let cw = 220, cols = 1;
+  for(; cw > 40; cw -= 4){
+    const ch = cw * 0.78;
+    cols = Math.max(1, Math.floor((T.w + 8) / (cw + 8)));
+    if(Math.ceil(n / cols) * (ch + 8) - 8 <= T.h) break;
+  }
+  const ch = cw * 0.78;
+  const x0 = T.x + (T.w - (Math.min(n, cols) * (cw + 8) - 8)) / 2;
+  sortCards.forEach((s, k)=>{
+    if(!s.el){
+      s.el = cardEl(s.c, cw * 0.15, cw, false, "scard");
+      s.el.addEventListener("pointerdown", e=>sortDown(e, s));
+      document.body.append(s.el);
+    }
+    Object.assign(s.el.style, {width:cw + "px", height:ch + "px"});
+    const w = s.el.querySelector(".cw");
+    s.el.style.fontFamily = FONTS[state.style.font].css;
+    s.el.style.textTransform = state.style.upper ? "uppercase" : "";
+    if(w){
+      let fs = cw * (s.el.querySelector(".ci") ? 0.15 : 0.2);
+      w.style.fontSize = fs + "px";
+      while(fs > 9 && (w.scrollWidth > w.clientWidth + 0.5 || w.offsetHeight > ch * 0.95)){ fs -= 1; w.style.fontSize = fs + "px"; }
+    }
+    if(s.rx === null){
+      s.el.style.left = (x0 + (k % cols) * (cw + 8)) + "px";
+      s.el.style.top = (T.y + Math.floor(k / cols) * (ch + 8)) + "px";
+    } else {
+      s.el.style.left = (s.rx * innerWidth - cw / 2) + "px";
+      s.el.style.top = (s.ry * innerHeight - ch / 2) + "px";
+    }
+  });
+}
+function sortDown(e, s){
+  e.preventDefault();
+  const el0 = s.el, r = el0.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
+  el0.setPointerCapture(e.pointerId);
+  el0.classList.add("drag");
+  el0.classList.remove("ok", "ko");
+  const m = el0.querySelector(".mark"); if(m) m.remove();
+  const move = ev=>{ el0.style.left = (ev.clientX - ox) + "px"; el0.style.top = (ev.clientY - oy) + "px"; };
+  const up = ev=>{
+    el0.removeEventListener("pointermove", move); el0.removeEventListener("pointerup", up); el0.removeEventListener("pointercancel", up);
+    el0.classList.remove("drag");
+    const b = el0.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+    s.rx = cx / innerWidth; s.ry = cy / innerHeight;
+    s.target = null;
+    for(const x of document.elementsFromPoint(cx, cy)){
+      if(x.closest(".scard")) continue;
+      if(sortMode === "petals"){ const p = x.closest(".petal"); if(p){ s.target = Number(p.dataset.i); break; } }
+      else { const c = x.closest(".scol"); if(c && c.dataset.fam){ s.target = c.dataset.fam; break; } }
+    }
+    if(sortChecked) checkSort();
+  };
+  el0.addEventListener("pointermove", move); el0.addEventListener("pointerup", up); el0.addEventListener("pointercancel", up);
+}
+function checkSort(){
+  sortChecked = true;
+  let ok = 0, placed = 0;
+  sortCards.forEach(s=>{
+    s.el.style.background = cardColor(s.c);
+    s.el.classList.remove("ok", "ko");
+    const old = s.el.querySelector(".mark"); if(old) old.remove();
+    if(s.target === null) return;
+    const answer = sortMode === "petals" ? s.c.petal : s.c.fam;
+    if(answer === -1 || answer === "") return;     // carte sans bonne réponse (ajoutée à la main / sans famille)
+    placed++;
+    const good = s.target === answer;
+    if(good) ok++;
+    s.el.classList.add(good ? "ok" : "ko");
+    s.el.append(el("span", "mark", good ? "✅" : "❌"));
+  });
+  $("sortScore").textContent = placed ? `${ok} / ${placed} bien placée(s)` : "";
 }
 
 /* =========================================================
@@ -1988,6 +2619,7 @@ function buildPetalCards(){
   });
   buildDefs();
   buildImages();
+  buildCards();
   syncControls();
 }
 
@@ -2073,6 +2705,8 @@ function showTab(t){
   prefs.tab = t; savePrefs();
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on", b.dataset.tab === t));
   document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on", p.id === "pane-" + t));
+  document.body.classList.toggle("cardsmode", t === "cartes");
+  renderCardsView();
 }
 function setMode(m){
   prefs.mode = m; savePrefs();
@@ -2203,6 +2837,7 @@ function cloneSheet(){
   const c = $("sheet").cloneNode(true);
   c.removeAttribute("id");
   c.querySelectorAll(".selframe,.lasso").forEach(f=>f.remove());
+  c.classList.remove("marks");
   // Identifiants des ombres SVG rendus uniques dans la copie (sinon elle pointerait vers l'original, masqué à l'impression)
   c.querySelectorAll("filter[id]").forEach(f=>{
     const old = f.id, nid = old + "c" + (++shapeUid);
@@ -2250,23 +2885,40 @@ async function exportPDF(){
   try {
     if(!window.jspdf) throw new Error("jsPDF indisponible");
     const pg = PAGES[state.page];
-    const canvas = await snapshot(3);
-    const data = canvas.toDataURL("image/jpeg", 0.92);
-    if(state.perPage === "2"){
-      // Deux fois la même fleur, côte à côte sur une feuille A4 paysage, avec un trait de découpe
-      const doc = new window.jspdf.jsPDF({orientation:"landscape", unit:"mm", format:"a4"});
-      const cw = 148.5, ch = 210, k = Math.min(cw / pg.mm[0], ch / pg.mm[1]);
+    if(state.perPage !== "1"){
+      // Deux fleurs par feuille, avec un trait de découpe. Fiche portrait → feuille paysage (côte à côte) ;
+      // fiche paysage → feuille portrait (l'une au-dessus de l'autre).
+      const land = pg.w > pg.h;
+      const datas = [];
+      for(const v of sheetVariants()) datas.push(await withStudent(v, async ()=>(await snapshot(3)).toDataURL("image/jpeg", 0.92)));
+      const doc = new window.jspdf.jsPDF({orientation:land ? "portrait" : "landscape", unit:"mm", format:"a4"});
+      const cw = land ? 210 : 148.5, ch = land ? 148.5 : 210, k = Math.min(cw / pg.mm[0], ch / pg.mm[1]);
       const w = pg.mm[0] * k, h = pg.mm[1] * k;
-      [0, 1].forEach(n=>doc.addImage(data, "JPEG", n * cw + (cw - w) / 2, (ch - h) / 2, w, h));
+      datas.forEach((d, n)=>doc.addImage(d, "JPEG", (land ? 0 : n * cw) + (cw - w) / 2, (land ? n * ch : 0) + (ch - h) / 2, w, h));
       doc.setDrawColor(180); doc.setLineDashPattern([2, 2], 0); doc.setLineWidth(0.2);
-      doc.line(cw, 4, cw, ch - 4);
+      if(land) doc.line(4, ch, cw - 4, ch); else doc.line(cw, 4, cw, ch - 4);
       doc.save(baseName() + "-2-par-page.pdf");
     } else {
+      const data = (await snapshot(3)).toDataURL("image/jpeg", 0.92);
       const doc = new window.jspdf.jsPDF({orientation:pg.pdf[1], unit:"mm", format:pg.pdf[0]});
       doc.addImage(data, "JPEG", 0, 0, pg.mm[0], pg.mm[1]);
       doc.save(baseName() + ".pdf");
     }
   } catch(e){ exportError(e); }
+}
+/* Variantes à mettre sur la feuille : null = telle qu'affichée ; false = complète ; true = élève. */
+function sheetVariants(){ return state.perPage === "2mix" ? [false, true] : [null, null]; }
+/* Exécute fn avec la fleur rendue en version complète (false) ou élève (true), puis remet l'affichage. Gère aussi les fonctions async. */
+function withStudent(v, fn){
+  if(v === null) return fn();
+  const saved = state.student;
+  const restore = ()=>{ state.student = saved; render(); };
+  state.student = v; render();
+  let out;
+  try { out = fn(); } catch(e){ restore(); throw e; }
+  if(out && typeof out.then === "function") return out.finally(restore);
+  restore();
+  return out;
 }
 function exportError(e){
   console.warn(e);
@@ -2276,15 +2928,20 @@ function printSheet(){
   const pg = PAGES[state.page];
   const area = $("printArea");
   area.innerHTML = "";
-  if(state.perPage === "2"){
-    // Deux fois la même fleur sur une feuille A4 paysage (chaque moitié = A5 portrait)
-    $("pageStyle").textContent = `@page{size:A4 landscape;margin:0}`;
-    const MM = 96 / 25.4, cw = 148.5 * MM, ch = 209.5 * MM, k = Math.min(cw / pg.w, ch / pg.h);
+  if(state.perPage !== "1"){
+    // Deux fleurs par feuille : fiche portrait → feuille paysage, côte à côte ; fiche paysage → feuille portrait, l'une au-dessus de l'autre
+    const land = pg.w > pg.h;
+    $("pageStyle").textContent = `@page{size:A4 ${land ? "portrait" : "landscape"};margin:0}`;
+    const MM = 96 / 25.4, cwm = land ? 210 : 148.5, chm = land ? 148.25 : 209.5;
+    const cw = cwm * MM, ch = chm * MM, k = Math.min(cw / pg.w, ch / pg.h);
     const two = el("div", "print2");
-    [0, 1].forEach(()=>{
+    Object.assign(two.style, {width:(land ? 210 : 297) + "mm", height:(land ? 296.5 : 209.5) + "mm", flexDirection:land ? "column" : "row"});
+    sheetVariants().forEach((v, n)=>{
       const cell = el("div", "cell");
+      Object.assign(cell.style, {width:cwm + "mm", height:chm + "mm"});
+      if(n) Object.assign(cell.style, land ? {borderLeft:"0", borderTop:"1px dashed #bbb"} : {});
       const box = el("div"); Object.assign(box.style, {width:(pg.w * k) + "px", height:(pg.h * k) + "px", position:"relative", overflow:"hidden", flex:"none"});
-      const c = cloneSheet();
+      const c = withStudent(v, ()=>cloneSheet());
       Object.assign(c.style, {position:"absolute", left:"0", top:"0", width:pg.w + "px", height:pg.h + "px", transform:`scale(${k})`, transformOrigin:"0 0"});
       box.append(c); cell.append(box); two.append(cell);
     });
@@ -2305,24 +2962,52 @@ window.addEventListener("afterprint", ()=>{ $("printArea").innerHTML = ""; });
 
 /* Projection : nouvelle fenêtre qui relit la fleur à chaque modification (événement « storage »). */
 let projWin = null;
-function project(){
+function project(tri){
   saveLocal();
-  if(projWin && !projWin.closed){ projWin.focus(); return; }
-  projWin = window.open(location.pathname + "?projection=1", "generafleur-projection", "popup,width=1280,height=800");
-  if(!projWin) modal("Fenêtre bloquée", "<p>Le navigateur a bloqué l'ouverture de la fenêtre de projection. Autorise les fenêtres pour ce site (icône dans la barre d'adresse), puis réessaie.</p>");
+  if(!tri && projWin && !projWin.closed){ projWin.focus(); return; }
+  const w = window.open(location.pathname + (tri ? "?projection=1&tri=1" : "?projection=1"), tri ? "generafleur-tri" : "generafleur-projection", "popup,width=1280,height=800");
+  if(!tri) projWin = w;
+  if(!w){ modal("Fenêtre bloquée", "<p>Le navigateur a bloqué l'ouverture de la fenêtre. Autorise les fenêtres pour ce site (icône dans la barre d'adresse), puis réessaie.</p>"); return; }
 }
 function startProjection(){
   document.body.classList.add("projmode");
-  render();
-  addEventListener("storage", e=>{
-    if(e.key !== STORE_KEY || !e.newValue) return;
-    try { state = normalize(JSON.parse(e.newValue)); render(); } catch(err){}
-  });
-  addEventListener("resize", fitPreview);
+  if(SORT) startSort();
+  else {
+    render();
+    addEventListener("storage", e=>{
+      if(e.key !== STORE_KEY || !e.newValue) return;
+      try { state = normalize(JSON.parse(e.newValue)); render(); } catch(err){}
+    });
+    addEventListener("resize", fitPreview);
+    // Clic sur un trou → révèle le mot ; « Révélation » → clic sur un pétale le révèle
+    $("sheet").addEventListener("click", e=>{
+      const g = e.target.closest(".gap");
+      if(g){
+        const key = g.dataset.i + "|" + g.dataset.w.toLowerCase();
+        if(shownWords.has(key)) shownWords.delete(key); else shownWords.add(key);
+        render(); return;
+      }
+      const pe = e.target.closest(".petal");
+      if(!pe) return;
+      const i = Number(pe.dataset.i), p = state.petals[i];
+      if(revealMode || (state.student && state.gap.level === "3" && p && p.hide.length)){
+        if(shownPetals.has(i)) shownPetals.delete(i); else shownPetals.add(i);
+        render();
+      }
+    });
+    $("revealBtn").onclick = ()=>{
+      revealMode = !revealMode;
+      shownPetals.clear();
+      document.body.classList.toggle("revealing", revealMode);
+      $("revealBtn").classList.toggle("primary", revealMode);
+      $("revealBtn").textContent = revealMode ? "👁 Tout montrer" : "🎭 Révélation";
+      render();
+    };
+  }
   $("projFull").onclick = ()=>{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); };
   let idle;
   const wake = ()=>{ $("projBar").classList.remove("idle"); clearTimeout(idle); idle = setTimeout(()=>$("projBar").classList.add("idle"), 3000); };
-  addEventListener("mousemove", wake); wake();
+  addEventListener("mousemove", wake); addEventListener("pointerdown", wake); wake();
   if(document.fonts){ document.fonts.ready.then(render); document.fonts.addEventListener("loadingdone", ()=>render()); }
 }
 
@@ -2365,7 +3050,34 @@ function bind(){
   $("redoBtn").onclick = redo;
   $("lessBtn").onclick = ()=>removePetal(state.petals.length - 1);
   $("moreBtn").onclick = addPetal;
-  $("projTopBtn").onclick = project;
+  $("projTopBtn").onclick = ()=>project(false);
+  $("sortBtn").onclick = ()=>project(true);
+  document.querySelectorAll("[data-student]").forEach(b=>b.onclick = ()=>{ state.student = b.dataset.student === "1"; changed(); });
+  $("hideAllBtn").onclick = hideAllWords;
+  $("showAllBtn").onclick = ()=>{ state.petals.forEach(p=>p.hide = []); changed(true); };
+  $("randPct").oninput = ()=>$("randOut").textContent = $("randPct").value + " %";
+  $("randBtn").onclick = ()=>hideRandom(Number($("randPct").value));
+  $("printCardsBtn").onclick = printCards;
+  $("pdfCardsBtn").onclick = pdfCards;
+  $("addFamBtn").onclick = ()=>{
+    const f = state.cards.fams;
+    f.push({id:newImgId(), name:"", color:FAM_COLORS[f.length % FAM_COLORS.length]});
+    changed(true);
+    const inp = $("famList").querySelectorAll('input[type="text"]'); if(inp.length) inp[inp.length - 1].focus();
+  };
+  $("addCardBtn").onclick = ()=>{
+    state.cards.items.push(Object.assign(cardDefaults(), {id:newImgId(), manual:true}));
+    changed(true);
+    const rows = $("cardList").querySelectorAll(".crow"); if(rows.length) rows[rows.length - 1].querySelector('input[type="text"]').focus();
+  };
+  $("cardsAllBtn").onclick = ()=>{ state.cards.items.forEach(c=>c.on = true); changed(true); };
+  $("cardsNoneBtn").onclick = ()=>{ state.cards.items.forEach(c=>c.on = false); changed(true); };
+  $("cardsHlBtn").onclick = ()=>{
+    if(!state.cards.items.some(c=>c.hl)){ toast("Aucun mot surligné dans la fleur"); return; }
+    state.cards.items.forEach(c=>c.on = c.hl || c.manual); changed(true);
+  };
+  $("cardsView").addEventListener("click", e=>{ const c = e.target.closest("[data-card]"); if(c) focusCardRow(c.dataset.card); });
+  document.querySelector('[data-k="cards.order"]').addEventListener("change", ()=>{ state.cards.seed = Math.floor(Math.random() * 1e6); changed(); });
   $("addImgBtn").onclick = async ()=>{ const res = await pickImage(FREE_MAX); if(res) addImage(res); };
   $("printBtn").onclick = printSheet;
   $("pdfBtn").onclick = exportPDF;
@@ -2448,7 +3160,7 @@ function bind(){
     else if(!typing && (k === "y" || (k === "z" && e.shiftKey))){ e.preventDefault(); redo(); }
   });
 
-  addEventListener("resize", fitPreview);
+  addEventListener("resize", ()=>{ fitPreview(); renderCardsView(); });
   addEventListener("beforeunload", e=>{
     if(PROJ) return;
     saveLocal();
@@ -2468,7 +3180,7 @@ if(PROJ){
   bind();
   setMode(prefs.mode);
   setTheme(THEMES[prefs.theme] ? prefs.theme : "auto");
-  showTab(["contenu","apparence","sortie"].includes(prefs.tab) ? prefs.tab : "contenu");
+  showTab(["contenu","apparence","sortie","cartes"].includes(prefs.tab) ? prefs.tab : "contenu");
   buildPetalCards();
   render();
   pushHistory();

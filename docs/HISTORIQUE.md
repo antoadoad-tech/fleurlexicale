@@ -74,3 +74,14 @@
   - Pétales et cœur dessinés en SVG : PNG/PDF nets (ombre comprise), clics limités à la vraie forme du pétale.
   - Impression et PDF « 2 fleurs par feuille » avec trait de découpe.
   - Bogue caché corrigé : chaque clic sur la fleur lançait une capture d'export en arrière-plan (deux fonctions `capture`).
+
+## Itération 9 — étape C + cartes de vocabulaire et tri en projection — 01/12/2026
+- Demande : correctifs des tests B (2 fleurs par page pour une fiche paysage = feuille portrait, l'une au-dessus de l'autre ; numéros des pétales sur le bord, sans toucher le texte) ; étape C (fleur à compléter, version élève, 3 niveaux, banque de mots, « complète + à compléter » sur une feuille, projection « révélation ») ; **urgent** : cartes de manipulation du vocabulaire (modèle : cartes de la fleur Automne) et tri des cartes en projection par glisser-déposer.
+- Fait :
+  - Pastille de numéro à cheval sur le contour, à la pointe ; le texte ne bouge plus.
+  - 2 fleurs par feuille : orientation automatique (fiche portrait → côte à côte sur A4 paysage ; fiche paysage → l'une au-dessus de l'autre sur A4 portrait) ; option « une complète + une à compléter » (impression et PDF).
+  - Fleur à compléter : clic droit → « Cacher ce mot » / « Cacher toute l'expression » / « Réafficher » ; « Tout cacher sauf les titres », « Tout réafficher », « Cacher au hasard X % » ; interrupteur 👩‍🏫 Complète / ✏️ Élève dans la barre du haut ; niveaux ★ (première lettre + cases), ★★ (ligne), ★★★ (pétale vide avec lignes) ; image devant un mot caché toujours visible ; banque de mots (option étiquettes à découper) ; mots cachés soulignés en rouge à l'écran en version complète.
+  - Projection : clic sur un trou = révèle le mot ; bouton « 🎭 Révélation » = pétales cachés, révélés au clic dans l'ordre voulu.
+  - Onglet ④ Cartes : une carte par mot ou expression de la fleur (séparateurs « - », « / », virgule, retour à la ligne), à cocher/décocher (bouton « Surlignées » pour ne garder que les mots surlignés), texte et image modifiables sans toucher la fleur (image de la fleur reprise par défaut), familles de couleurs libres + couleur par carte, contenu mot + image / mot / image, 3 tailles (9, 12, 20 par feuille A4 paysage, bord à bord), ordre fleur / alphabétique / mélangé, 1 à 6 exemplaires du jeu, impression et PDF, aperçu à droite.
+  - Tri en projection (nouvelle fenêtre) : cartes blanches mélangées en bas, à glisser (souris ou doigt) dans les pétales (titres seuls) ou dans des colonnes (familles) ; « ✔ Vérifier » (couleurs révélées, cadre vert/rouge, score), « 🔀 Recommencer », bascule pétales/colonnes.
+  - Bogue évité : la fleur reste mesurable quand l'onglet ④ est ouvert (impression correcte depuis cet onglet).

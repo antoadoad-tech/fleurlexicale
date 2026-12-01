@@ -65,14 +65,14 @@
 - Réponses : 1b (Exemple aussi en portrait), 2b (tout en une fois), 3a + image de pétale déplaçable ultra-librement (plus rattachée ensuite), redimensionnable et tournable avec les poignées, 4a, 5a, 6a, 7a, 8a, 9a.
 - À vérifier en ligne : la recherche ARASAAC (non testable depuis l'environnement de Claude).
 
-## Retours des tests B (01/12/2026) — tous OK (« bravo »), sauf : → à faire avec l'étape C
+## Retours des tests B (01/12/2026) — tous OK (« bravo »), sauf : → ✅ corrigés (itération 9)
 - 2 fleurs par page : fiche en **paysage** → feuille **A4 portrait** avec 2 fleurs l'une au-dessus de l'autre (trait de découpe horizontal). Portrait → paysage côte à côte (déjà fait).
 - Numéros des pétales : **beaucoup moins d'incidence sur le texte** (ne plus décaler ni rétrécir le texte) ; pastille **sur le bord, à l'extérieur**.
 
-## Étape C — réponses du 01/12/2026
+## Étape C — réponses du 01/12/2026 → ✅ faite (itération 9)
 - 1a (pastille à cheval sur le contour, à la pointe), 2c (clic droit « Cacher ce mot » + « Tout cacher sauf les titres » + curseur « cacher X % au hasard »), 3a (interrupteur Version complète / Version élève), 4a (3 niveaux ★ / ★★ / ★★★), 5a (image devant un mot caché reste visible), 6a (banque de mots + étiquettes à découper), 7a (2 par page : « une complète + une à compléter »), 8c (révéler un pétale ou un mot **en cliquant dessus**, dans l'ordre choisi, aucun ordre prédéfini).
 
-## 🔥 TRÈS URGENT (01/12/2026) — à discuter avant de coder
+## 🔥 Cartes de vocabulaire + tri en projection (01/12/2026) → ✅ faits (itération 9)
 - **Mise en page des cartes de manipulation du vocabulaire** (cartes à imprimer et découper).
 - Directement lié : **outil de catégorisation en projection**, glisser-déposer des cartes directement sur l'écran de projection.
 - Réponses : 1b (C + cartes en une seule mise en ligne), 2 dès que possible, 3c (mot + image / mot seul / image seule ; chaque mot peut avoir son image), 5a (blanches par défaut) mais couleurs **entièrement personnalisables** (son usage : couleur selon la nature du mot — noms bleu, verbes rose, adjectifs vert — pas selon le pétale ; aucun choix imposé par l'appli), 6a, 7a+b au choix (pétales ou colonnes), 8a (bouton Vérifier).

@@ -80,3 +80,4 @@ html2canvas 1.4.1 (capture PNG/PDF), jsPDF 2.5.1 (PDF), Google Fonts Andika, Ope
 - `flashWord()` : cadre `.wordflash` sur le mot du clic droit (retiré par `closeMenu`).
 - Zoom : variable `zoom` (0,5–4), `setZoom(z, e)` garde le point sous la souris ; `#sheetWrap{margin:auto}` dans `.preview` (flex sans centrage) pour pouvoir défiler.
 - Tri : `sortMode` `"petals" | "columns" | "pcols"` (aussi `state.cards.sortMode`). `drawSectors()` dessine dans `#sortSectors` une part par pétale (bissectrices entre les angles des pétales autour du cœur, rayon = 2 × diagonale) ; `targetAt(x, y)` = part (angle) ou `.scol` (`data-target`). Bac à droite (`--tray: 24vw`), sous `#projBar`. `pale(hex, k)` éclaircit une couleur. `famsFromPetals()`.
+- 10 bis : `flashWord()` entoure le mot d'un `span.wordflash` (via `Range.surroundContents`) au lieu d'un cadre absolu ; `closeMenu()` le déballe.

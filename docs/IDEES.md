@@ -86,3 +86,7 @@
 - Bouton **« Créer des colonnes à partir des noms des pétales »** dans le tri en colonnes, et le même bouton dans l'onglet ④ → Familles.
 - Test 5 : niveaux introuvables / incompris ; test 6 : banque de mots introuvable.
 - (vu sur capture) dans la fenêtre de tri, le message et le score se superposent au titre de la fiche.
+
+## Retours des tests de l'itération 10 (02/12/2026)
+- Tous OK sauf le test 8 : le cadre du clic droit restait horizontal (pas tourné avec le texte) et passait sur d'autres mots → ✅ corrigé (itération 10 bis : le cadre est posé dans le texte).
+- Prochaine conversation : étape D (questions à poser d'abord).

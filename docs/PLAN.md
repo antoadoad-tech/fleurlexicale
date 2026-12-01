@@ -8,7 +8,7 @@ Décidé le 29/11/2026. Chaque itération : test en ligne → validation → sui
 - **Pas de police cursive** supplémentaire (Calibri, Verdana, Marelle, OpenDyslexic).
 - L'**impression 2 par page** est avancée.
 
-## Itérations
+## Itérations (plan d'origine, voir « État » plus bas pour l'avancement réel)
 > Les numéros d'itération réels suivent `docs/HISTORIQUE.md` (d'autres sessions en utilisent aussi : itération 4 = signature-lien). Ce tableau donne l'**ordre** des étapes : prochaine étape = **Impression 1 ou 2 fleurs par page**.
 (L'itération 2 a été utilisée pour le suivi d'audience GoatCounter : la refonte commence à l'itération 3.)
 
@@ -37,10 +37,10 @@ Décidé le 29/11/2026. Chaque itération : test en ligne → validation → sui
 | **C – En classe** | Fleur à compléter (mots cachés, version élève auto, niveaux, étiquettes à découper) ; projection « révélation ». |
 | **D – Bibliothèque et partage** | Bibliothèque avec miniatures, modèles par cycle, jeux sur les mots (appli de dictées), partage, « Utiliser hors ligne ». |
 
-## État au 01/12/2026 (fin de la 1re conversation Claude Code) — à lire pour reprendre
-- **Fait et en ligne** : refonte (itérations 3 et 5), étape A (itération 6), étape A bis (itération 7, version affichée « Itération 7 – étape A bis »). Les itérations 2 et 4 viennent d'autres sessions (GoatCounter, icône d'onglet, signature-lien vers la vitrine) : toujours garder leurs blocs tels quels.
-- **Étape B + correctifs A bis : faits (itération 8)**, testés OK.
-- **Étape C + cartes de vocabulaire + tri en projection : faits (itération 9)** ; améliorations après tests : itération 10, en attente des tests en ligne.
-- **Prochaine étape** : retours des tests de l'itération 10, puis étape D (bibliothèque + modèles + jeux de l'appli « Mes-dict-es-projeter » + partage + hors ligne).
-- Idées en réserve : plus de place aux pétales très remplis ; même taille de texte (option déjà là).
-- Méthode : demander le feu vert 🟢 avant toute mise en ligne de `index.html` ; les notes peuvent être poussées sans feu vert ; vérifier `main` avant de pousser (d'autres sessions y écrivent).
+## État au 02/12/2026 (fin de la 2e conversation Claude Code) — À LIRE POUR REPRENDRE
+- **En ligne** (version affichée « Itération 10 bis ») : refonte (it. 3, 5), étape A (it. 6), A bis (it. 7), **étape B** (it. 8 : images, 2 fleurs par page, exports nets en SVG), **étape C + cartes de vocabulaire + tri en projection** (it. 9), **améliorations après tests** (it. 10 : onglet ③ À compléter en 4 étapes, choix des mots au survol, zoom de la fleur, tri en zones colorées, familles à partir des pétales), it. 10 bis (cadre du clic droit qui tourne avec le texte). Tous les tests de l'it. 10 sont OK ; le test 8 (cadre du clic droit) est corrigé en 10 bis, à revérifier.
+- Onglets actuels : ① Contenu ② Apparence ③ À compléter ④ Imprimer ⑤ Cartes. Barre du haut : ✨ Tout optimiser, 💾 📂 🌼 📽️ ↺, 👩‍🏫 Complète / ✏️ Élève, Simple / Avancé, annuler/rétablir, thème, aide.
+- **Prochaine conversation = étape D.** Comme toujours : poser d'abord les questions de conception (liste a, b, c avec ⭐), attendre les réponses et le feu vert. Contenu prévu : bibliothèque de fleurs avec miniatures, modèles prêts par cycle, jeux sur les mots repris de l'appli « Mes-dict-es-projeter » (dépôt à demander à A. D'ORIO), partage d'une fleur par fichier, bouton « Utiliser hors ligne » (voir `docs/IDEES.md`).
+- Idées en réserve : plus de place aux pétales très remplis ; même taille de texte (option déjà là) ; PNG « 2 par page » non fait (le PNG reste 1 fleur).
+- Méthode : feu vert 🚦🟢 avant toute mise en ligne de `index.html` ; notes poussées sans feu vert ; vérifier `main` avant de pousser (d'autres sessions y écrivent : GoatCounter, icône d'onglet, signature-lien — garder leurs blocs tels quels).
+- Tests faits par Claude avec Playwright (Chromium préinstallé) : html2canvas et jsPDF servis en local depuis npm car le CDN n'est pas joignable dans l'environnement de Claude ; ARASAAC non joignable non plus (testé OK en ligne par A. D'ORIO).

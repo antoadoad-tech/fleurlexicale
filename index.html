@@ -81,7 +81,7 @@ body.hidemode .hint{visibility:hidden}
 .sheet.hidemode .itm:hover,.sheet.hidemode .gap:hover{outline:2.5px solid #3557c5;background:rgba(53,87,197,.15)}
 .sheet.hidemode .itm.isHidden{text-decoration:line-through 2.5px #b42318;color:#b42318}
 .sheet.hidemode path.hit{cursor:default}
-.wordflash{position:absolute;z-index:700;pointer-events:none;outline:2.5px solid #3557c5;background:rgba(53,87,197,.15);border-radius:4px}
+.wordflash{outline:2.5px solid #3557c5;outline-offset:1px;background:rgba(53,87,197,.15);border-radius:4px}
 .stepn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-text);align-items:center;justify-content:center;font-size:13px;flex:none}
 .levels{display:grid;gap:6px}
 .lvl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;border:2px solid var(--border);border-radius:10px;background:var(--panel);padding:8px 10px}
@@ -743,7 +743,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 10 – fleur à compléter simplifiée, zoom, tri en zones";
+const APP_VERSION = "Itération 10 bis – cadre du clic droit qui tourne avec le texte";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
 const SORT = PROJ && new URLSearchParams(location.search).has("tri"); // fenêtre de tri des cartes
@@ -1899,16 +1899,13 @@ function nudge(e){
 
 /* ---------- Clic droit sur un mot : définition ---------- */
 let menuEl = null;
-function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl = null; } document.querySelectorAll(".wordflash").forEach(f=>f.remove()); }
-/* Encadre le mot visé par le clic droit (pour savoir sur quel mot on agit). */
+function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl = null; } document.querySelectorAll(".wordflash").forEach(f=>f.replaceWith(...f.childNodes)); }
+/* Encadre le mot visé par le clic droit : le cadre est posé DANS le texte, il tourne donc avec lui. */
 function flashWord(node, start, end){
-  const sh = $("sheet"), sr = sh.getBoundingClientRect(), k = sr.width / sh.offsetWidth;
-  const r = document.createRange(); r.setStart(node, start); r.setEnd(node, end);
-  for(const b of r.getClientRects()){
-    const f = el("div", "wordflash");
-    Object.assign(f.style, {left:((b.left - sr.left) / k - 2) + "px", top:((b.top - sr.top) / k - 2) + "px", width:(b.width / k + 4) + "px", height:(b.height / k + 4) + "px"});
-    sh.append(f);
-  }
+  try {
+    const r = document.createRange(); r.setStart(node, start); r.setEnd(node, end);
+    r.surroundContents(el("span", "wordflash"));
+  } catch(e){}
 }
 function wordAtPoint(container, x, y){
   const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);

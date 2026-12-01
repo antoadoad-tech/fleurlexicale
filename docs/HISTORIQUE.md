@@ -95,3 +95,7 @@
   - Zoom de la fleur seule : boutons − / % / + en bas à droite, Ctrl + molette (zoom autour de la souris), défilement quand on est zoomé.
   - Tri : bac de cartes en colonne à droite (sous les boutons), curseur « Cartes » (taille), petite fleur au centre entourée de zones de la couleur pâle de chaque pétale jusqu'au bord de l'écran ; la zone sous la carte s'éclaire pendant le glisser ; menu Pétales / Colonnes = familles / Colonnes = pétales ; score dans la barre (plus de chevauchement avec le titre).
   - Onglet ⑤ → Familles : « 🌼 Créer à partir des noms des pétales » (une famille par pétale, couleur pâle, cartes rangées).
+
+## Itération 10 bis — 02/12/2026
+- Demande : tests de l'itération 10 tous OK sauf le 8 : au clic droit, le cadre du mot restait horizontal et chevauchait d'autres mots dans les pétales tournés.
+- Fait : le cadre est maintenant posé dans le texte lui-même (il tourne avec lui) et retiré à la fermeture du menu.

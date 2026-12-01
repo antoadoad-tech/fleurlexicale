@@ -99,3 +99,7 @@
 ## Itération 10 bis — 02/12/2026
 - Demande : tests de l'itération 10 tous OK sauf le 8 : au clic droit, le cadre du mot restait horizontal et chevauchait d'autres mots dans les pétales tournés.
 - Fait : le cadre est maintenant posé dans le texte lui-même (il tourne avec lui) et retiré à la fermeture du menu.
+
+## Itération 10 ter — 02/12/2026
+- Demande : le cadre au clic droit reste « bancal » ; le mot doit s'encadrer **au survol**, pour savoir quand on est dessus avant de cliquer.
+- Fait : le mot sous la souris s'encadre au survol (incliné comme le texte), dans les pétales, le cœur et le titre ; le clic droit agit sur ce mot. Cause du « bancal » trouvée et corrigée : la détection du mot utilisait des boîtes horizontales, fausses dans un pétale incliné → détection lettre par lettre (`caretRangeFromPoint`), testée juste sur tous les mots de l'exemple.

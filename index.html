@@ -743,7 +743,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 10 bis – cadre du clic droit qui tourne avec le texte";
+const APP_VERSION = "Itération 10 ter – mot encadré au survol";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
 const SORT = PROJ && new URLSearchParams(location.search).has("tri"); // fenêtre de tri des cartes
@@ -1899,7 +1899,29 @@ function nudge(e){
 
 /* ---------- Clic droit sur un mot : définition ---------- */
 let menuEl = null;
-function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl = null; } document.querySelectorAll(".wordflash").forEach(f=>f.replaceWith(...f.childNodes)); }
+function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl = null; } clearFlash(); }
+function clearFlash(){
+  document.querySelectorAll(".wordflash").forEach(f=>{ const par = f.parentNode; f.replaceWith(...f.childNodes); if(par) par.normalize(); });
+}
+/* Survol : le mot sous la souris s'encadre (dans le texte, donc incliné comme lui) → on sait où faire le clic droit. */
+let hoverRaf = 0;
+function onSheetHover(e){
+  if(PROJ || drag || menuEl || hideMode) return;
+  const x = e.clientX, y = e.clientY, tgt = e.target;
+  cancelAnimationFrame(hoverRaf);
+  hoverRaf = requestAnimationFrame(()=>{
+    if(drag || menuEl || hideMode) return;
+    const host = tgt && tgt.closest ? tgt.closest(".petal,.center,.sh-title,.sh-sub") : null;
+    const c = host ? (host.matches(".petal") ? host.querySelector(".pin") : host.matches(".center") ? host.querySelector(".ctext") : host) : null;
+    const hit = c && wordAtPoint(c, x, y);
+    const cur = document.querySelector("#sheet .wordflash");
+    if(hit && cur && cur.contains(hit.node) && hit.start === 0 && hit.end === hit.node.data.length) return;   // même mot : rien à faire
+    clearFlash();
+    if(!hit) return;
+    const again = wordAtPoint(c, x, y);      // le DOM a pu changer en retirant l'ancien cadre
+    if(again) flashWord(again.node, again.start, again.end);
+  });
+}
 /* Encadre le mot visé par le clic droit : le cadre est posé DANS le texte, il tourne donc avec lui. */
 function flashWord(node, start, end){
   try {
@@ -1907,20 +1929,32 @@ function flashWord(node, start, end){
     r.surroundContents(el("span", "wordflash"));
   } catch(e){}
 }
+/* Mot exactement sous la souris, même dans un texte incliné : on demande au navigateur la lettre visée
+   (caretRangeFromPoint), on vérifie qu'elle est bien sous la souris, puis on étend au mot entier. */
 function wordAtPoint(container, x, y){
-  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
-  const re = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
-  for(let n = walker.nextNode(); n; n = walker.nextNode()){
-    if(n.parentElement.closest(".dnum")) continue;
-    for(const m of n.data.matchAll(re)){
-      const r = document.createRange();
-      r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
-      for(const b of r.getClientRects()){
-        if(x >= b.left - 1 && x <= b.right + 1 && y >= b.top - 1 && y <= b.bottom + 1) return {word:m[0].replace(/['’-]+$/, ""), node:n, start:m.index, end:m.index + m[0].replace(/['’-]+$/, "").length};
-      }
-    }
-  }
-  return null;
+  const prev = container.style.pointerEvents;
+  container.style.pointerEvents = "auto";            // le texte est normalement « transparent » aux clics
+  let node = null, off = 0;
+  try {
+    if(document.caretRangeFromPoint){ const r = document.caretRangeFromPoint(x, y); if(r){ node = r.startContainer; off = r.startOffset; } }
+    else if(document.caretPositionFromPoint){ const c = document.caretPositionFromPoint(x, y); if(c){ node = c.offsetNode; off = c.offset; } }
+  } finally { container.style.pointerEvents = prev; }
+  if(!node || node.nodeType !== 3 || !container.contains(node) || node.parentElement.closest(".dnum")) return null;
+  const isW = ch=>/[\p{L}\p{N}'’-]/u.test(ch);
+  const under = k=>{
+    if(k < 0 || k >= node.data.length || !isW(node.data[k])) return false;
+    const r = document.createRange(); r.setStart(node, k); r.setEnd(node, k + 1);
+    return [...r.getClientRects()].some(b=>x >= b.left - 1.5 && x <= b.right + 1.5 && y >= b.top - 1.5 && y <= b.bottom + 1.5);
+  };
+  const k = under(off) ? off : under(off - 1) ? off - 1 : -1;
+  if(k < 0) return null;
+  let a = k, z = k + 1;
+  while(a > 0 && isW(node.data[a - 1])) a--;
+  while(z < node.data.length && isW(node.data[z])) z++;
+  while(a < z && /['’-]/.test(node.data[a])) a++;
+  while(z > a && /['’-]/.test(node.data[z - 1])) z--;
+  if(z <= a) return null;
+  return {word:node.data.slice(a, z), node, start:a, end:z};
 }
 function findDef(w){ return state.defs.findIndex(d=>d.word.trim().toLowerCase() === w.trim().toLowerCase()); }
 function onContextMenu(e){
@@ -3351,6 +3385,8 @@ function bind(){
   $("sheet").addEventListener("pointercancel", onSheetUp);
   document.addEventListener("keydown", e=>{ if(nudge(e)) e.preventDefault(); });
   $("sheet").addEventListener("contextmenu", onContextMenu);
+  $("sheet").addEventListener("pointermove", onSheetHover);
+  $("sheet").addEventListener("pointerleave", ()=>{ cancelAnimationFrame(hoverRaf); if(!menuEl) clearFlash(); });
   document.addEventListener("pointerdown", e=>{ if(menuEl && !menuEl.contains(e.target)) closeMenu(); });
   document.addEventListener("keydown", e=>{ if(e.key === "Escape") closeMenu(); });
   // Glisser une image sur la fleur (sur un pétale = dans ce pétale) ; ailleurs, le navigateur n'ouvre pas le fichier

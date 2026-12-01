@@ -56,3 +56,12 @@
   - Clic sur le titre → rubrique Titre ; clic sur la tige → rubrique Tige ; clic sur l'encart → rubrique Définitions.
   - Sélection multiple : Ctrl+A, Maj+clic, cliquer-glisser sur le fond (lasso) ; déplacement groupé à la souris et aux flèches ; la tige se sélectionne et se déplace aussi.
   - Définitions : clic droit sur un mot → ajouter / modifier / supprimer ; repère ¹ ² ³ après la 1re occurrence du mot ; encart « En savoir plus » en bas de page (2 colonnes au-delà de 3 définitions, police réduite si besoin) ; rubrique « Définitions » dans l'onglet ①.
+
+## Itération 7 — étape A bis — 01/12/2026
+- Demande : la disposition « Tout optimiser / Nouvelle fleur » de l'étape A est jugée hideuse (cœur énorme, textes qui se réarrangent selon les chevauchements). Modèle : fleur « Automne » distribuée aux élèves. Pouvoir tourner le pétale ou seulement le texte, bouton « texte à l'horizontale ». Projection dans une nouvelle fenêtre mise à jour en direct.
+- Fait :
+  - Nouvelle disposition par défaut **en étoile** : pétales allongés orientés vers l'extérieur, base sous un petit cœur (taille fixe, plus jamais géant), léger chevauchement à la base, pétale en haut, tige sous la fleur. Option « Droits (à l'horizontale) » dans ② Apparence → Disposition des pétales.
+  - **Plus aucune détection de chevauchement** : le texte garde toujours la même place dans son pétale (plus grand rectangle dans l'ellipse, léger décalage vers l'extérieur).
+  - Texte orienté automatiquement (toujours à moins de 45° de l'horizontale, le long d'un axe du pétale, comme sur le modèle) ; bouton **A─** sur chaque pétale (texte à l'horizontale ↔ automatique) ; curseur « Rotation du texte » et « Rotation du pétale » séparés en mode Avancé.
+  - **📽️ Projeter** (barre du haut + onglet ③) : ouvre une fenêtre à part (à glisser sur le vidéoprojecteur, bouton « Plein écran »), mise à jour en direct à chaque modification (via l'événement `storage`) ; cette fenêtre ne compte pas de visite GoatCounter supplémentaire.
+- Abandonné : rectangles de texte « protégés » de l'étape A (`textRects/bestRect`), étirement automatique des pétales, cœur qui grandissait.

@@ -49,7 +49,7 @@
 - Condenser au maximum la suite du plan.
 - 01/12/2026 : (idée Claude) en disposition auto, donner plus de place aux pétales qui ont beaucoup de texte ; avec 8 pétales très remplis le texte devient petit.
 
-## Étape A bis (retours du 01/12/2026, à faire avant l'étape B)
+## Étape A bis (retours du 01/12/2026) → ✅ faite (itération 7)
 - ✨ Tout optimiser / 🌼 Nouvelle fleur : rendu jugé hideux. Modèle = fleur « Automne » distribuée aux élèves : **pétales en étoile autour d'un petit cœur** (orientés vers l'extérieur comme une vraie fleur), qui se chevauchent un peu à la base ; esthétique prioritaire, quitte à ce que ça se superpose ou coupe un tout petit peu.
 - **Cœur jamais énorme** (7 pétales → cœur géant : inutilisable).
 - **Ne plus détecter les chevauchements** pour réarranger le texte (trop énervant, moche).

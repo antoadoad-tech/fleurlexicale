@@ -158,6 +158,18 @@ details.more[open] summary{margin-bottom:8px}
 .ctxmenu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:7px;font-weight:600}
 .ctxmenu button:hover{background:var(--accent-soft)}
 .card.flash{outline:3px solid var(--accent)}
+.ibtn.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+/* Fenêtre de projection (à glisser sur le vidéoprojecteur) */
+body.projmode{background:#111827;overflow:hidden}
+body.projmode .topbar,body.projmode .panel,body.projmode .hint,body.projmode .signature{display:none!important}
+body.projmode .app{display:block;height:100vh}
+body.projmode .preview{height:100vh;padding:0;background:#111827}
+body.projmode #sheetWrap{box-shadow:none}
+body.projmode #sheet{pointer-events:none}
+#projBar{position:fixed;top:12px;right:12px;z-index:950;display:none;gap:8px;align-items:center;transition:opacity .4s}
+body.projmode #projBar{display:flex}
+#projBar.idle{opacity:0}
+#projBar span{color:#cbd5e1;font-size:13px;max-width:420px;text-align:right}
 .tbgroup{display:flex;gap:6px;padding:0 8px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
 .tbtn{height:40px;border:1px solid var(--border);border-radius:10px;background:var(--panel);font-weight:700;font-size:13px;padding:0 10px;white-space:nowrap}
 .tbtn:hover{background:var(--accent-soft)}
@@ -238,6 +250,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     <button type="button" class="tbtn" id="saveBtn" title="Enregistrer la fleur dans un fichier (Ctrl+S)">💾<span class="tblabel"> Enregistrer</span></button>
     <button type="button" class="tbtn" id="openBtn" title="Ouvrir une fleur enregistrée (y compris de l'ancienne version)">📂<span class="tblabel"> Ouvrir</span></button>
     <button type="button" class="tbtn" id="newBtn" title="Nouvelle fleur vide">🌼<span class="tblabel"> Nouvelle fleur</span></button>
+    <button type="button" class="tbtn" id="projTopBtn" title="Projeter au tableau (nouvelle fenêtre mise à jour en direct)">📽️<span class="tblabel"> Projeter</span></button>
     <button type="button" class="tbtn" id="resetBtn" title="Remettre la fleur d'exemple">↺<span class="tblabel"> Exemple</span></button>
     <button type="button" class="help" data-help="save" style="align-self:center">?</button>
     <input type="file" id="fileIn" accept=".generafleur,.json,application/json" hidden>
@@ -362,6 +375,9 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       <div class="field adv"><label class="l">Écartement des pétales</label>
         <div class="rng"><input type="range" min="80" max="140" data-k="style.spacing"><output data-o="style.spacing" data-fmt="pct"></output></div>
       </div>
+      <div class="field"><label class="l">Disposition des pétales</label>
+        <select data-k="style.orient"><option value="radial">🌼 En étoile (comme une vraie fleur)</option><option value="upright">▭ Droits (à l'horizontale)</option></select>
+      </div>
       <div class="field"><label class="l">Forme des pétales</label>
         <select data-k="style.shape" id="shapeSel"></select>
       </div>
@@ -442,7 +458,8 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
   <section class="pane" id="pane-sortie">
     <div class="card">
       <h3>En classe</h3>
-      <button type="button" class="btn primary full" id="projBtn">📽️ Projeter au tableau (plein écran)</button>
+      <button type="button" class="btn primary full" id="projBtn">📽️ Projeter au tableau (nouvelle fenêtre)</button>
+      <p class="small">La projection s'ouvre dans une fenêtre à part : glisse-la sur l'écran du vidéoprojecteur (affichage « Étendre »), puis « Plein écran ». Tout ce que tu modifies ici s'y affiche en direct.</p>
     </div>
     <div class="card">
       <h3>Imprimer et télécharger</h3>
@@ -466,6 +483,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 </div>
 
 <a class="signature" href="https://vitrine-d-outils.vercel.app/" target="_blank" rel="noopener" title="Voir tous mes outils" data-lien-vitrine>Outil créé par A. D'ORIO, professeur des écoles.</a>
+<div id="projBar"><span>Glisse cette fenêtre sur le vidéoprojecteur, puis clique sur « Plein écran ». Elle se met à jour toute seule.</span><button type="button" class="btn primary" id="projFull">⛶ Plein écran</button></div>
 <div id="exportHost"></div>
 <div id="printArea"></div>
 
@@ -474,8 +492,10 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 6 – étape A (belle fleur et ergonomie)";
+const APP_VERSION = "Itération 7 – étape A bis (fleur en étoile, projection en direct)";
 const STORE_KEY = "generafleur.v2";
+const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
+if(PROJ) window.goatcounter = {no_onload:true}; // la fenêtre de projection ne compte pas une visite de plus
 const PREFS_KEY = "generafleur.prefs";
 const MARGIN = 57; // 15 mm
 
@@ -551,9 +571,9 @@ const $ = id => document.getElementById(id);
 /* Réglages individuels d'un pétale : "" ou 0 = valeur générale / automatique. */
 function petalDefaults(){
   return {title:"", html:"", color:"#9FC5E8", textColor:"", font:"", shape:"", align:"", lineHeight:0,
-          textSize:0, titleSize:0, w:100, h:100, rot:0, dx:0, dy:0, z:0};
+          textSize:0, titleSize:0, w:100, h:100, rot:0, dx:0, dy:0, z:0, textAngle:999};
 }
-const PETAL_GEOMETRY = {textSize:0, titleSize:0, w:100, h:100, rot:0, dx:0, dy:0, z:0};
+const PETAL_GEOMETRY = {textSize:0, titleSize:0, w:100, h:100, rot:0, dx:0, dy:0, z:0, textAngle:999};
 
 function example(){
   const c = PALETTES.pastel.colors;
@@ -571,7 +591,7 @@ function example(){
     fields:{name:"", date:"", cls:""},
     center:{text:"Le voyage", color:PALETTES.pastel.center, shape:"circle", size:100, font:"", textSize:0, dx:0, dy:0, z:0},
     petals:data.map((d,i)=>Object.assign(petalDefaults(), {title:d[0], html:d[1], color:c[i]})),
-    style:{palette:"pastel", shape:"classic", font:"Calibri", upper:false, align:"center", lineHeight:1.25,
+    style:{palette:"pastel", shape:"classic", orient:"radial", font:"Calibri", upper:false, align:"center", lineHeight:1.25,
            flowerSize:100, spacing:100, textMax:100, border:"#ffffff", borderWidth:4,
            shadow:true, hand:false, numbers:false, underline:true, sameSize:false, globalX:0, globalY:0},
     stem:{on:true, color:"#6AA84F", leafColor:"#6AA84F", leafL:true, leafR:true, leafSize:100,
@@ -686,6 +706,7 @@ let saveTimer = null, histTimer = null;
 let hist = [], hpos = -1;
 
 function saveLocal(){
+  if(PROJ) return;
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
 }
 function pushHistory(){
@@ -706,7 +727,7 @@ function changed(structural){
   dirty = true;
   if(structural) buildPetalCards();
   render();
-  clearTimeout(saveTimer); saveTimer = setTimeout(saveLocal, 300);
+  clearTimeout(saveTimer); saveTimer = setTimeout(saveLocal, 120);
   clearTimeout(histTimer); histTimer = setTimeout(pushHistory, 500);
   updateUndo();
 }
@@ -803,62 +824,68 @@ function fitText(box, inner, maxPx, minPx){
 /* Demi-étendue d'une ellipse (demi-axes ax, ay) dans la direction t. */
 function ellExtent(ax, ay, t){ return Math.hypot(ax * Math.cos(t), ay * Math.sin(t)); }
 
-const TUCK = 0.6;  // le bord intérieur des pétales passe sous le cœur jusqu'à 60 % de son rayon
-// Écart minimal entre pétales voisins (en part de leur largeur) : ils se chevauchent un peu sans cacher leur texte.
-const RING = {3:0.85, 4:0.85, 5:0.84, 6:0.82, 7:0.78, 8:0.74};
-
-/* Couronne de pétales pour une hauteur de pétale h = 1. */
-function ringGeometry(n, a, off){
-  const angles = [...Array(n)].map((_, i)=> -Math.PI/2 + off + i * 2 * Math.PI / n);
-  const er = angles.map(t=>ellExtent(a/2, 0.5, t));             // étendue vers l'extérieur
-  const et = angles.map(t=>ellExtent(a/2, 0.5, t + Math.PI/2)); // étendue sur le côté
-  const ringMin = (RING[n] || 0.8) * (et.reduce((x,y)=>x + y, 0) / n) / Math.sin(Math.PI / n);
-  const base = 0.45;
-  const R0 = er.map(e=>Math.max(TUCK * base + e, ringMin));
-  // Le cœur grandit si besoin : jamais de blanc entre le cœur et les pétales.
-  let cR = base;
-  R0.forEach((r, i)=>{ cR = Math.max(cR, (r - er[i]) / 0.85); });
+/* Disposition automatique « belle fleur ».
+   - En étoile (par défaut) : pétales allongés orientés vers l'extérieur, comme une vraie fleur,
+     dont la base passe sous un petit cœur ; ils se chevauchent un peu à la base.
+   - Droits : pétales à l'horizontale, collés au cœur.
+   Unité : largeur d'un pétale = 1. Le cœur garde toujours une taille raisonnable. */
+function layout(pg, top, bottomLimit){
+  const n = state.petals.length;
+  const radial = state.style.orient !== "upright";
   const sp = state.style.spacing / 100;
-  const R = R0.map(r=>r * sp);
+  const angles = [...Array(n)].map((_, i)=> -Math.PI/2 + i * 2 * Math.PI / n);
+  let cR, len, R, axis;
+  if(radial){
+    cR = 0.5;                                                 // rayon du cœur
+    const need = 0.425 / Math.sin(Math.PI / n);               // voisins pas trop serrés à mi-longueur
+    len = Math.max(1.6, 2 * (need - 0.55 * cR));              // longueur du pétale (largeur = 1)
+    if(state.style.shape === "oval") len *= 1.1;
+    R = angles.map(()=> (0.55 * cR + len / 2) * sp);          // la base passe sous le cœur
+    axis = angles.map(t=>t * 180 / Math.PI);
+  } else {
+    cR = 0.45;
+    len = SHAPES[state.style.shape].ratio;
+    R = angles.map(t=> (0.6 * cR + ellExtent(len / 2, 0.5, t)) * sp);
+    axis = angles.map(()=>0);
+  }
   const cRx = state.center.shape === "oval" ? cR * 1.3 : cR;
   let x0 = -cRx, x1 = cRx, y0 = -cR, y1 = cR;
   angles.forEach((t, i)=>{
+    const a = axis[i] * Math.PI / 180;
+    const ex = Math.hypot(len / 2 * Math.cos(a), 0.5 * Math.sin(a));
+    const ey = Math.hypot(len / 2 * Math.sin(a), 0.5 * Math.cos(a));
     const x = R[i] * Math.cos(t), y = R[i] * Math.sin(t);
-    x0 = Math.min(x0, x - a/2); x1 = Math.max(x1, x + a/2);
-    y0 = Math.min(y0, y - 0.5); y1 = Math.max(y1, y + 0.5);
+    x0 = Math.min(x0, x - ex); x1 = Math.max(x1, x + ex);
+    y0 = Math.min(y0, y - ey); y1 = Math.max(y1, y + ey);
   });
-  return {angles, R, cR, cRx, box:[x0, x1, y0, y1]};
-}
-
-/* Disposition automatique : on essaie plusieurs orientations et étirements,
-   et on garde la fleur la plus grande qui tient dans la zone libre, centrée. */
-function layout(pg, top, bottomLimit){
-  const n = state.petals.length;
-  const aBase = SHAPES[state.style.shape].ratio;
-  const offs = state.stem.on ? [n % 2 === 0 ? Math.PI / n : 0] : [0, Math.PI / n];
   const W = pg.w - 2 * MARGIN, H = bottomLimit - top;
-  const Hf = state.stem.on ? H * 0.82 : H; // place gardée en bas pour voir la tige
-  let best = null;
-  for(const off of offs) for(const s of [0.85, 1, 1.2, 1.4, 1.6]){
-    const g = ringGeometry(n, aBase * s, off);
-    const [x0, x1, y0, y1] = g.box;
-    const h = Math.min(W / (x1 - x0), Hf / (y1 - y0));
-    const score = h * h * aBase * s;
-    if(!best || score > best.score) best = {score, h, s, g};
-  }
-  const g = best.g, [x0, x1, y0, y1] = g.box;
-  const h = best.h * state.style.flowerSize / 100;
+  const Hf = state.stem.on ? H * 0.84 : H;  // place gardée en bas pour voir la tige
+  const h = Math.min(W / (x1 - x0), Hf / (y1 - y0)) * state.style.flowerSize / 100;
   const cx = pg.w / 2 - h * (x0 + x1) / 2 + state.style.globalX;
   const cy = top + Hf / 2 - h * (y0 + y1) / 2 + state.style.globalY;
   const k = state.center.size / 100;
   return {
-    h, stretch:best.s, cx, cy, angles:g.angles,
-    px:g.angles.map((t, i)=>cx + g.R[i] * h * Math.cos(t)),
-    py:g.angles.map((t, i)=>cy + g.R[i] * h * Math.sin(t)),
-    cR:g.cR * h * k, cRx:g.cRx * h * k, cR0:g.cR * h, cRx0:g.cRx * h,
+    h, radial, cx, cy, angles, axis, len,
+    px:angles.map((t, i)=>cx + R[i] * h * Math.cos(t)),
+    py:angles.map((t, i)=>cy + R[i] * h * Math.sin(t)),
+    cR:cR * h * k, cRx:cRx * h * k, cR0:cR * h, cRx0:cRx * h,
     bottom:bottomLimit, flowerBottom:cy + h * y1
   };
 }
+/* Taille de base d'un pétale (avant les réglages manuels), en px. */
+function petalBase(L, p){
+  if(L.radial) return {w:L.h * L.len * (p.shape === "oval" && state.style.shape !== "oval" ? 1.1 : 1), h:L.h};
+  return {w:L.h * SHAPES[p.shape || state.style.shape].ratio, h:L.h};
+}
+/* Forme d'un pétale : en étoile, le grand axe est horizontal dans le pétale (il est ensuite tourné). */
+function petalRadius(L, shapeKey){
+  if(!L.radial) return SHAPES[shapeKey].radius;
+  return {classic:"46% 54% 54% 46% / 50% 50% 50% 50%", drop:"68% 46% 46% 68% / 50% 50% 50% 50%",
+          oval:"50%", round:"24%", leaf:"50% 50% 50% 50% / 85% 15% 85% 15%"}[shapeKey] || "50%";
+}
+/* Orientation automatique du texte : toujours à moins de 45° de l'horizontale,
+   le long d'un des axes du pétale (comme sur une fleur faite à la main). */
+function autoTextAngle(T){ return ((((T + 45) % 90) + 90) % 90) - 45; }
 
 function bezier(p, t){
   const u = 1 - t;
@@ -901,57 +928,6 @@ function renderStem(sheet, pg, L){
     svg.append(leaf);
   });
   sheet.append(svg);
-}
-
-/* ---------- Zone de texte protégée de chaque pétale ----------
-   On cherche, dans le pétale, le plus grand rectangle qui n'est caché
-   ni par le cœur ni par un pétale posé par-dessus. */
-const rectCache = new Map();
-function textRects(geo, heart){
-  const r = v=>Math.round(v * 2) / 2;
-  const key = JSON.stringify([geo.map(g=>[r(g.cx), r(g.cy), r(g.w), r(g.h), +g.rot.toFixed(3), g.z]),
-                              [r(heart.cx), r(heart.cy), r(heart.rx), r(heart.ry), heart.z]]);
-  if(rectCache.has(key)) return rectCache.get(key);
-  const rects = geo.map((g, i)=>bestRect(g, i, geo, heart));
-  if(rectCache.size > 60) rectCache.clear();
-  rectCache.set(key, rects);
-  return rects;
-}
-function bestRect(g, i, geo, heart){
-  const m = 5;
-  const above = geo.filter((o, j)=>j !== i && (o.z > g.z || (o.z === g.z && j > i)));
-  const heartAbove = heart.z > g.z;
-  const cos = Math.cos(g.rot), sin = Math.sin(g.rot);
-  const ok = (lx, ly)=>{
-    if((lx / (g.w * 0.46)) ** 2 + (ly / (g.h * 0.46)) ** 2 > 1) return false;
-    const x = g.cx + lx * cos - ly * sin, y = g.cy + lx * sin + ly * cos;
-    if(heartAbove && ((x - heart.cx) / (heart.rx + m)) ** 2 + ((y - heart.cy) / (heart.ry + m)) ** 2 < 1) return false;
-    for(const o of above){
-      const dx = x - o.cx, dy = y - o.cy, c = Math.cos(o.rot), s = Math.sin(o.rot);
-      const ox = dx * c + dy * s, oy = -dx * s + dy * c;
-      if((ox / (o.w / 2 + m)) ** 2 + (oy / (o.h / 2 + m)) ** 2 < 1) return false;
-    }
-    return true;
-  };
-  const F = [-1, -1/3, 1/3, 1];
-  const rectOk = (cx, cy, hw, hh)=>{
-    for(const fx of F) if(!ok(cx + fx * hw, cy - hh) || !ok(cx + fx * hw, cy + hh)) return false;
-    for(const fy of [-1/3, 1/3]) if(!ok(cx - hw, cy + fy * hh) || !ok(cx + hw, cy + fy * hh)) return false;
-    return true;
-  };
-  let best = null;
-  for(let gx = -3; gx <= 3; gx++) for(let gy = -3; gy <= 3; gy++){
-    const cx = gx * 0.1 * g.w, cy = gy * 0.1 * g.h;
-    if(!ok(cx, cy)) continue;
-    for(const k of [0.75, 1, 1.3, 1.7]){
-      const ar = (g.w / g.h) * k;
-      let lo = 0, hi = g.w / 2;
-      for(let it = 0; it < 9; it++){ const mid = (lo + hi) / 2; if(rectOk(cx, cy, mid, mid / ar)) lo = mid; else hi = mid; }
-      const score = (4 * lo * lo / ar) * (1 - 0.25 * Math.hypot(gx, gy) / 4.25);
-      if(!best || score > best.score) best = {score, cx, cy, hw:lo, hh:lo / ar};
-    }
-  }
-  return best && best.hw > 8 ? best : {cx:0, cy:0, hw:g.w * 0.33, hh:g.h * 0.36};
 }
 
 /* ---------- Définitions : repères ¹ ² ³ et encart « En savoir plus » ---------- */
@@ -1030,38 +1006,47 @@ function render(){
   lastL = L;
   if(state.stem.on) renderStem(sheet, pg, L);
 
-  // Géométrie réelle (disposition auto + réglages manuels)
+  // Géométrie réelle (disposition auto + réglages manuels). Aucune détection de chevauchement :
+  // chaque texte reste à sa place dans son pétale.
   const ce = state.center;
-  const geo = state.petals.map((p, i)=>{
-    const shape = SHAPES[p.shape || state.style.shape];
-    const h = L.h * p.h / 100, w = L.h * shape.ratio * L.stretch * p.w / 100;
-    return {cx:L.px[i] + p.dx, cy:L.py[i] + p.dy, w, h, shape,
-            rot:(p.rot + jitter(i)) * Math.PI / 180, z:10 + p.z};
-  });
-  const star = ce.shape === "star" || ce.shape === "heart";
-  const heart = {cx:L.cx + ce.dx, cy:L.cy + ce.dy, rx:L.cRx * (star ? 0.85 : 1), ry:L.cR * (star ? 0.85 : 1), z:30 + ce.z};
-  const rects = textRects(geo, heart);
-
-  // Pétales
+  const heart = {cx:L.cx + ce.dx, cy:L.cy + ce.dy, z:30 + ce.z};
   const pins = [];
   state.petals.forEach((p, i)=>{
-    const g = geo[i], rc = rects[i], bw = state.style.borderWidth;
+    const base = petalBase(L, p);
+    const w = base.w * p.w / 100, h = base.h * p.h / 100;
+    const cx = L.px[i] + p.dx, cy = L.py[i] + p.dy;
+    const T = L.axis[i] + p.rot + jitter(i);              // rotation totale du pétale (degrés)
+    const bw = state.style.borderWidth;
     const box = el("div", "petal");
     box.dataset.i = i;
     Object.assign(box.style, {
-      left:(g.cx - g.w/2) + "px", top:(g.cy - g.h/2) + "px", width:g.w + "px", height:g.h + "px",
-      zIndex:g.z,
-      transform:g.rot ? `rotate(${g.rot * 180 / Math.PI}deg)` : "",
+      left:(cx - w/2) + "px", top:(cy - h/2) + "px", width:w + "px", height:h + "px",
+      zIndex:10 + p.z,
+      transform:T ? `rotate(${T}deg)` : "",
       background:p.color, color:p.textColor || readable(p.color),
-      borderRadius:g.shape.radius, borderColor:state.style.border,
+      borderRadius:petalRadius(L, p.shape || state.style.shape), borderColor:state.style.border,
       borderWidth:bw + "px",
       boxShadow:state.style.shadow ? "0 6px 16px rgba(15,23,42,.18)" : "none",
       textAlign:p.align || state.style.align,
       fontFamily:p.font ? FONTS[p.font].css : ""
     });
+    // Texte : orientation automatique ou choisie (0 = horizontal), puis plus grand rectangle dans l'ellipse.
+    const textAbs = p.textAngle === 999 ? autoTextAngle(T) : p.textAngle;
+    const phi = (textAbs - T) * Math.PI / 180;           // rotation du texte dans le pétale
+    const a = w / 2 - bw, b = h / 2 - bw;
+    const rad = t=> a * b / Math.hypot(b * Math.cos(t), a * Math.sin(t));
+    let hw = 0.7 * rad(phi), hh = 0.7 * rad(phi + Math.PI / 2);
+    // Petit décalage vers l'extérieur de la fleur (la base du pétale est sous le cœur).
+    let ox = 0, oy = 0;
+    const dxh = cx - heart.cx, dyh = cy - heart.cy, dist = Math.hypot(dxh, dyh);
+    if(dist > 1 && dist < Math.max(w, h) / 2 + L.cR){
+      const tr = -T * Math.PI / 180, ux = (dxh * Math.cos(tr) - dyh * Math.sin(tr)) / dist, uy = (dxh * Math.sin(tr) + dyh * Math.cos(tr)) / dist;
+      ox = ux * a * 0.12; oy = uy * b * 0.12;
+      hw *= 0.92; hh *= 0.92;
+    }
     const tb = el("div", "ptext");
-    Object.assign(tb.style, {left:(g.w/2 + rc.cx - rc.hw - bw) + "px", top:(g.h/2 + rc.cy - rc.hh - bw) + "px",
-                             width:(2 * rc.hw) + "px", height:(2 * rc.hh) + "px"});
+    Object.assign(tb.style, {left:(a + ox - hw) + "px", top:(b + oy - hh) + "px", width:(2 * hw) + "px", height:(2 * hh) + "px",
+                             transform:Math.abs(phi) > 0.001 ? `rotate(${textAbs - T}deg)` : ""});
     const inner = el("div", "pin");
     const fontLh = FONTS[p.font || state.style.font].lh || 0; // interligne conseillé (ex. Marelle)
     inner.style.lineHeight = p.lineHeight || Math.max(state.style.lineHeight, fontLh);
@@ -1082,9 +1067,8 @@ function render(){
     box.append(tb);
     if(state.style.numbers){
       const num = el("div", "num", String(i + 1));
-      const t = L.angles[i];
-      num.style.left = (g.w/2 + Math.cos(t) * g.w * 0.3 - 13 - bw) + "px";
-      num.style.top = (g.h/2 + Math.sin(t) * g.h * 0.3 - 13 - bw) + "px";
+      num.style.left = (a + (ox ? ox / 0.12 : 0) * 0.62 - 13) + "px";
+      num.style.top = (b + (oy ? oy / 0.12 : -b) * 0.62 - 13) + "px";
       box.append(num);
     }
     sheet.append(box);
@@ -1093,6 +1077,7 @@ function render(){
 
   // Cœur
   const c = el("div", "center");
+  const star = ce.shape === "star" || ce.shape === "heart";
   const cw = L.cRx * 2, ch = L.cR * 2;
   Object.assign(c.style, {
     left:(heart.cx - cw/2) + "px", top:(heart.cy - ch/2) + "px", width:cw + "px", height:ch + "px",
@@ -1129,7 +1114,7 @@ function render(){
   markDefs([ct, ...pins.map(x=>x.inner)]);
   if(ce.textSize) ct.style.fontSize = ce.textSize + "px";
   else fitText(c, ct, L.cR * 0.42, 8);
-  const maxFontAuto = L.h * 0.16 * state.style.textMax / 100;
+  const maxFontAuto = L.h * (L.radial ? 0.2 : 0.16) * state.style.textMax / 100;
   const autoPins = [];
   pins.forEach(({p, tb, inner})=>{
     if(p.textSize) inner.style.fontSize = p.textSize + "px";
@@ -1270,13 +1255,13 @@ function onSheetMove(e){
   const t = drag.target, frame = sheet.querySelector(".selframe");
   const isPetal = drag.k[0] === "p", i = isPetal ? Number(drag.k.slice(1)) : -1;
   if(drag.op === "size"){
-    const rot = isPetal ? (drag.obj.rot + jitter(i)) * Math.PI / 180 : 0;
+    const rot = isPetal ? (lastL.axis[i] + drag.obj.rot + jitter(i)) * Math.PI / 180 : 0;
     const vx = pt.x - drag.cx, vy = pt.y - drag.cy;
     const lx = Math.abs(vx * Math.cos(rot) + vy * Math.sin(rot));
     const ly = Math.abs(-vx * Math.sin(rot) + vy * Math.cos(rot));
     let nw, nh;
     if(isPetal){
-      const baseH = lastL.h, baseW = lastL.h * SHAPES[drag.obj.shape || state.style.shape].ratio * lastL.stretch;
+      const pb = petalBase(lastL, drag.obj), baseH = pb.h, baseW = pb.w;
       drag.obj.w = clamp(Math.round(2 * lx / baseW * 100), 30, 300);
       drag.obj.h = clamp(Math.round(2 * ly / baseH * 100), 30, 300);
       nw = baseW * drag.obj.w / 100; nh = baseH * drag.obj.h / 100;
@@ -1291,7 +1276,7 @@ function onSheetMove(e){
     if(e.shiftKey) ang = Math.round(ang / 15) * 15;
     else { const r90 = Math.round(ang / 90) * 90; if(Math.abs(ang - r90) < 4) ang = r90; }
     ang = ((ang + 540) % 360) - 180;
-    drag.obj.rot = Math.round(ang - jitter(i));
+    drag.obj.rot = Math.round(((ang - jitter(i) - lastL.axis[i] + 540) % 360) - 180);
     t.style.transform = `rotate(${ang}deg)`;
   }
   if(frame) ["left","top","width","height","transform"].forEach(k=>frame.style[k] = t.style[k]);
@@ -1389,8 +1374,9 @@ async function editDef(idx, word){
 function fitPreview(){
   const pg = PAGES[state.page];
   const pv = $("preview");
-  const s = Math.min((pv.clientWidth - 48) / pg.w, (pv.clientHeight - 48) / pg.h);
-  const scale = Math.max(0.2, Math.min(s, 1.4));
+  const m = PROJ ? 0 : 48;
+  const s = Math.min((pv.clientWidth - m) / pg.w, (pv.clientHeight - m) / pg.h);
+  const scale = Math.max(0.2, Math.min(s, PROJ ? 5 : 1.4));
   const wrap = $("sheetWrap");
   wrap.style.width = (pg.w * scale) + "px";
   wrap.style.height = (pg.h * scale) + "px";
@@ -1422,6 +1408,7 @@ function fmt(kind, v){
   if(kind === "px") return v + " px";
   if(kind === "deg") return v + "°";
   if(kind === "auto") return v ? v + " px" : "Auto";
+  if(kind === "tdeg") return v < -90 ? "Auto" : v + "°";
   if(kind === "lh") return v >= 0.75 ? String(v).replace(".", ",") : "Auto";
   return String(v);
 }
@@ -1537,7 +1524,10 @@ function buildPetalCards(){
     const del = el("button", "ibtn", "🗑"); del.type = "button"; del.title = "Supprimer ce pétale";
     del.disabled = state.petals.length <= MIN_PETALS;
     del.onclick = ()=>removePetal(i);
-    head.append(color, up, down, del);
+    const hz = el("button", "ibtn" + (p.textAngle === 0 ? " on" : ""), "A─"); hz.type = "button";
+    hz.title = p.textAngle === 0 ? "Texte à l'horizontale (cliquer pour revenir à l'orientation automatique)" : "Mettre le texte à l'horizontale, quelle que soit l'orientation du pétale";
+    hz.onclick = ()=>{ p.textAngle = p.textAngle === 0 ? 999 : 0; changed(true); };
+    head.append(color, hz, up, down, del);
 
     const title = el("input"); title.type = "text"; title.value = p.title; title.placeholder = "Titre (facultatif)";
     title.dataset.role = "title";
@@ -1568,8 +1558,8 @@ function buildPetalCards(){
       ctlRange("Taille du titre (0 = auto)", 0, 80, 1, "auto", ()=>p.titleSize, v=>p.titleSize = v),
       ctlRange("Largeur", 30, 300, 1, "pct", ()=>p.w, v=>p.w = v),
       ctlRange("Hauteur", 30, 300, 1, "pct", ()=>p.h, v=>p.h = v),
-      ctlRange("Rotation", -180, 180, 1, "deg", ()=>p.rot, v=>p.rot = v),
-      el("div"),
+      ctlRange("Rotation du pétale", -180, 180, 1, "deg", ()=>p.rot, v=>p.rot = v),
+      ctlRange("Rotation du texte (tout à gauche = auto)", -91, 90, 1, "tdeg", ()=>p.textAngle === 999 ? -91 : p.textAngle, v=>p.textAngle = v < -90 ? 999 : v),
       ctlRange("Position horizontale", -800, 800, 1, "px", ()=>p.dx, v=>p.dx = v),
       ctlRange("Position verticale", -600, 600, 1, "px", ()=>p.dy, v=>p.dy = v)
     );
@@ -1757,9 +1747,12 @@ function importOld(d){
   state.petals.forEach((p, i)=>{
     const op = d.petals[i];
     const sh = SHAPES[p.shape || state.style.shape];
-    p.w = clamp(Math.round(num(op.w, 210) * k / (L.h * sh.ratio * L.stretch) * 100), 30, 300);
-    p.h = clamp(Math.round(num(op.h, 155) * k / L.h * 100), 30, 300);
     if(free){
+      const pb = petalBase(L, p);
+      p.w = clamp(Math.round(num(op.w, 210) * k / pb.w * 100), 30, 300);
+      p.h = clamp(Math.round(num(op.h, 155) * k / pb.h * 100), 30, 300);
+      p.rot = Math.round(((p.rot - L.axis[i] + 540) % 360) - 180);
+      p.textAngle = 0;
       p.dx = Math.round(ox + num(op.freeX, 0) * k - L.px[i]);
       p.dy = Math.round(oy + num(op.freeY, 0) * k - L.py[i]);
     }
@@ -1836,29 +1829,27 @@ function printSheet(){
 }
 window.addEventListener("afterprint", ()=>{ $("printArea").innerHTML = ""; });
 
+/* Projection : nouvelle fenêtre qui relit la fleur à chaque modification (événement « storage »). */
+let projWin = null;
 function project(){
-  const pg = PAGES[state.page];
-  const ov = el("div"); ov.id = "proj";
-  const c = cloneSheet();
-  c.style.width = pg.w + "px"; c.style.height = pg.h + "px";
-  const quit = el("button", "ibtn", "✕ Quitter (Échap)"); quit.type = "button";
-  ov.append(c, quit);
-  document.body.append(ov);
-  const scale = ()=>{ c.style.transform = `scale(${Math.min(innerWidth / pg.w, innerHeight / pg.h) * 0.98})`; };
-  scale();
-  const end = ()=>{
-    removeEventListener("resize", scale);
-    document.removeEventListener("keydown", onKey);
-    document.removeEventListener("fullscreenchange", onFs);
-    ov.remove();
-    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-  };
-  const onKey = e=>{ if(e.key === "Escape") end(); };
-  const onFs = ()=>{ if(!document.fullscreenElement) end(); };
-  quit.onclick = end;
-  addEventListener("resize", scale);
-  document.addEventListener("keydown", onKey);
-  if(ov.requestFullscreen) ov.requestFullscreen().then(()=>document.addEventListener("fullscreenchange", onFs)).catch(()=>{});
+  saveLocal();
+  if(projWin && !projWin.closed){ projWin.focus(); return; }
+  projWin = window.open(location.pathname + "?projection=1", "generafleur-projection", "popup,width=1280,height=800");
+  if(!projWin) modal("Fenêtre bloquée", "<p>Le navigateur a bloqué l'ouverture de la fenêtre de projection. Autorise les fenêtres pour ce site (icône dans la barre d'adresse), puis réessaie.</p>");
+}
+function startProjection(){
+  document.body.classList.add("projmode");
+  render();
+  addEventListener("storage", e=>{
+    if(e.key !== STORE_KEY || !e.newValue) return;
+    try { state = normalize(JSON.parse(e.newValue)); render(); } catch(err){}
+  });
+  addEventListener("resize", fitPreview);
+  $("projFull").onclick = ()=>{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); };
+  let idle;
+  const wake = ()=>{ $("projBar").classList.remove("idle"); clearTimeout(idle); idle = setTimeout(()=>$("projBar").classList.add("idle"), 3000); };
+  addEventListener("mousemove", wake); wake();
+  if(document.fonts){ document.fonts.ready.then(render); document.fonts.addEventListener("loadingdone", ()=>render()); }
 }
 
 /* =========================================================
@@ -1901,6 +1892,7 @@ function bind(){
   $("lessBtn").onclick = ()=>removePetal(state.petals.length - 1);
   $("moreBtn").onclick = addPetal;
   $("projBtn").onclick = project;
+  $("projTopBtn").onclick = project;
   $("printBtn").onclick = printSheet;
   $("pdfBtn").onclick = exportPDF;
   $("pngBtn").onclick = exportPNG;
@@ -1947,6 +1939,7 @@ function bind(){
 
   addEventListener("resize", fitPreview);
   addEventListener("beforeunload", e=>{
+    if(PROJ) return;
     saveLocal();
     if(dirty){ e.preventDefault(); e.returnValue = ""; }
   });
@@ -1957,17 +1950,21 @@ function bind(){
 /* =========================================================
    DÉMARRAGE
    ========================================================= */
-buildStatic();
-bind();
-setMode(prefs.mode);
-setTheme(THEMES[prefs.theme] ? prefs.theme : "auto");
-showTab(["contenu","apparence","sortie"].includes(prefs.tab) ? prefs.tab : "contenu");
-buildPetalCards();
-render();
-pushHistory();
-if(document.fonts){
-  document.fonts.ready.then(render);
-  document.fonts.addEventListener("loadingdone", ()=>render()); // polices chargées plus tard (ex. Marelle)
+if(PROJ){
+  startProjection();
+} else {
+  buildStatic();
+  bind();
+  setMode(prefs.mode);
+  setTheme(THEMES[prefs.theme] ? prefs.theme : "auto");
+  showTab(["contenu","apparence","sortie"].includes(prefs.tab) ? prefs.tab : "contenu");
+  buildPetalCards();
+  render();
+  pushHistory();
+  if(document.fonts){
+    document.fonts.ready.then(render);
+    document.fonts.addEventListener("loadingdone", ()=>render()); // polices chargées plus tard (ex. Marelle)
+  }
 }
 </script>
 

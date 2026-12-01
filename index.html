@@ -138,15 +138,38 @@ details.more[open] summary{margin-bottom:8px}
 .sh-title{font-size:30px;font-weight:700;line-height:1.15}
 .sh-sub{font-size:17px;color:#4b5563;margin-top:4px}
 .stem{position:absolute;left:0;top:0;pointer-events:none}
-.petal{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;border-style:solid;cursor:grab;touch-action:none;user-select:none}
-.sheet.dragging .petal,.sheet.dragging .center{cursor:grabbing}
+.petal{position:absolute;pointer-events:none;touch-action:none;user-select:none}
+/* Formes dessinées en SVG (courbes nettes à l'écran, en PNG et en PDF) : seule la forme réagit à la souris */
+.pshape{position:absolute;overflow:visible;pointer-events:none}
+path.hit{pointer-events:visiblePainted;cursor:grab}
+.sheet.dragging path.hit,.sheet.dragging .fimg,.sheet.dragging .pimg{cursor:grabbing}
+/* Images */
+.fimg{position:absolute;cursor:grab;touch-action:none;user-select:none}
+.fimg img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pimg{display:block;width:fit-content;max-width:100%;height:3.4em;margin:0 auto .25em;pointer-events:auto;cursor:grab;touch-action:none}
+.pimg img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;pointer-events:none}
+.p-body img{height:1.5em;width:auto;vertical-align:middle;margin:0 .2em 0 0}
+.rte-area img{height:1.6em;width:auto;vertical-align:middle;margin-right:.2em}
+.sh-credit{position:absolute;left:57px;bottom:12px;font-size:10px;color:#6b7280;z-index:60;pointer-events:none;text-transform:none;font-family:Arial,sans-serif}
+.aragrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:320px;overflow:auto;margin:10px 0}
+.aragrid button{border:1px solid var(--border);border-radius:10px;background:#fff;padding:4px;aspect-ratio:1}
+.aragrid button:hover{outline:2px solid var(--accent)}
+.aragrid img{width:100%;height:100%;object-fit:contain}
+.imgrow{display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:6px;margin-bottom:6px;background:var(--panel)}
+.imgrow img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px;cursor:pointer;border:1px solid var(--border)}
+.imgrow span{flex:1;font-size:12px;font-weight:600}
+.imgrow .ibtn{min-width:32px;height:32px;font-size:14px;padding:0 6px}
+.preview.dropping{outline:3px dashed var(--accent);outline-offset:-10px}
+.print2{display:flex;width:297mm;height:209.5mm;overflow:hidden}
+.print2 .cell{width:148.5mm;height:209.5mm;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.print2 .cell+.cell{border-left:1px dashed #bbb}
 /* Cadre de sélection et poignées (jamais exportés) */
 .selframe{position:absolute;z-index:500;pointer-events:none;border:2px dashed #3557c5;border-radius:10px}
 .hd{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #3557c5;pointer-events:auto;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .hd-size{right:-11px;bottom:-11px;cursor:nwse-resize;border-radius:4px}
 .hd-rot{left:50%;top:-40px;margin-left:-10px;cursor:grab}
 .lasso{position:absolute;z-index:600;border:1.5px dashed #3557c5;background:rgba(53,87,197,.08);pointer-events:none}
-.ptext{position:absolute;display:flex;align-items:center;justify-content:center}
+.ptext{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .stem path,.stem ellipse{pointer-events:visiblePainted;cursor:grab}
 .sh-title,.sh-sub,.sh-fields{pointer-events:auto;cursor:pointer}
 .sh-defs{position:absolute;left:57px;right:57px;bottom:36px;z-index:40;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 14px;line-height:1.35;cursor:pointer;text-align:left}
@@ -181,8 +204,8 @@ body.projmode #projBar{display:flex}
 .p-body ul,.p-body ol{margin:.1em 0;padding-left:1.2em;text-align:left}
 .p-body p{margin:0}
 .p-line{height:1.6em;border-bottom:2px solid rgba(17,24,39,.45);margin:0 6%}
-.num{position:absolute;left:16%;top:9%;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.75);color:#1f2937;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.center{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;cursor:grab;touch-action:none;user-select:none}
+.num{position:absolute;z-index:3;pointer-events:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.75);color:#1f2937;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.center{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;pointer-events:none;touch-action:none;user-select:none}
 .center svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .ctext{position:relative;line-height:1.1;width:100%}
 
@@ -330,6 +353,13 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     </div>
     <div id="petalCards"></div>
 
+    <div class="card" id="imgCard">
+      <h3>🖼️ Images <button type="button" class="help" data-help="images">?</button></h3>
+      <button type="button" class="btn full" id="addImgBtn">+ Ajouter une image libre sur la page</button>
+      <p class="small">Dans un pétale : bouton 🖼️ du pétale. Devant un mot : bouton « 🖼️ Image » au-dessus du texte, ou clic droit sur le mot dans la fleur. Tu peux aussi <b>glisser une image</b> sur la fleur ou la <b>coller</b> (Ctrl+V).</p>
+      <div id="imgList" style="margin-top:8px"></div>
+    </div>
+
     <div class="card" id="defsCard">
       <h3>📖 Définitions (« En savoir plus ») <button type="button" class="help" data-help="defs">?</button></h3>
       <label class="check"><input type="checkbox" data-k="showDefs"> Afficher l'encart en bas de la fiche</label>
@@ -457,12 +487,10 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
   <!-- ===================== ONGLET 3 : IMPRIMER / PROJETER ===================== -->
   <section class="pane" id="pane-sortie">
     <div class="card">
-      <h3>En classe</h3>
-      <button type="button" class="btn primary full" id="projBtn">📽️ Projeter au tableau (nouvelle fenêtre)</button>
-      <p class="small">La projection s'ouvre dans une fenêtre à part : glisse-la sur l'écran du vidéoprojecteur (affichage « Étendre »), puis « Plein écran ». Tout ce que tu modifies ici s'y affiche en direct.</p>
-    </div>
-    <div class="card">
-      <h3>Imprimer et télécharger</h3>
+      <h3>Imprimer et télécharger <button type="button" class="help" data-help="print">?</button></h3>
+      <div class="field"><label class="l">Fleurs par feuille</label>
+        <select data-k="perPage"><option value="1">1 fleur par feuille</option><option value="2">2 fleurs par feuille (A4 paysage, à découper)</option></select>
+      </div>
       <div class="btns">
         <button type="button" class="btn primary" id="printBtn">🖨️ Imprimer</button>
         <button type="button" class="btn" id="pdfBtn">📄 PDF</button>
@@ -470,6 +498,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       <div class="btns adv" style="margin-top:8px">
         <button type="button" class="btn" id="pngBtn">🖼️ Image PNG</button>
       </div>
+      <p class="small">Projeter au tableau : bouton 📽️ de la barre du haut.</p>
     </div>
     <p class="small">Besoin d'une ancienne fonction ? <a href="ancienne.html" target="_blank" rel="noopener">Ouvrir l'ancienne version de GénéraFleur</a>.</p>
     <p class="small">Police Marelle : © Ministère de l'Éducation nationale, licence SIL Open Font License (<a href="fonts/LICENSE-Marelle.txt" target="_blank" rel="noopener">texte de la licence</a>).</p>
@@ -492,7 +521,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 7 – étape A bis (fleur en étoile, projection en direct)";
+const APP_VERSION = "Itération 8 – étape B (images, 2 fleurs par page, exports nets)";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
 if(PROJ) window.goatcounter = {no_onload:true}; // la fenêtre de projection ne compte pas une visite de plus
@@ -560,6 +589,16 @@ const HELP = {
     <p>Le mot reçoit un petit numéro ¹ ² ³, et sa définition apparaît dans l'encart <b>« En savoir plus »</b> en bas de la fiche. Les pétales restent légers et le bas de page est mieux rempli.</p>
     <p>Tu peux aussi ajouter, modifier ou supprimer les définitions ici, ou masquer l'encart.</p>`,
   blank:`<p>Un pétale <b>sans texte</b> peut afficher des lignes d'écriture : pratique pour une fleur que les élèves complètent.</p><p>Astuce : garde le titre du pétale et efface son texte.</p>`,
+  images:`<p>Trois façons de mettre une image :</p>
+    <p>• <b>Dans un pétale</b> (bouton 🖼️ du pétale) : elle se place au-dessus du texte, qui se resserre pour lui laisser la place. Dès que tu la déplaces, l'agrandis ou la fais pivoter, elle devient <b>libre</b>.<br>
+    • <b>Devant un mot</b> (imagier) : bouton « 🖼️ Image » au-dessus du texte du pétale (à l'endroit du curseur), ou clic droit sur le mot dans la fleur.<br>
+    • <b>Libre sur la page</b> : bouton « + Ajouter une image libre ».</p>
+    <p>On peut aussi <b>glisser un fichier image</b> sur la fleur (sur un pétale = dans ce pétale) ou <b>coller</b> une image copiée (Ctrl+V ; si un pétale est sélectionné, elle va dedans).</p>
+    <p>Sur la fleur : glisser = déplacer, carré ▢ = taille, rond ◯ = rotation, touche Suppr = supprimer, clic droit = devant / derrière.</p>
+    <p class="small">Pictogrammes : Sergio Palao, ARASAAC (Gouvernement d'Aragon), licence CC BY-NC-SA. La mention s'ajoute toute seule en bas de la fiche quand un pictogramme est utilisé.</p>`,
+  print:`<p><b>1 fleur par feuille</b> : la fiche telle que tu la vois.</p>
+    <p><b>2 fleurs par feuille</b> : la même fleur est imprimée deux fois côte à côte sur une feuille A4 paysage, avec un trait pour découper (une demi-feuille par élève). Conseil : choisis la page « A4 portrait » (onglet Apparence) pour que chaque fleur remplisse bien sa moitié.</p>
+    <p>Le PDF suit ce même choix. L'image PNG contient toujours une seule fleur.</p>`,
   save:`<p><b>Enregistrer</b> crée un fichier <i>.generafleur</i> (sur ton ordinateur ou une clé USB). <b>Ouvrir</b> le recharge plus tard, ici ou sur un autre ordinateur.</p><p>La fleur en cours est aussi gardée automatiquement dans ce navigateur, mais elle peut être effacée si tu vides l'historique : enregistre un fichier pour ne rien perdre.</p>`
 };
 
@@ -596,14 +635,21 @@ function example(){
            shadow:true, hand:false, numbers:false, underline:true, sameSize:false, globalX:0, globalY:0},
     stem:{on:true, color:"#6AA84F", leafColor:"#6AA84F", leafL:true, leafR:true, leafSize:100,
           width:100, height:100, curve:"wave", dx:0, dy:0, z:0},
-    page:"A4L",
+    page:"A4P",
     blank:{lines:true, count:4},
-    defs:[], showDefs:true
+    defs:[], showDefs:true,
+    images:[], perPage:"1"
   };
 }
 
+/* Image : libre sur la page (petal = -1, x/y = centre en px de la feuille) ou rattachée à un pétale (au-dessus du texte). */
+function imgDefaults(){ return {id:"", src:"", x:0, y:0, w:160, h:160, rot:0, z:0, petal:-1, op:100, ara:false}; }
+function newImgId(){ return Math.random().toString(36).slice(2, 10); }
+function validSrc(s){ return typeof s === "string" && (/^data:image\//.test(s) || /^https:\/\//.test(s)); }
+
 function blankFlower(){
   const s = example();
+  s.page = "A4P";
   s.title = ""; s.subtitle = ""; s.center.text = "";
   s.petals = s.petals.map(p=>Object.assign(petalDefaults(), {color:p.color}));
   return s;
@@ -633,6 +679,14 @@ function cleanHtml(html){
   const walk = node=>{
     [...node.childNodes].forEach(ch=>{
       if(ch.nodeType === 1){
+        if(ch.tagName === "IMG"){ // image devant un mot (imagier)
+          const src = ch.getAttribute("src"), alt = ch.getAttribute("alt") || "";
+          if(!validSrc(src)){ ch.remove(); return; }
+          [...ch.attributes].forEach(a=>ch.removeAttribute(a.name));
+          ch.setAttribute("src", src);
+          if(alt === "arasaac") ch.setAttribute("alt", "arasaac");
+          return;
+        }
         if(!ALLOWED_TAGS.has(ch.tagName)){
           walk(ch);
           ch.replaceWith(...ch.childNodes);
@@ -679,6 +733,14 @@ function normalize(raw){
     return q;
   });
   s.defs = s.defs.filter(d=>d && typeof d === "object").map(d=>({word:String(d.word || ""), def:String(d.def || "")}));
+  if(s.perPage !== "2") s.perPage = "1";
+  s.images = s.images.filter(im=>im && typeof im === "object" && validSrc(im.src)).map(im=>{
+    const q = merge(imgDefaults(), im);
+    if(!q.id) q.id = newImgId();
+    q.w = clamp(q.w, 8, 3000); q.h = clamp(q.h, 8, 3000); q.op = clamp(q.op, 5, 100);
+    if(q.petal >= s.petals.length || q.petal < -1) q.petal = -1;
+    return q;
+  });
   while(s.petals.length < MIN_PETALS) s.petals.push(Object.assign(petalDefaults(), {color:pal.colors[s.petals.length % 8]}));
   return s;
 }
@@ -705,9 +767,16 @@ function setPath(obj, path, v){
 let saveTimer = null, histTimer = null;
 let hist = [], hpos = -1;
 
+let quotaWarned = false;
 function saveLocal(){
   if(PROJ) return;
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); quotaWarned = false; }
+  catch(e){
+    if(quotaWarned) return;
+    quotaWarned = true;
+    modal("Mémoire du navigateur pleine", `<p>Les images prennent beaucoup de place : la fleur n'a pas pu être gardée automatiquement dans ce navigateur (et la fenêtre de projection ne se met plus à jour).</p>
+      <p>Pense à <b>💾 Enregistrer</b> la fleur dans un fichier pour ne rien perdre, ou retire quelques images.</p>`);
+  }
 }
 function pushHistory(){
   clearTimeout(histTimer); histTimer = null;
@@ -763,7 +832,8 @@ function safeName(s){
 function htmlText(html){
   const d = document.createElement("div"); d.innerHTML = html; return d.textContent.trim();
 }
-function hasContent(p){ return !!(p.title.trim() || htmlText(p.html)); }
+function hasBody(html){ return !!(htmlText(html) || /<img/i.test(html)); }
+function hasContent(p){ return !!(p.title.trim() || hasBody(p.html)); }
 function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 function toast(msg){
   const t = el("div", "toast", msg); document.body.append(t);
@@ -771,7 +841,7 @@ function toast(msg){
 }
 
 /* Fenêtre générique : renvoie la valeur du bouton cliqué (null si fermée). */
-function modal(title, html, buttons){
+function modal(title, html, buttons, onMount){
   return new Promise(resolve=>{
     const back = el("div", "modal-back");
     const box = el("div", "modal"); box.setAttribute("role","dialog");
@@ -789,6 +859,7 @@ function modal(title, html, buttons){
     document.addEventListener("keydown", onKey, true);
     document.body.append(back);
     const prim = foot.querySelector(".primary"); if(prim) prim.focus();
+    if(onMount) onMount(body, close);
   });
 }
 
@@ -819,6 +890,43 @@ function fitText(box, inner, maxPx, minPx){
   }
   inner.style.fontSize = best + "px";
   if(!fits()) inner.style.overflowWrap = "anywhere";
+}
+
+/* ---------- Formes en SVG (exactement les mêmes courbes que l'ancien « border-radius » CSS) ---------- */
+const SVGNS = "http://www.w3.org/2000/svg";
+let shapeUid = 0;
+function radiiOf(spec, w, h){
+  const [hs, vs] = spec.split("/").map(s=>s.trim().split(/\s+/).map(parseFloat));
+  const expand = a=> a.length === 1 ? [a[0],a[0],a[0],a[0]] : a.length === 2 ? [a[0],a[1],a[0],a[1]] : a.length === 3 ? [a[0],a[1],a[2],a[1]] : a.slice(0, 4);
+  const H = expand(hs), V = expand(vs || hs);
+  const rx = H.map(p=>p / 100 * w), ry = V.map(p=>p / 100 * h);       // coins : haut-gauche, haut-droit, bas-droit, bas-gauche
+  const f = Math.min(1, w / (rx[0] + rx[1]), w / (rx[3] + rx[2]), h / (ry[0] + ry[3]), h / (ry[1] + ry[2]));
+  return {rx:rx.map(v=>v * f), ry:ry.map(v=>v * f)};
+}
+function roundedPath(x, y, w, h, R){
+  const n = v=>+v.toFixed(2);
+  const [a, b, c, d] = R.rx, [e, f, g, k] = R.ry;
+  return `M${n(x+a)},${n(y)} H${n(x+w-b)} A${n(b)},${n(f)} 0 0 1 ${n(x+w)},${n(y+f)} V${n(y+h-g)} A${n(c)},${n(g)} 0 0 1 ${n(x+w-c)},${n(y+h)} H${n(x+d)} A${n(d)},${n(k)} 0 0 1 ${n(x)},${n(y+h-k)} V${n(y+e)} A${n(a)},${n(e)} 0 0 1 ${n(x+a)},${n(y)} Z`;
+}
+/* Dessin d'une forme w × h : contour (épaisseur bw, vers l'intérieur comme en CSS), remplissage, ombre. */
+function shapeSvg(w, h, spec, fill, stroke, bw, shadow){
+  const P = shadow ? 34 : 2;
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("class", "pshape");
+  svg.setAttribute("width", w + 2 * P); svg.setAttribute("height", h + 2 * P);
+  svg.setAttribute("viewBox", `0 0 ${w + 2 * P} ${h + 2 * P}`);
+  Object.assign(svg.style, {left:-P + "px", top:-P + "px", width:(w + 2 * P) + "px", height:(h + 2 * P) + "px"});
+  const R = radiiOf(spec, w, h);
+  const id = "sh" + (++shapeUid);
+  let s = "";
+  if(shadow) s += `<defs><filter id="${id}" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.2"/></filter></defs>`;
+  s += `<path class="hit" d="${roundedPath(P, P, w, h, R)}" fill="${bw > 0 ? stroke : fill}"${shadow ? ` filter="url(#${id})"` : ""}/>`;
+  if(bw > 0 && w > 2 * bw && h > 2 * bw){
+    const Ri = {rx:R.rx.map(v=>Math.max(0, v - bw)), ry:R.ry.map(v=>Math.max(0, v - bw))};
+    s += `<path class="hit" d="${roundedPath(P + bw, P + bw, w - 2 * bw, h - 2 * bw, Ri)}" fill="${fill}"/>`;
+  }
+  svg.innerHTML = s;
+  return svg;
 }
 
 /* Demi-étendue d'une ellipse (demi-axes ax, ay) dans la direction t. */
@@ -1023,29 +1131,41 @@ function render(){
       left:(cx - w/2) + "px", top:(cy - h/2) + "px", width:w + "px", height:h + "px",
       zIndex:10 + p.z,
       transform:T ? `rotate(${T}deg)` : "",
-      background:p.color, color:p.textColor || readable(p.color),
-      borderRadius:petalRadius(L, p.shape || state.style.shape), borderColor:state.style.border,
-      borderWidth:bw + "px",
-      boxShadow:state.style.shadow ? "0 6px 16px rgba(15,23,42,.18)" : "none",
+      color:p.textColor || readable(p.color),
       textAlign:p.align || state.style.align,
       fontFamily:p.font ? FONTS[p.font].css : ""
     });
+    box.append(shapeSvg(w, h, petalRadius(L, p.shape || state.style.shape), p.color, state.style.border, bw, state.style.shadow));
     // Texte : orientation automatique ou choisie (0 = horizontal), puis plus grand rectangle dans l'ellipse.
     const textAbs = p.textAngle === 999 ? autoTextAngle(T) : p.textAngle;
     const phi = (textAbs - T) * Math.PI / 180;           // rotation du texte dans le pétale
     const a = w / 2 - bw, b = h / 2 - bw;
     const rad = t=> a * b / Math.hypot(b * Math.cos(t), a * Math.sin(t));
     let hw = 0.7 * rad(phi), hh = 0.7 * rad(phi + Math.PI / 2);
-    // Petit décalage vers l'extérieur de la fleur (la base du pétale est sous le cœur).
-    let ox = 0, oy = 0;
+    // Direction « vers l'extérieur de la fleur », dans le repère du pétale.
     const dxh = cx - heart.cx, dyh = cy - heart.cy, dist = Math.hypot(dxh, dyh);
-    if(dist > 1 && dist < Math.max(w, h) / 2 + L.cR){
-      const tr = -T * Math.PI / 180, ux = (dxh * Math.cos(tr) - dyh * Math.sin(tr)) / dist, uy = (dxh * Math.sin(tr) + dyh * Math.cos(tr)) / dist;
+    const tr = -T * Math.PI / 180;
+    const ux = dist > 1 ? (dxh * Math.cos(tr) - dyh * Math.sin(tr)) / dist : 0;
+    const uy = dist > 1 ? (dxh * Math.sin(tr) + dyh * Math.cos(tr)) / dist : -1;
+    let ox = 0, oy = 0, num = null;
+    if(state.style.numbers){
+      // Pastille droite, à la pointe extérieure du pétale ; le texte se pousse un peu de l'autre côté.
+      let vx = ux, vy = uy;
+      if(w > h * 1.15 && Math.abs(vx) > 0.15){ vx = Math.sign(vx); vy = 0; }
+      else if(h > w * 1.15 && Math.abs(vy) > 0.15){ vx = 0; vy = Math.sign(vy); }
+      const t = Math.atan2(vy, vx), r = Math.max(0, rad(t) - 17);
+      num = el("div", "num", String(i + 1));
+      Object.assign(num.style, {left:(bw + a + Math.cos(t) * r - 13) + "px", top:(bw + b + Math.sin(t) * r - 13) + "px",
+                                transform:T ? `rotate(${-T}deg)` : ""});
+      ox = -Math.cos(t) * 14; oy = -Math.sin(t) * 14;
+      hw *= 0.86; hh *= 0.86;
+    } else if(dist > 1 && dist < Math.max(w, h) / 2 + L.cR){
+      // Petit décalage vers l'extérieur de la fleur (la base du pétale est sous le cœur).
       ox = ux * a * 0.12; oy = uy * b * 0.12;
       hw *= 0.92; hh *= 0.92;
     }
     const tb = el("div", "ptext");
-    Object.assign(tb.style, {left:(a + ox - hw) + "px", top:(b + oy - hh) + "px", width:(2 * hw) + "px", height:(2 * hh) + "px",
+    Object.assign(tb.style, {left:(bw + a + ox - hw) + "px", top:(bw + b + oy - hh) + "px", width:(2 * hw) + "px", height:(2 * hh) + "px",
                              transform:Math.abs(phi) > 0.001 ? `rotate(${textAbs - T}deg)` : ""});
     const inner = el("div", "pin");
     const fontLh = FONTS[p.font || state.style.font].lh || 0; // interligne conseillé (ex. Marelle)
@@ -1056,7 +1176,7 @@ function render(){
       if(fontLh) tt.style.lineHeight = Math.max(1.15, fontLh * 0.85);
       inner.append(tt);
     }
-    if(htmlText(p.html)){
+    if(hasBody(p.html)){
       const body = el("div", "p-body");
       body.innerHTML = p.html;
       inner.append(body);
@@ -1065,15 +1185,28 @@ function render(){
     }
     tb.append(inner);
     box.append(tb);
-    if(state.style.numbers){
-      const num = el("div", "num", String(i + 1));
-      num.style.left = (a + (ox ? ox / 0.12 : 0) * 0.62 - 13) + "px";
-      num.style.top = (b + (oy ? oy / 0.12 : -b) * 0.62 - 13) + "px";
-      box.append(num);
-    }
+    if(num) box.append(num);
     sheet.append(box);
-    pins.push({p, tb, inner});
+    pins.push({p, tb, inner, textAbs});
   });
+
+  // Images : dans un pétale (au-dessus du texte) ou libres sur la page
+  state.images.forEach(im=>{
+    const img = el("img"); img.src = im.src; img.alt = ""; img.draggable = false;
+    const pin = im.petal >= 0 ? pins[im.petal] : null;
+    if(pin){
+      const d = el("div", "pimg"); d.dataset.img = im.id; d.dataset.rot = pin.textAbs;
+      d.append(img);
+      pin.inner.prepend(d);
+    } else {
+      const d = el("div", "fimg"); d.dataset.img = im.id;
+      Object.assign(d.style, {left:(im.x - im.w/2) + "px", top:(im.y - im.h/2) + "px", width:im.w + "px", height:im.h + "px",
+                              transform:im.rot ? `rotate(${im.rot}deg)` : "", zIndex:40 + im.z, opacity:im.op / 100});
+      d.append(img);
+      sheet.append(d);
+    }
+  });
+  if(usesArasaac()) sheet.append(el("div", "sh-credit", "Pictogrammes : Sergio Palao, ARASAAC (Gouvernement d'Aragon), licence CC BY-NC-SA"));
 
   // Cœur
   const c = el("div", "center");
@@ -1085,12 +1218,8 @@ function render(){
     fontFamily:ce.font ? FONTS[ce.font].css : ""
   });
   if(!star){
-    Object.assign(c.style, {
-      background:ce.color, borderRadius:"50%", borderStyle:"solid",
-      borderColor:state.style.border, borderWidth:state.style.borderWidth + "px",
-      boxShadow:state.style.shadow ? "0 6px 18px rgba(15,23,42,.2)" : "none",
-      padding:(ch * 0.14) + "px " + (cw * 0.12) + "px"
-    });
+    c.append(shapeSvg(cw, ch, "50%", ce.color, state.style.border, state.style.borderWidth, state.style.shadow));
+    c.style.padding = (ch * 0.14 + state.style.borderWidth) + "px " + (cw * 0.12 + state.style.borderWidth) + "px";
   } else {
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
@@ -1101,6 +1230,7 @@ function render(){
     path.setAttribute("stroke", state.style.border);
     path.setAttribute("stroke-width", state.style.borderWidth * 100 / cw);
     path.setAttribute("stroke-linejoin", "round");
+    path.setAttribute("class", "hit");
     svg.append(path); c.append(svg);
     c.style.padding = ce.shape === "heart" ? `${ch*0.2}px ${cw*0.2}px ${ch*0.3}px` : `${ch*0.34}px ${cw*0.3}px ${ch*0.26}px`;
   }
@@ -1136,23 +1266,45 @@ let lastL = null;
 let sels = [];    // éléments sélectionnés : "p0"…"p7" (pétales), "c" (cœur), "s" (tige)
 let drag = null;
 
-function keyObj(k){ return k === "c" ? state.center : k === "s" ? state.stem : state.petals[Number(k.slice(1))]; }
+/* Clés : "p0"…"p7" (pétales), "c" (cœur), "s" (tige), "m:<id>" (images). */
+function isImgKey(k){ return k.startsWith("m:"); }
+function keyObj(k){
+  if(isImgKey(k)) return state.images.find(im=>im.id === k.slice(2));
+  return k === "c" ? state.center : k === "s" ? state.stem : state.petals[Number(k.slice(1))];
+}
 function keyEl(k){
   const sh = $("sheet");
+  if(isImgKey(k)) return sh.querySelector(`[data-img="${k.slice(2)}"]`);
   return k === "c" ? sh.querySelector(".center") : k === "s" ? sh.querySelector("svg.stem") : sh.querySelector(`.petal[data-i="${k.slice(1)}"]`);
 }
 function keyFromTarget(t){
+  const im = t.closest("[data-img]"); if(im) return "m:" + im.dataset.img;
   const p = t.closest(".petal"); if(p) return "p" + p.dataset.i;
   if(t.closest(".center")) return "c";
   if(t.closest("svg.stem")) return "s";
   return null;
 }
-function allKeys(){ return [...state.petals.map((_, i)=>"p" + i), "c", ...(state.stem.on ? ["s"] : [])]; }
+function allKeys(){ return [...state.petals.map((_, i)=>"p" + i), "c", ...(state.stem.on ? ["s"] : []), ...state.images.map(im=>"m:" + im.id)]; }
 function jitter(i){ return state.style.hand ? HAND_JITTER[i % HAND_JITTER.length] : 0; }
-function keyCenter(k){
+/* Boîte d'un élément sur la feuille : centre, taille, rotation (px de la feuille). */
+function boxOf(k){
   const t = keyEl(k);
-  if(k === "s"){ const b = t.getBBox(); return {x:b.x + b.width/2, y:b.y + b.height/2}; }
-  return {x:parseFloat(t.style.left) + parseFloat(t.style.width)/2, y:parseFloat(t.style.top) + parseFloat(t.style.height)/2};
+  if(k === "s"){ const b = t.getBBox(); return {cx:b.x + b.width/2, cy:b.y + b.height/2, w:b.width, h:b.height, rot:0}; }
+  if(t.classList.contains("pimg")){
+    const sh = $("sheet"), r = t.getBoundingClientRect(), sr = sh.getBoundingClientRect(), s = sr.width / sh.offsetWidth;
+    return {cx:(r.left + r.width/2 - sr.left) / s, cy:(r.top + r.height/2 - sr.top) / s, w:t.offsetWidth, h:t.offsetHeight, rot:Number(t.dataset.rot) || 0};
+  }
+  const w = parseFloat(t.style.width), h = parseFloat(t.style.height);
+  const m = /rotate\((-?[\d.]+)deg\)/.exec(t.style.transform || "");
+  return {cx:parseFloat(t.style.left) + w/2, cy:parseFloat(t.style.top) + h/2, w, h, rot:m ? Number(m[1]) : 0};
+}
+function keyCenter(k){ const b = boxOf(k); return {x:b.cx, y:b.cy}; }
+/* Une image rattachée à un pétale devient libre (à la même place) dès qu'on la manipule. */
+function detachImg(im){
+  if(!im || im.petal < 0) return false;
+  const b = boxOf("m:" + im.id);
+  Object.assign(im, {x:Math.round(b.cx), y:Math.round(b.cy), w:Math.round(b.w), h:Math.round(b.h), rot:Math.round(b.rot), petal:-1, z:0});
+  return true;
 }
 function frameFor(k){
   const t = keyEl(k), f = el("div", "selframe");
@@ -1160,6 +1312,9 @@ function frameFor(k){
   if(k === "s"){
     const b = t.getBBox();
     Object.assign(f.style, {left:(b.x - 6) + "px", top:(b.y - 6) + "px", width:(b.width + 12) + "px", height:(b.height + 12) + "px", transform:t.style.transform || ""});
+  } else if(isImgKey(k)){
+    const b = boxOf(k);
+    Object.assign(f.style, {left:(b.cx - b.w/2) + "px", top:(b.cy - b.h/2) + "px", width:b.w + "px", height:b.h + "px", transform:b.rot ? `rotate(${b.rot}deg)` : "", borderRadius:"4px"});
   } else ["left","top","width","height","transform"].forEach(p=>f.style[p] = t.style[p]);
   return f;
 }
@@ -1172,7 +1327,7 @@ function drawSelection(){
     if(sels.length === 1 && k !== "s"){
       const size = el("div", "hd hd-size"); size.dataset.op = "size"; size.title = "Agrandir / rétrécir";
       f.append(size);
-      if(k[0] === "p"){
+      if(k[0] === "p" || isImgKey(k)){
         const rot = el("div", "hd hd-rot"); rot.dataset.op = "rot"; rot.title = "Faire pivoter (Maj : par pas de 15°)";
         f.append(rot);
       }
@@ -1194,9 +1349,10 @@ function onSheetDown(e){
   const pt = toSheet(e);
   const hd = e.target.closest(".hd");
   if(hd && sels.length === 1){
-    const k = sels[0], t = keyEl(k);
-    const left = parseFloat(t.style.left), top = parseFloat(t.style.top), w = parseFloat(t.style.width), h = parseFloat(t.style.height);
-    drag = {op:hd.dataset.op, k, target:t, obj:keyObj(k), start:pt, moved:false, cx:left + w/2, cy:top + h/2};
+    const k = sels[0], op = hd.dataset.op;
+    if(isImgKey(k) && detachImg(keyObj(k))) render();
+    const t = keyEl(k), b = boxOf(k);
+    drag = {op, k, target:t, obj:keyObj(k), start:pt, moved:false, cx:b.cx, cy:b.cy, w0:b.w, h0:b.h};
     capture(e); return;
   }
   if(e.target.closest(".sh-defs")){ e.preventDefault(); openCard("defsCard", "contenu"); return; }
@@ -1212,17 +1368,24 @@ function onSheetDown(e){
     drawSelection(); e.preventDefault(); return;
   }
   if(!sels.includes(k)){ sels = [k]; drawSelection(); }
-  drag = {op:"move", k, start:pt, moved:false, items:sels.map(key=>{
-    const t = keyEl(key), o = keyObj(key);
-    return {key, t, o, dx0:o.dx, dy0:o.dy, left:parseFloat(t.style.left) || 0, top:parseFloat(t.style.top) || 0};
-  })};
+  drag = {op:"move", k, start:pt, moved:false, items:sels.map(moveItem)};
   capture(e);
+}
+function moveItem(key){
+  const t = keyEl(key), o = keyObj(key), img = isImgKey(key);
+  return {key, t, o, img, dx0:img ? o.x : o.dx, dy0:img ? o.y : o.dy, left:parseFloat(t.style.left) || 0, top:parseFloat(t.style.top) || 0};
 }
 function onSheetMove(e){
   if(!drag) return;
   const pt = toSheet(e);
   const ddx = pt.x - drag.start.x, ddy = pt.y - drag.start.y;
   if(!drag.moved && Math.hypot(ddx, ddy) < 4) return;
+  if(!drag.moved && drag.op === "move"){
+    // Les images rattachées à un pétale deviennent libres au premier déplacement.
+    let det = false;
+    drag.items.forEach(it=>{ if(it.img && detachImg(it.o)) det = true; });
+    if(det){ render(); drag.items = drag.items.map(it=>moveItem(it.key)); }
+  }
   drag.moved = true;
   const sheet = $("sheet");
   sheet.classList.add("dragging");
@@ -1238,8 +1401,8 @@ function onSheetMove(e){
   }
   if(drag.op === "move"){
     drag.items.forEach(it=>{
-      it.o.dx = Math.round(it.dx0 + ddx);
-      it.o.dy = Math.round(it.dy0 + ddy);
+      it.o[it.img ? "x" : "dx"] = Math.round(it.dx0 + ddx);
+      it.o[it.img ? "y" : "dy"] = Math.round(it.dy0 + ddy);
       const f = sheet.querySelector(`.selframe[data-key="${it.key}"]`);
       if(it.key === "s"){
         it.t.style.transform = `translate(${ddx}px,${ddy}px)`;
@@ -1253,14 +1416,19 @@ function onSheetMove(e){
     return;
   }
   const t = drag.target, frame = sheet.querySelector(".selframe");
-  const isPetal = drag.k[0] === "p", i = isPetal ? Number(drag.k.slice(1)) : -1;
+  const isPetal = drag.k[0] === "p", isImg = isImgKey(drag.k), i = isPetal ? Number(drag.k.slice(1)) : -1;
   if(drag.op === "size"){
-    const rot = isPetal ? (lastL.axis[i] + drag.obj.rot + jitter(i)) * Math.PI / 180 : 0;
+    const rot = isPetal ? (lastL.axis[i] + drag.obj.rot + jitter(i)) * Math.PI / 180 : isImg ? drag.obj.rot * Math.PI / 180 : 0;
     const vx = pt.x - drag.cx, vy = pt.y - drag.cy;
     const lx = Math.abs(vx * Math.cos(rot) + vy * Math.sin(rot));
     const ly = Math.abs(-vx * Math.sin(rot) + vy * Math.cos(rot));
     let nw, nh;
-    if(isPetal){
+    if(isImg){
+      // Image : agrandie ou rétrécie sans être déformée
+      const k = Math.hypot(lx, ly) / Math.hypot(drag.w0 / 2, drag.h0 / 2);
+      const kk = clamp(k, 12 / Math.min(drag.w0, drag.h0), 3000 / Math.max(drag.w0, drag.h0));
+      drag.obj.w = nw = Math.round(drag.w0 * kk); drag.obj.h = nh = Math.round(drag.h0 * kk);
+    } else if(isPetal){
       const pb = petalBase(lastL, drag.obj), baseH = pb.h, baseW = pb.w;
       drag.obj.w = clamp(Math.round(2 * lx / baseW * 100), 30, 300);
       drag.obj.h = clamp(Math.round(2 * ly / baseH * 100), 30, 300);
@@ -1276,7 +1444,8 @@ function onSheetMove(e){
     if(e.shiftKey) ang = Math.round(ang / 15) * 15;
     else { const r90 = Math.round(ang / 90) * 90; if(Math.abs(ang - r90) < 4) ang = r90; }
     ang = ((ang + 540) % 360) - 180;
-    drag.obj.rot = Math.round(((ang - jitter(i) - lastL.axis[i] + 540) % 360) - 180);
+    if(isImg) drag.obj.rot = Math.round(ang);
+    else drag.obj.rot = Math.round(((ang - jitter(i) - lastL.axis[i] + 540) % 360) - 180);
     t.style.transform = `rotate(${ang}deg)`;
   }
   if(frame) ["left","top","width","height","transform"].forEach(k=>frame.style[k] = t.style[k]);
@@ -1290,7 +1459,12 @@ function onSheetUp(){
   if(d.op === "move"){ sels = [d.k]; drawSelection(); openSettings(d.k); }
 }
 function openSettings(k){
-  if(k[0] === "p") focusPetal(Number(k.slice(1)));
+  if(isImgKey(k)){
+    openCard("imgCard", "contenu");
+    const row = document.querySelector(`.imgrow[data-row="${k.slice(2)}"]`);
+    if(row){ row.style.outline = "3px solid var(--accent)"; setTimeout(()=>row.style.outline = "", 1200); }
+  }
+  else if(k[0] === "p") focusPetal(Number(k.slice(1)));
   else if(k === "c") openCard("centerCard", "contenu", "#centerText");
   else openCard("stemCard", "apparence");
 }
@@ -1309,10 +1483,21 @@ function nudge(e){
   const t = e.target;
   if(t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return false;
   if(e.key === "Escape"){ sels = []; drawSelection(); return true; }
+  if((e.key === "Delete" || e.key === "Backspace") && sels.some(isImgKey)){
+    const ids = sels.filter(isImgKey).map(k=>k.slice(2));
+    state.images = state.images.filter(im=>!ids.includes(im.id));
+    sels = sels.filter(k=>!isImgKey(k));
+    changed(true);
+    return true;
+  }
   const step = e.shiftKey ? 10 : 1;
   const mv = {ArrowLeft:[-step,0], ArrowRight:[step,0], ArrowUp:[0,-step], ArrowDown:[0,step]}[e.key];
   if(!mv) return false;
-  sels.forEach(k=>{ const o = keyObj(k); o.dx += mv[0]; o.dy += mv[1]; });
+  sels.forEach(k=>{
+    const o = keyObj(k);
+    if(isImgKey(k)){ detachImg(o); o.x += mv[0]; o.y += mv[1]; }
+    else { o.dx += mv[0]; o.dy += mv[1]; }
+  });
   changed(true);
   return true;
 }
@@ -1329,28 +1514,55 @@ function wordAtPoint(container, x, y){
       const r = document.createRange();
       r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
       for(const b of r.getClientRects()){
-        if(x >= b.left - 1 && x <= b.right + 1 && y >= b.top - 1 && y <= b.bottom + 1) return m[0].replace(/['’-]+$/, "");
+        if(x >= b.left - 1 && x <= b.right + 1 && y >= b.top - 1 && y <= b.bottom + 1) return {word:m[0].replace(/['’-]+$/, ""), node:n};
       }
     }
   }
-  return "";
+  return null;
 }
 function findDef(w){ return state.defs.findIndex(d=>d.word.trim().toLowerCase() === w.trim().toLowerCase()); }
 function onContextMenu(e){
-  const c = e.target.closest(".pin,.ctext,.sh-title,.sh-sub");
-  if(!c) return;
-  const w = wordAtPoint(c, e.clientX, e.clientY);
-  if(!w) return;
-  e.preventDefault();
   closeMenu();
+  const item = (label, fn)=>{ const b = el("button", "", label); b.type = "button"; b.onclick = ()=>{ closeMenu(); fn(); }; menuEl.append(b); };
+  const imgEl = e.target.closest("[data-img]");
+  if(imgEl){
+    // Menu d'une image
+    e.preventDefault();
+    const im = state.images.find(x=>x.id === imgEl.dataset.img);
+    if(!im) return;
+    sels = ["m:" + im.id]; drawSelection();
+    menuEl = el("div", "ctxmenu");
+    item("⬆ Mettre devant tout", ()=>{ detachImg(im); im.z = 0; changed(true); });
+    item("⬇ Mettre derrière tout", ()=>{ detachImg(im); im.z = -38; changed(true); });
+    if(im.rot) item("↻ Remettre droite", ()=>{ im.rot = 0; changed(true); });
+    item("🗑 Supprimer l'image", ()=>removeImage(im.id));
+    showMenu(e); return;
+  }
+  // Menu d'un mot (on retrouve le texte sous la souris, même si la forme du pétale reçoit le clic)
+  const host = e.target.closest(".petal,.center,.sh-title,.sh-sub");
+  if(!host) return;
+  const c = host.matches(".petal") ? host.querySelector(".pin") : host.matches(".center") ? host.querySelector(".ctext") : host;
+  const hit = c && wordAtPoint(c, e.clientX, e.clientY);
+  if(!hit) return;
+  const w = hit.word;
+  e.preventDefault();
   const idx = findDef(w);
   menuEl = el("div", "ctxmenu");
-  const item = (label, fn)=>{ const b = el("button", "", label); b.type = "button"; b.onclick = ()=>{ closeMenu(); fn(); }; menuEl.append(b); };
   if(idx < 0) item(`📖 Ajouter une définition à « ${w} »`, ()=>editDef(-1, w));
   else {
     item(`✏️ Modifier la définition de « ${state.defs[idx].word.trim()} »`, ()=>editDef(idx));
     item("🗑 Supprimer cette définition", ()=>{ state.defs.splice(idx, 1); changed(true); });
   }
+  if(host.matches(".petal") && hit.node.parentElement.closest(".p-body")){
+    const p = state.petals[Number(host.dataset.i)];
+    item(`🖼️ Mettre une image devant « ${w} »`, async ()=>{
+      const res = await pickImage(INLINE_MAX);
+      if(res && insertImgBeforeWord(p, w, res)) changed(true);
+    });
+  }
+  showMenu(e);
+}
+function showMenu(e){
   document.body.append(menuEl);
   menuEl.style.left = Math.min(e.clientX, innerWidth - menuEl.offsetWidth - 8) + "px";
   menuEl.style.top = Math.min(e.clientY, innerHeight - menuEl.offsetHeight - 8) + "px";
@@ -1381,6 +1593,168 @@ function fitPreview(){
   wrap.style.width = (pg.w * scale) + "px";
   wrap.style.height = (pg.h * scale) + "px";
   $("sheet").style.transform = `scale(${scale})`;
+}
+
+/* =========================================================
+   IMAGES (fichiers, glisser-déposer, Ctrl+V, pictogrammes ARASAAC)
+   ========================================================= */
+const FREE_MAX = 800;   // taille maximale gardée pour une image libre ou de pétale (px)
+const INLINE_MAX = 240; // taille maximale gardée pour une image devant un mot (px)
+const ARA_API = "https://api.arasaac.org/v1/pictograms/fr/search/";
+const araThumb = id=>`https://static.arasaac.org/pictograms/${id}/${id}_300.png`;
+
+function loadImage(src){
+  return new Promise((res, rej)=>{ const im = new Image(); im.onload = ()=>res(im); im.onerror = rej; im.src = src; });
+}
+/* Réduit l'image (pour ne pas saturer la mémoire du navigateur) et la transforme en texte « data: ». */
+async function compressImage(blob, maxDim){
+  const url = URL.createObjectURL(blob);
+  try {
+    const im = await loadImage(url);
+    const nw = im.naturalWidth || 300, nh = im.naturalHeight || 300;
+    const k = Math.min(1, maxDim / Math.max(nw, nh));
+    const w = Math.max(1, Math.round(nw * k)), h = Math.max(1, Math.round(nh * k));
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    const ctx = cv.getContext("2d");
+    ctx.drawImage(im, 0, 0, w, h);
+    let src = cv.toDataURL("image/webp", 0.86);
+    if(!src.startsWith("data:image/webp")){
+      const px = ctx.getImageData(0, 0, w, h).data;
+      let alpha = false;
+      for(let j = 3; j < px.length; j += 16) if(px[j] < 250){ alpha = true; break; }
+      src = alpha ? cv.toDataURL("image/png") : cv.toDataURL("image/jpeg", 0.86);
+    }
+    return {src, w, h};
+  } finally { URL.revokeObjectURL(url); }
+}
+async function fetchPicto(id, maxDim){
+  const urls = [`https://static.arasaac.org/pictograms/${id}/${id}_500.png`, `https://api.arasaac.org/v1/pictograms/${id}?resolution=500&download=false`];
+  for(const u of urls){
+    try { const r = await fetch(u); if(r.ok) return Object.assign(await compressImage(await r.blob(), maxDim), {ara:true}); } catch(e){}
+  }
+  return {src:urls[0], w:500, h:500, ara:true}; // secours : image en ligne
+}
+function imageFileFrom(dt){
+  if(!dt) return null;
+  const f = [...(dt.files || [])].find(x=>x.type.startsWith("image/"));
+  if(f) return f;
+  const it = [...(dt.items || [])].find(x=>x.kind === "file" && x.type.startsWith("image/"));
+  return it ? it.getAsFile() : null;
+}
+function imgTag(res){ return `<img src="${res.src}"${res.ara ? ' alt="arasaac"' : ""}>`; }
+
+/* Fenêtre « Ajouter une image » : pictogrammes ARASAAC ou fichier de l'ordinateur. */
+function pickImage(maxDim){
+  return new Promise(resolve=>{
+    let done = false;
+    modal("Ajouter une image", `
+      <div class="row"><input type="text" id="araQ" placeholder="Chercher un pictogramme (ex. : chat, maison, courir)"><button type="button" class="btn primary" id="araGo" style="flex:none">🔎 Chercher</button></div>
+      <div id="araRes" class="aragrid"></div>
+      <p class="small" style="margin:0 0 10px">Pictogrammes : Sergio Palao, ARASAAC (Gouvernement d'Aragon), licence CC BY-NC-SA. La mention s'ajoute toute seule en bas de la fiche.</p>
+      <button type="button" class="btn full" id="pickFile">📁 Choisir une image sur l'ordinateur</button>
+      <input type="file" id="pickFileIn" accept="image/*" hidden>
+      <p class="small">Astuce : tu peux aussi glisser une image sur la fleur, ou la coller avec Ctrl+V.</p>`,
+      [{label:"Annuler", value:null}],
+      (body, close)=>{
+        const finish = v=>{ if(done) return; done = true; close("ok"); resolve(v); };
+        const q = $("araQ"), res = $("araRes");
+        const search = async ()=>{
+          const word = q.value.trim();
+          if(!word) return;
+          res.innerHTML = `<p class="small">Recherche…</p>`;
+          try {
+            const r = await fetch(ARA_API + encodeURIComponent(word));
+            const list = r.ok ? await r.json() : [];
+            res.innerHTML = "";
+            if(!Array.isArray(list) || !list.length){ res.innerHTML = `<p class="small">Aucun pictogramme trouvé pour « ${escapeHtml(word)} ». Essaie un autre mot (au singulier).</p>`; return; }
+            list.slice(0, 48).forEach(pc=>{
+              const id = Number(pc._id);
+              if(!id) return;
+              const b = el("button"); b.type = "button";
+              b.title = (pc.keywords && pc.keywords[0] && pc.keywords[0].keyword) || word;
+              const img = el("img"); img.src = araThumb(id); img.alt = b.title; img.loading = "lazy";
+              b.append(img);
+              b.onclick = async ()=>{ res.style.opacity = ".5"; finish(await fetchPicto(id, maxDim)); };
+              res.append(b);
+            });
+          } catch(e){
+            res.innerHTML = `<p class="small">Impossible de joindre ARASAAC (pas de connexion Internet ?). Tu peux choisir une image sur l'ordinateur.</p>`;
+          }
+        };
+        $("araGo").onclick = search;
+        q.addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); search(); } });
+        $("pickFile").onclick = ()=>$("pickFileIn").click();
+        $("pickFileIn").onchange = async e=>{
+          const f = e.target.files[0];
+          if(!f) return;
+          try { finish(await compressImage(f, maxDim)); }
+          catch(err){ toast("Image illisible"); }
+        };
+        q.focus();
+      }).then(()=>{ if(!done){ done = true; resolve(null); } });
+  });
+}
+
+/* Ajoute une image : dans un pétale (opts.petal) ou libre sur la page (opts.x, opts.y = centre). */
+function addImage(res, opts){
+  opts = opts || {};
+  const pg = PAGES[state.page];
+  const k = Math.min(1, 220 / Math.max(res.w, res.h));
+  const im = Object.assign(imgDefaults(), {
+    id:newImgId(), src:res.src, ara:!!res.ara,
+    w:Math.max(12, Math.round(res.w * k)), h:Math.max(12, Math.round(res.h * k)),
+    x:Math.round(opts.x !== undefined ? opts.x : pg.w / 2), y:Math.round(opts.y !== undefined ? opts.y : pg.h / 2),
+    petal:opts.petal !== undefined && opts.petal < state.petals.length ? opts.petal : -1
+  });
+  state.images.push(im);
+  sels = ["m:" + im.id];
+  changed(true);
+}
+function removeImage(id){
+  state.images = state.images.filter(im=>im.id !== id);
+  sels = sels.filter(k=>k !== "m:" + id);
+  changed(true);
+}
+function insertImgBeforeWord(p, word, res){
+  const tpl = document.createElement("template");
+  tpl.innerHTML = p.html;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(word)}(?![\\p{L}\\p{N}])`, "u");
+  const walker = document.createTreeWalker(tpl.content, NodeFilter.SHOW_TEXT);
+  for(let n = walker.nextNode(); n; n = walker.nextNode()){
+    const m = re.exec(n.data);
+    if(!m) continue;
+    const after = n.splitText(m.index);
+    const img = document.createElement("img");
+    img.setAttribute("src", res.src);
+    if(res.ara) img.setAttribute("alt", "arasaac");
+    after.parentNode.insertBefore(img, after);
+    p.html = cleanHtml(tpl.innerHTML);
+    return true;
+  }
+  toast("Mot introuvable dans le texte du pétale");
+  return false;
+}
+function usesArasaac(){ return state.images.some(im=>im.ara) || state.petals.some(p=>/alt="arasaac"/.test(p.html)); }
+
+/* Liste des images dans le panneau. */
+function buildImages(){
+  const host = $("imgList");
+  host.innerHTML = "";
+  if(!state.images.length){ host.append(el("p", "small", "Aucune image pour l'instant.")); return; }
+  state.images.forEach((im, k)=>{
+    const row = el("div", "imgrow"); row.dataset.row = im.id;
+    const th = el("img"); th.src = im.src; th.alt = ""; th.title = "Sélectionner sur la fleur";
+    th.onclick = ()=>{ sels = ["m:" + im.id]; drawSelection(); };
+    const lab = el("span", "", (im.petal >= 0 ? "Dans le pétale " + (im.petal + 1) : "Libre sur la page") + (im.z < 0 ? " · derrière" : ""));
+    const front = el("button", "ibtn", "⬆"); front.type = "button"; front.title = "Mettre devant tout";
+    front.onclick = ()=>{ detachImg(im); im.z = 0; changed(true); };
+    const back = el("button", "ibtn", "⬇"); back.type = "button"; back.title = "Mettre derrière tout";
+    back.onclick = ()=>{ detachImg(im); im.z = -38; changed(true); };
+    const del = el("button", "ibtn", "🗑"); del.type = "button"; del.title = "Supprimer l'image";
+    del.onclick = ()=>removeImage(im.id);
+    row.append(th, lab, front, back, del);
+    host.append(row);
+  });
 }
 
 /* =========================================================
@@ -1475,7 +1849,17 @@ function richEditor(p){
   area.contentEditable = "true";
   area.dataset.ph = "Mots, phrases, listes… (mise en page libre)";
   area.innerHTML = p.html;
-  const sync = ()=>{ p.html = cleanHtml(area.innerHTML); if(!htmlText(area.innerHTML) && !area.querySelector("li")) area.innerHTML = ""; changed(); };
+  const sync = ()=>{ p.html = cleanHtml(area.innerHTML); if(!htmlText(area.innerHTML) && !area.querySelector("li,img")) area.innerHTML = ""; changed(); };
+  // Insère une image à l'endroit du curseur (ou à un endroit donné), pour l'imagier
+  const insertImg = (res, range)=>{
+    area.focus();
+    const s = getSelection();
+    s.removeAllRanges();
+    if(range) s.addRange(range);
+    else { const r = document.createRange(); r.selectNodeContents(area); r.collapse(false); s.addRange(r); }
+    document.execCommand("insertHTML", false, imgTag(res));
+    sync();
+  };
   const tools = [
     ["G", "Gras (Ctrl+B)", ()=>document.execCommand("bold")],
     ["I", "Italique (Ctrl+I)", ()=>document.execCommand("italic")],
@@ -1494,11 +1878,36 @@ function richEditor(p){
     b.onclick = ()=>{ area.focus(); fn(); sync(); };
     bar.append(b);
   });
+  const ib = el("button", "", "🖼️ Image"); ib.type = "button";
+  ib.title = "Mettre une image à l'endroit du curseur (place le curseur juste devant le mot)";
+  ib.addEventListener("mousedown", e=>e.preventDefault());
+  ib.onclick = async ()=>{
+    const s = getSelection();
+    const range = s.rangeCount && area.contains(s.anchorNode) ? s.getRangeAt(0).cloneRange() : null;
+    const res = await pickImage(INLINE_MAX);
+    if(res) insertImg(res, range);
+  };
+  bar.append(ib);
   area.addEventListener("input", sync);
-  area.addEventListener("paste", e=>{
+  area.addEventListener("paste", async e=>{
     e.preventDefault();
-    const text = (e.clipboardData || window.clipboardData).getData("text/plain");
-    document.execCommand("insertText", false, text);
+    const cd = e.clipboardData || window.clipboardData;
+    const f = imageFileFrom(cd);
+    if(f){
+      const s = getSelection();
+      const range = s.rangeCount ? s.getRangeAt(0).cloneRange() : null;
+      try { insertImg(await compressImage(f, INLINE_MAX), range); } catch(err){ toast("Image illisible"); }
+      return;
+    }
+    document.execCommand("insertText", false, cd.getData("text/plain"));
+  });
+  area.addEventListener("dragover", e=>{ if([...e.dataTransfer.types].includes("Files")){ e.preventDefault(); e.stopPropagation(); } });
+  area.addEventListener("drop", async e=>{
+    const f = imageFileFrom(e.dataTransfer);
+    if(!f) return;
+    e.preventDefault(); e.stopPropagation();
+    const range = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+    try { insertImg(await compressImage(f, INLINE_MAX), range); } catch(err){ toast("Image illisible"); }
   });
   box.append(bar, area);
   return box;
@@ -1527,7 +1936,9 @@ function buildPetalCards(){
     const hz = el("button", "ibtn" + (p.textAngle === 0 ? " on" : ""), "A─"); hz.type = "button";
     hz.title = p.textAngle === 0 ? "Texte à l'horizontale (cliquer pour revenir à l'orientation automatique)" : "Mettre le texte à l'horizontale, quelle que soit l'orientation du pétale";
     hz.onclick = ()=>{ p.textAngle = p.textAngle === 0 ? 999 : 0; changed(true); };
-    head.append(color, hz, up, down, del);
+    const pic = el("button", "ibtn", "🖼️"); pic.type = "button"; pic.title = "Ajouter une image dans ce pétale (au-dessus du texte)";
+    pic.onclick = async ()=>{ const res = await pickImage(FREE_MAX); if(res) addImage(res, {petal:i}); };
+    head.append(color, pic, hz, up, down, del);
 
     const title = el("input"); title.type = "text"; title.value = p.title; title.placeholder = "Titre (facultatif)";
     title.dataset.role = "title";
@@ -1576,6 +1987,7 @@ function buildPetalCards(){
     host.append(card);
   });
   buildDefs();
+  buildImages();
   syncControls();
 }
 
@@ -1607,6 +2019,7 @@ function movePetal(i, d){
   const j = i + d;
   if(j < 0 || j >= state.petals.length) return;
   [state.petals[i], state.petals[j]] = [state.petals[j], state.petals[i]];
+  state.images.forEach(im=>{ if(im.petal === i) im.petal = j; else if(im.petal === j) im.petal = i; });
   changed(true);
 }
 async function removePetal(i){
@@ -1616,6 +2029,8 @@ async function removePetal(i){
       [{label:"Supprimer", value:true, danger:true}, {label:"Annuler", value:false, primary:true}]);
     if(!ok) return;
   }
+  // Les images de ce pétale restent sur la page (libres, à la même place)
+  state.images.forEach(im=>{ if(im.petal === i) detachImg(im); else if(im.petal > i) im.petal--; });
   state.petals.splice(i, 1);
   changed(true);
 }
@@ -1627,6 +2042,7 @@ function addPetal(){
 }
 function duplicatePetal(i){
   if(state.petals.length >= MAX_PETALS){ toast("8 pétales au maximum"); return; }
+  state.images.forEach(im=>{ if(im.petal > i) im.petal++; });
   state.petals.splice(i + 1, 0, JSON.parse(JSON.stringify(state.petals[i])));
   changed(true);
   toast("Pétale " + (i + 1) + " dupliqué");
@@ -1760,15 +2176,23 @@ function importOld(d){
   state.center.size = clamp(Math.round(num(ce.size, 190) * k / (2 * L.cR0) * 100), 30, 300);
   state.center.dx = Math.round(ox + num(ce.x, 0) - L.cx);
   state.center.dy = Math.round(oy + num(ce.y, 0) - L.cy);
+  // Images de l'ancienne version (positions repérées depuis le centre de la page)
+  const oldImgs = Array.isArray(d.images) ? d.images.filter(im=>im && validSrc(im.src)) : [];
+  state.images = oldImgs.map(im=>Object.assign(imgDefaults(), {
+    id:newImgId(), src:im.src,
+    w:clamp(num(im.w, 220), 12, 3000), h:clamp(num(im.h, 150), 12, 3000),
+    x:Math.round(ox + num(im.x, 0)), y:Math.round(oy + num(im.y, -190)),
+    op:clamp(100 - num(im.transparency, 0), 5, 100), z:im.layer === "back" ? -38 : 0
+  }));
 
   syncControls(); buildPetalCards(); render(); saveLocal(); pushHistory();
   dirty = true;
-  const imgs = Array.isArray(d.images) ? d.images.length : 0;
+  const imgs = state.images.length;
   modal("Ancienne fleur ouverte",
     `<p>Le texte, les couleurs, les polices, les formes, les tailles et la rotation des pétales ont été repris.</p>
      <p>${free ? "Les pétales ont été replacés comme dans l'ancienne version." : "La fleur était en disposition automatique : elle a été redisposée avec la nouvelle mise en page."}
      Tu peux tout ajuster en faisant glisser les éléments, ou cliquer sur <b>✨ Tout optimiser</b>.</p>
-     ${imgs ? `<p>⚠️ Ce fichier contient ${imgs} image(s) : elles reviendront avec l'étape « Images ». En attendant, elles restent visibles dans <a href="ancienne.html" target="_blank" rel="noopener">l'ancienne version</a>.</p>` : ""}
+     ${imgs ? `<p>🖼️ ${imgs} image(s) reprise(s), à la même place. Tu peux les déplacer, les agrandir ou les faire pivoter sur la fleur.</p>` : ""}
      <p>Pense à <b>💾 Enregistrer</b> : le nouveau fichier s'ouvrira directement la prochaine fois.</p>`);
 }
 
@@ -1779,24 +2203,46 @@ function cloneSheet(){
   const c = $("sheet").cloneNode(true);
   c.removeAttribute("id");
   c.querySelectorAll(".selframe,.lasso").forEach(f=>f.remove());
+  // Identifiants des ombres SVG rendus uniques dans la copie (sinon elle pointerait vers l'original, masqué à l'impression)
+  c.querySelectorAll("filter[id]").forEach(f=>{
+    const old = f.id, nid = old + "c" + (++shapeUid);
+    f.id = nid;
+    c.querySelectorAll(`[filter="url(#${old})"]`).forEach(x=>x.setAttribute("filter", `url(#${nid})`));
+  });
   c.style.transform = "none";
   c.style.position = "relative";
   return c;
 }
-async function capture(){
+/* « Photo » de la fiche (formes en SVG : courbes nettes). Nommée snapshot pour ne pas écraser capture(e). */
+async function snapshot(scale){
   if(typeof html2canvas !== "function") throw new Error("html2canvas indisponible");
   if(document.fonts && document.fonts.ready) await document.fonts.ready;
   const host = $("exportHost");
   host.innerHTML = "";
   const c = cloneSheet();
   host.append(c);
+  // html2canvas place mal les SVG qui débordent de leur boîte (ombre) : chaque forme devient une image vectorielle
+  // en haute définition (4×), placée exactement au même endroit → courbes nettes.
+  c.querySelectorAll("svg.pshape").forEach(svg=>{
+    const s = svg.cloneNode(true);
+    s.removeAttribute("style"); s.removeAttribute("class");
+    s.setAttribute("xmlns", SVGNS);
+    s.querySelectorAll("[class]").forEach(x=>x.removeAttribute("class"));
+    s.setAttribute("width", parseFloat(svg.getAttribute("width")) * 4);
+    s.setAttribute("height", parseFloat(svg.getAttribute("height")) * 4);
+    const img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(s));
+    img.style.cssText = `position:absolute;left:${svg.style.left};top:${svg.style.top};width:${svg.style.width};height:${svg.style.height};max-width:none`;
+    svg.replaceWith(img);
+  });
+  await Promise.all([...c.querySelectorAll("img")].map(im=>im.decode ? im.decode().catch(()=>{}) : null));
   try {
-    return await html2canvas(c, {scale:2, backgroundColor:"#ffffff", logging:false, useCORS:true});
+    return await html2canvas(c, {scale:scale || 3, backgroundColor:"#ffffff", logging:false, useCORS:true});
   } finally { host.innerHTML = ""; }
 }
 async function exportPNG(){
   try {
-    const canvas = await capture();
+    const canvas = await snapshot(3);
     canvas.toBlob(b=>download(b, baseName() + ".png"), "image/png");
   } catch(e){ exportError(e); }
 }
@@ -1804,10 +2250,22 @@ async function exportPDF(){
   try {
     if(!window.jspdf) throw new Error("jsPDF indisponible");
     const pg = PAGES[state.page];
-    const canvas = await capture();
-    const doc = new window.jspdf.jsPDF({orientation:pg.pdf[1], unit:"mm", format:pg.pdf[0]});
-    doc.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, pg.mm[0], pg.mm[1]);
-    doc.save(baseName() + ".pdf");
+    const canvas = await snapshot(3);
+    const data = canvas.toDataURL("image/jpeg", 0.92);
+    if(state.perPage === "2"){
+      // Deux fois la même fleur, côte à côte sur une feuille A4 paysage, avec un trait de découpe
+      const doc = new window.jspdf.jsPDF({orientation:"landscape", unit:"mm", format:"a4"});
+      const cw = 148.5, ch = 210, k = Math.min(cw / pg.mm[0], ch / pg.mm[1]);
+      const w = pg.mm[0] * k, h = pg.mm[1] * k;
+      [0, 1].forEach(n=>doc.addImage(data, "JPEG", n * cw + (cw - w) / 2, (ch - h) / 2, w, h));
+      doc.setDrawColor(180); doc.setLineDashPattern([2, 2], 0); doc.setLineWidth(0.2);
+      doc.line(cw, 4, cw, ch - 4);
+      doc.save(baseName() + "-2-par-page.pdf");
+    } else {
+      const doc = new window.jspdf.jsPDF({orientation:pg.pdf[1], unit:"mm", format:pg.pdf[0]});
+      doc.addImage(data, "JPEG", 0, 0, pg.mm[0], pg.mm[1]);
+      doc.save(baseName() + ".pdf");
+    }
   } catch(e){ exportError(e); }
 }
 function exportError(e){
@@ -1816,11 +2274,27 @@ function exportError(e){
 }
 function printSheet(){
   const pg = PAGES[state.page];
+  const area = $("printArea");
+  area.innerHTML = "";
+  if(state.perPage === "2"){
+    // Deux fois la même fleur sur une feuille A4 paysage (chaque moitié = A5 portrait)
+    $("pageStyle").textContent = `@page{size:A4 landscape;margin:0}`;
+    const MM = 96 / 25.4, cw = 148.5 * MM, ch = 209.5 * MM, k = Math.min(cw / pg.w, ch / pg.h);
+    const two = el("div", "print2");
+    [0, 1].forEach(()=>{
+      const cell = el("div", "cell");
+      const box = el("div"); Object.assign(box.style, {width:(pg.w * k) + "px", height:(pg.h * k) + "px", position:"relative", overflow:"hidden", flex:"none"});
+      const c = cloneSheet();
+      Object.assign(c.style, {position:"absolute", left:"0", top:"0", width:pg.w + "px", height:pg.h + "px", transform:`scale(${k})`, transformOrigin:"0 0"});
+      box.append(c); cell.append(box); two.append(cell);
+    });
+    area.append(two);
+    window.print();
+    return;
+  }
   const orient = pg.w > pg.h ? "landscape" : "portrait";
   const fmtName = state.page === "A3L" ? "A3" : "A4";
   $("pageStyle").textContent = `@page{size:${fmtName} ${orient};margin:0}`;
-  const area = $("printArea");
-  area.innerHTML = "";
   const c = cloneSheet();
   c.style.width = pg.mm[0] + "mm";
   c.style.height = (pg.mm[1] - 0.5) + "mm";
@@ -1891,8 +2365,8 @@ function bind(){
   $("redoBtn").onclick = redo;
   $("lessBtn").onclick = ()=>removePetal(state.petals.length - 1);
   $("moreBtn").onclick = addPetal;
-  $("projBtn").onclick = project;
   $("projTopBtn").onclick = project;
+  $("addImgBtn").onclick = async ()=>{ const res = await pickImage(FREE_MAX); if(res) addImage(res); };
   $("printBtn").onclick = printSheet;
   $("pdfBtn").onclick = exportPDF;
   $("pngBtn").onclick = exportPNG;
@@ -1919,6 +2393,43 @@ function bind(){
   $("sheet").addEventListener("contextmenu", onContextMenu);
   document.addEventListener("pointerdown", e=>{ if(menuEl && !menuEl.contains(e.target)) closeMenu(); });
   document.addEventListener("keydown", e=>{ if(e.key === "Escape") closeMenu(); });
+  // Glisser une image sur la fleur (sur un pétale = dans ce pétale) ; ailleurs, le navigateur n'ouvre pas le fichier
+  const pv = $("preview");
+  const hasFiles = e=>[...(e.dataTransfer ? e.dataTransfer.types : [])].includes("Files");
+  document.addEventListener("dragover", e=>{ if(hasFiles(e)) e.preventDefault(); });
+  document.addEventListener("drop", e=>{ if(hasFiles(e)) e.preventDefault(); });
+  pv.addEventListener("dragover", e=>{ if(hasFiles(e)){ e.preventDefault(); pv.classList.add("dropping"); } });
+  pv.addEventListener("dragleave", e=>{ if(!pv.contains(e.relatedTarget)) pv.classList.remove("dropping"); });
+  pv.addEventListener("drop", async e=>{
+    pv.classList.remove("dropping");
+    const files = [...e.dataTransfer.files].filter(f=>f.type.startsWith("image/"));
+    if(!files.length){ if(hasFiles(e)) toast("Ce fichier n'est pas une image"); return; }
+    e.preventDefault();
+    const pt = toSheet(e);
+    const petalEl = e.target.closest ? e.target.closest(".petal") : null;
+    for(let k = 0; k < files.length; k++){
+      try {
+        const res = await compressImage(files[k], FREE_MAX);
+        addImage(res, petalEl && k === 0 ? {petal:Number(petalEl.dataset.i)} : {x:pt.x + k * 24, y:pt.y + k * 24});
+      } catch(err){ toast("Image illisible"); }
+    }
+  });
+  // Coller une image (Ctrl+V) : dans le pétale sélectionné, sinon libre sur la page
+  document.addEventListener("paste", async e=>{
+    const t = e.target;
+    if(t.isContentEditable || /^(INPUT|TEXTAREA)$/.test(t.tagName)) return;
+    if(document.querySelector(".modal-back")) return;
+    const f = imageFileFrom(e.clipboardData);
+    if(!f) return;
+    e.preventDefault();
+    try {
+      const res = await compressImage(f, FREE_MAX);
+      const one = sels.length === 1 && sels[0][0] === "p" ? Number(sels[0].slice(1)) : -1;
+      addImage(res, one >= 0 ? {petal:one} : {});
+      toast(one >= 0 ? `Image collée dans le pétale ${one + 1}` : "Image collée sur la page");
+    } catch(err){ toast("Image illisible"); }
+  });
+
   $("addDefBtn").onclick = async ()=>{
     state.defs.push({word:"", def:""}); state.showDefs = true; syncControls(); changed(true);
     const last = $("defList").lastElementChild; if(last) last.querySelector("input").focus();

@@ -65,3 +65,12 @@
   - Texte orienté automatiquement (toujours à moins de 45° de l'horizontale, le long d'un axe du pétale, comme sur le modèle) ; bouton **A─** sur chaque pétale (texte à l'horizontale ↔ automatique) ; curseur « Rotation du texte » et « Rotation du pétale » séparés en mode Avancé.
   - **📽️ Projeter** (barre du haut + onglet ③) : ouvre une fenêtre à part (à glisser sur le vidéoprojecteur, bouton « Plein écran »), mise à jour en direct à chaque modification (via l'événement `storage`) ; cette fenêtre ne compte pas de visite GoatCounter supplémentaire.
 - Abandonné : rectangles de texte « protégés » de l'étape A (`textRects/bestRect`), étirement automatique des pétales, cœur qui grandissait.
+
+## Itération 8 — correctifs A bis + étape B « Images et impression » — 01/12/2026
+- Demande (réponses 1b, 2b, 3a+, 4a, 5a, 6a, 7a, 8a, 9a) : nouvelle fleur **et exemple** en A4 portrait ; pastilles de numéro droites à la pointe des pétales ; Projeter seulement dans la barre du haut ; images dans un pétale (au-dessus du texte, puis **déplaçables librement, sans rattachement, redimensionnables et tournables avec les poignées comme les pétales**), devant un mot (imagier), libres ; pictogrammes ARASAAC avec mention ; images réduites automatiquement ; 2 fleurs par page (A4 paysage, deux fois la même) ; exports aux courbes nettes (SVG) ; tout en une seule mise en ligne.
+- Fait :
+  - Correctifs A bis (portrait, pastilles, bouton Projeter).
+  - Rubrique « 🖼️ Images » (onglet ①), bouton 🖼️ sur chaque pétale, bouton « 🖼️ Image » dans la barre du texte, clic droit sur un mot → image devant ce mot, glisser-déposer et Ctrl+V, recherche ARASAAC, reprise des images des anciens fichiers.
+  - Pétales et cœur dessinés en SVG : PNG/PDF nets (ombre comprise), clics limités à la vraie forme du pétale.
+  - Impression et PDF « 2 fleurs par feuille » avec trait de découpe.
+  - Bogue caché corrigé : chaque clic sur la fleur lançait une capture d'export en arrière-plan (deux fonctions `capture`).

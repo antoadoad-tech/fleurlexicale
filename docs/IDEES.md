@@ -47,3 +47,4 @@
 - Définitions par clic droit + encart « En savoir plus » → à intégrer à la prochaine étape.
 - Impression 2 par page à faire **en même temps** que les images.
 - Condenser au maximum la suite du plan.
+- 01/12/2026 : (idée Claude) en disposition auto, donner plus de place aux pétales qui ont beaucoup de texte ; avec 8 pétales très remplis le texte devient petit.

@@ -45,3 +45,14 @@
   - Interligne de chaque pétale en curseur (jusqu'à 3, tout à gauche = auto) ; interligne global jusqu'à 3 ; interligne conseillé automatique pour Marelle (1,75), Marelle bâton (1,35) et OpenDyslexic (1,45).
   - Ouverture des fichiers de l'ancienne version : texte, couleurs, polices, formes, tailles, rotation, champs Prénom/Date/Classe, tige ; positions reprises en disposition libre (sinon disposition automatique). Les images seront reprises à l'itération « Images ».
 - Tests E2 : 1-4, 6, 7, 9-16 OK ; 5 et 8 corrigés ici.
+
+## Itération 6 — étape A « Belle fleur et ergonomie » — 01/12/2026
+- Demande : boutons Enregistrer/Ouvrir/Nouvelle/Exemple dans la barre du haut ; « Nouvelle fleur » et « Tout optimiser » = belle fleur compacte, sans blanc entre cœur et pétales, textes jamais cachés ; clic sur titre/tige → leur section ; Ctrl+A, lasso, déplacement groupé ; définitions par clic droit + encart « En savoir plus ».
+- Fait :
+  - Barre du haut : 💾 Enregistrer, 📂 Ouvrir, 🌼 Nouvelle fleur, ↺ Exemple (libellés masqués sur petit écran) ; rubriques retirées de l'onglet ③.
+  - Nouvelle disposition automatique : pétales qui passent sous le cœur (aucun blanc), voisins qui se chevauchent un peu, cœur qui grandit si besoin ; essais de plusieurs orientations et étirements, garde la plus grande fleur ; place gardée en bas pour voir la tige et les feuilles.
+  - Zone de texte protégée : dans chaque pétale, le texte se place dans le plus grand rectangle qui n'est caché ni par le cœur ni par un pétale posé dessus (calcul mis en cache).
+  - Option « Même taille de texte dans tous les pétales » (Avancé).
+  - Clic sur le titre → rubrique Titre ; clic sur la tige → rubrique Tige ; clic sur l'encart → rubrique Définitions.
+  - Sélection multiple : Ctrl+A, Maj+clic, cliquer-glisser sur le fond (lasso) ; déplacement groupé à la souris et aux flèches ; la tige se sélectionne et se déplace aussi.
+  - Définitions : clic droit sur un mot → ajouter / modifier / supprimer ; repère ¹ ² ³ après la 1re occurrence du mot ; encart « En savoir plus » en bas de page (2 colonnes au-delà de 3 définitions, police réduite si besoin) ; rubrique « Définitions » dans l'onglet ①.

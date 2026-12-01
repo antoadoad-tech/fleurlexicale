@@ -145,6 +145,23 @@ details.more[open] summary{margin-bottom:8px}
 .hd{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #3557c5;pointer-events:auto;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .hd-size{right:-11px;bottom:-11px;cursor:nwse-resize;border-radius:4px}
 .hd-rot{left:50%;top:-40px;margin-left:-10px;cursor:grab}
+.lasso{position:absolute;z-index:600;border:1.5px dashed #3557c5;background:rgba(53,87,197,.08);pointer-events:none}
+.ptext{position:absolute;display:flex;align-items:center;justify-content:center}
+.stem path,.stem ellipse{pointer-events:visiblePainted;cursor:grab}
+.sh-title,.sh-sub,.sh-fields{pointer-events:auto;cursor:pointer}
+.sh-defs{position:absolute;left:57px;right:57px;bottom:36px;z-index:40;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px 14px;line-height:1.35;cursor:pointer;text-align:left}
+.sh-defs-title{font-weight:700;font-size:1.08em;margin-bottom:3px}
+.sh-defs-list.two{columns:2;column-gap:28px}
+.sh-def{break-inside:avoid;margin:1px 0}
+.dnum{font-size:.62em;font-weight:700;vertical-align:super;line-height:0;margin:0 1px;color:#b42318}
+.ctxmenu{position:fixed;z-index:1200;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:5px;display:flex;flex-direction:column;min-width:240px}
+.ctxmenu button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:7px;font-weight:600}
+.ctxmenu button:hover{background:var(--accent-soft)}
+.card.flash{outline:3px solid var(--accent)}
+.tbgroup{display:flex;gap:6px;padding:0 8px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.tbtn{height:40px;border:1px solid var(--border);border-radius:10px;background:var(--panel);font-weight:700;font-size:13px;padding:0 10px;white-space:nowrap}
+.tbtn:hover{background:var(--accent-soft)}
+@media (max-width:1480px){ .tblabel{display:none} .tbtn{padding:0 9px;font-size:16px} }
 .hd-rot::after{content:"";position:absolute;left:50%;top:17px;width:2px;height:20px;background:#3557c5;margin-left:-1px}
 .pin{width:100%;overflow-wrap:normal;word-break:normal}
 .p-title{font-weight:700;line-height:1.15;margin-bottom:.25em}
@@ -217,6 +234,14 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
   <div class="brand" id="brand"><b>GénéraFleur</b><span>Générateur de fleurs lexicales</span></div>
   <button type="button" class="ibtn optall" id="optAllBtn" title="Remet toute la fleur en disposition automatique (garde le texte, les polices et les couleurs)">✨ Tout optimiser</button>
   <button type="button" class="help" data-help="opt">?</button>
+  <div class="tbgroup">
+    <button type="button" class="tbtn" id="saveBtn" title="Enregistrer la fleur dans un fichier (Ctrl+S)">💾<span class="tblabel"> Enregistrer</span></button>
+    <button type="button" class="tbtn" id="openBtn" title="Ouvrir une fleur enregistrée (y compris de l'ancienne version)">📂<span class="tblabel"> Ouvrir</span></button>
+    <button type="button" class="tbtn" id="newBtn" title="Nouvelle fleur vide">🌼<span class="tblabel"> Nouvelle fleur</span></button>
+    <button type="button" class="tbtn" id="resetBtn" title="Remettre la fleur d'exemple">↺<span class="tblabel"> Exemple</span></button>
+    <button type="button" class="help" data-help="save" style="align-self:center">?</button>
+    <input type="file" id="fileIn" accept=".generafleur,.json,application/json" hidden>
+  </div>
   <div class="seg" role="group" aria-label="Mode d'affichage">
     <button type="button" data-mode="simple">Simple</button>
     <button type="button" data-mode="advanced">Avancé</button>
@@ -238,7 +263,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 
   <!-- ===================== ONGLET 1 : CONTENU ===================== -->
   <section class="pane" id="pane-contenu">
-    <div class="card">
+    <div class="card" id="titleCard">
       <h3>Titre de la fiche</h3>
       <label class="check"><input type="checkbox" data-k="showHeader"> Afficher un titre</label>
       <div class="field"><input type="text" data-k="title" placeholder="Ex. : Le champ lexical du voyage"></div>
@@ -254,7 +279,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="centerCard">
       <h3>Cœur de la fleur</h3>
       <div class="field"><input type="text" data-k="center.text" id="centerText" placeholder="Le mot ou le thème central"></div>
       <details class="more adv">
@@ -291,6 +316,14 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       </div>
     </div>
     <div id="petalCards"></div>
+
+    <div class="card" id="defsCard">
+      <h3>📖 Définitions (« En savoir plus ») <button type="button" class="help" data-help="defs">?</button></h3>
+      <label class="check"><input type="checkbox" data-k="showDefs"> Afficher l'encart en bas de la fiche</label>
+      <div id="defList"></div>
+      <button type="button" class="btn sm" id="addDefBtn">+ Ajouter une définition</button>
+      <p class="small">Astuce : fais un clic droit sur un mot de la fleur.</p>
+    </div>
   </section>
 
   <!-- ===================== ONGLET 2 : APPARENCE ===================== -->
@@ -317,6 +350,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
           <div class="rng"><input type="range" min="50" max="100" data-k="style.textMax"><output data-o="style.textMax" data-fmt="pct"></output></div>
         </div>
         <label class="check"><input type="checkbox" data-k="style.underline"> Souligner les titres des pétales</label>
+        <label class="check"><input type="checkbox" data-k="style.sameSize"> Même taille de texte dans tous les pétales</label>
       </div>
     </div>
 
@@ -355,7 +389,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="stemCard">
       <h3>Tige et feuilles</h3>
       <label class="check"><input type="checkbox" data-k="stem.on"> Afficher la tige</label>
       <div class="grid2">
@@ -420,29 +454,13 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
         <button type="button" class="btn" id="pngBtn">🖼️ Image PNG</button>
       </div>
     </div>
-    <div class="card">
-      <h3>Sauvegarde <button type="button" class="help" data-help="save">?</button></h3>
-      <div class="btns">
-        <button type="button" class="btn primary" id="saveBtn">💾 Enregistrer</button>
-        <button type="button" class="btn" id="openBtn">📂 Ouvrir</button>
-      </div>
-      <input type="file" id="fileIn" accept=".generafleur,.json,application/json" hidden>
-      <p class="small">Raccourci : Ctrl+S pour enregistrer. Ta fleur est aussi gardée automatiquement dans ce navigateur.</p>
-    </div>
-    <div class="card">
-      <h3>Recommencer</h3>
-      <div class="btns">
-        <button type="button" class="btn" id="newBtn">Nouvelle fleur vide</button>
-        <button type="button" class="btn danger" id="resetBtn">Remettre l'exemple</button>
-      </div>
-    </div>
     <p class="small">Besoin d'une ancienne fonction ? <a href="ancienne.html" target="_blank" rel="noopener">Ouvrir l'ancienne version de GénéraFleur</a>.</p>
     <p class="small">Police Marelle : © Ministère de l'Éducation nationale, licence SIL Open Font License (<a href="fonts/LICENSE-Marelle.txt" target="_blank" rel="noopener">texte de la licence</a>).</p>
   </section>
 </aside>
 
 <main class="preview" id="preview">
-  <div class="hint">Clique sur un pétale ou le cœur pour le modifier · fais-le glisser pour le déplacer · poignées : taille ▢ et rotation ◯ · flèches du clavier : petit déplacement</div>
+  <div class="hint">Clic : modifier · glisser : déplacer · Maj+clic ou glisser sur le fond : plusieurs éléments · Ctrl+A : tout · clic droit sur un mot : définition</div>
   <div id="sheetWrap"><div class="sheet" id="sheet"></div></div>
 </main>
 </div>
@@ -456,7 +474,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 5 – refonte étape E3 (glisser-déposer)";
+const APP_VERSION = "Itération 6 – étape A (belle fleur et ergonomie)";
 const STORE_KEY = "generafleur.v2";
 const PREFS_KEY = "generafleur.prefs";
 const MARGIN = 57; // 15 mm
@@ -506,6 +524,7 @@ const HILITE = "#FFF59D";
 const HELP = {
   general:`<p><b>GénéraFleur</b> fabrique des fleurs lexicales : un mot au cœur, des familles de mots dans les pétales.</p>
     <p>1. <b>Contenu</b> : écris le cœur et le texte des pétales.<br>2. <b>Apparence</b> : couleurs, police, formes, tige.<br>3. <b>Imprimer</b> : projeter, imprimer, enregistrer.</p>
+    <p>Sur la fleur : glisser = déplacer · Maj+clic ou cliquer-glisser sur le fond = sélectionner plusieurs éléments · Ctrl+A = tout sélectionner · clic droit sur un mot = définition.</p>
     <p>Raccourcis : Ctrl+Z annuler · Ctrl+Y rétablir · Ctrl+S enregistrer · Ctrl+P imprimer · Ctrl+B gras · Ctrl+I italique · Ctrl+U souligné.</p>
     <p class="small">Version : ${APP_VERSION}</p>`,
   mode:`<p><b>Simple</b> : seuls les réglages essentiels sont affichés.</p><p><b>Avancé</b> : tous les réglages (police, taille, position et rotation de chaque pétale, réglages du cœur et de la tige…).</p>`,
@@ -517,6 +536,9 @@ const HELP = {
     <p>La barre au-dessus du texte permet de mettre en <b>gras</b>, en <i>italique</i>, de souligner, de surligner ou de faire une liste.</p>
     <p>Le texte rétrécit tout seul pour tenir dans le pétale. En mode Avancé, « Réglages de ce pétale » permet tout régler à la main.</p>
     <p><b>Sur la fleur</b> : fais glisser un pétale ou le cœur pour le placer où tu veux (il peut chevaucher un autre). Le carré ▢ l'agrandit, le rond ◯ le fait pivoter (Maj = par pas de 15°). Les flèches du clavier le déplacent finement (Maj = plus vite), Échap désélectionne.</p>`,
+  defs:`<p>Fais un <b>clic droit sur un mot</b> de la fleur, puis « Ajouter une définition ».</p>
+    <p>Le mot reçoit un petit numéro ¹ ² ³, et sa définition apparaît dans l'encart <b>« En savoir plus »</b> en bas de la fiche. Les pétales restent légers et le bas de page est mieux rempli.</p>
+    <p>Tu peux aussi ajouter, modifier ou supprimer les définitions ici, ou masquer l'encart.</p>`,
   blank:`<p>Un pétale <b>sans texte</b> peut afficher des lignes d'écriture : pratique pour une fleur que les élèves complètent.</p><p>Astuce : garde le titre du pétale et efface son texte.</p>`,
   save:`<p><b>Enregistrer</b> crée un fichier <i>.generafleur</i> (sur ton ordinateur ou une clé USB). <b>Ouvrir</b> le recharge plus tard, ici ou sur un autre ordinateur.</p><p>La fleur en cours est aussi gardée automatiquement dans ce navigateur, mais elle peut être effacée si tu vides l'historique : enregistre un fichier pour ne rien perdre.</p>`
 };
@@ -551,11 +573,12 @@ function example(){
     petals:data.map((d,i)=>Object.assign(petalDefaults(), {title:d[0], html:d[1], color:c[i]})),
     style:{palette:"pastel", shape:"classic", font:"Calibri", upper:false, align:"center", lineHeight:1.25,
            flowerSize:100, spacing:100, textMax:100, border:"#ffffff", borderWidth:4,
-           shadow:true, hand:false, numbers:false, underline:true, globalX:0, globalY:0},
+           shadow:true, hand:false, numbers:false, underline:true, sameSize:false, globalX:0, globalY:0},
     stem:{on:true, color:"#6AA84F", leafColor:"#6AA84F", leafL:true, leafR:true, leafSize:100,
           width:100, height:100, curve:"wave", dx:0, dy:0, z:0},
     page:"A4L",
-    blank:{lines:true, count:4}
+    blank:{lines:true, count:4},
+    defs:[], showDefs:true
   };
 }
 
@@ -635,6 +658,7 @@ function normalize(raw){
     if(q.shape && !SHAPES[q.shape]) q.shape = "";
     return q;
   });
+  s.defs = s.defs.filter(d=>d && typeof d === "object").map(d=>({word:String(d.word || ""), def:String(d.def || "")}));
   while(s.petals.length < MIN_PETALS) s.petals.push(Object.assign(petalDefaults(), {color:pal.colors[s.petals.length % 8]}));
   return s;
 }
@@ -776,31 +800,64 @@ function fitText(box, inner, maxPx, minPx){
   if(!fits()) inner.style.overflowWrap = "anywhere";
 }
 
-/* Disposition automatique : fleur toujours centrée dans la zone libre de la page. */
-function layout(pg, headerBottom){
-  const n = state.petals.length;
-  const a = SHAPES[state.style.shape].ratio;
-  const off = (state.stem.on && n % 2 === 0) ? Math.PI / n : 0;
-  const angles = state.petals.map((_, i)=> -Math.PI/2 + off + i * 2 * Math.PI / n);
-  const cR = 0.45;                                       // rayon du cœur à 100 % (pour h = 1) ; la taille du cœur ne déplace pas les pétales
-  const cRx = state.center.shape === "oval" ? cR * 1.3 : cR;
-  const neighbour = ((1 + a) / 2) * 0.98 / (2 * Math.sin(Math.PI / n)); // pétales qui se touchent à peine
-  const R = Math.max(neighbour, cR + 0.32) * state.style.spacing / 100;
+/* Demi-étendue d'une ellipse (demi-axes ax, ay) dans la direction t. */
+function ellExtent(ax, ay, t){ return Math.hypot(ax * Math.cos(t), ay * Math.sin(t)); }
 
+const TUCK = 0.6;  // le bord intérieur des pétales passe sous le cœur jusqu'à 60 % de son rayon
+// Écart minimal entre pétales voisins (en part de leur largeur) : ils se chevauchent un peu sans cacher leur texte.
+const RING = {3:0.85, 4:0.85, 5:0.84, 6:0.82, 7:0.78, 8:0.74};
+
+/* Couronne de pétales pour une hauteur de pétale h = 1. */
+function ringGeometry(n, a, off){
+  const angles = [...Array(n)].map((_, i)=> -Math.PI/2 + off + i * 2 * Math.PI / n);
+  const er = angles.map(t=>ellExtent(a/2, 0.5, t));             // étendue vers l'extérieur
+  const et = angles.map(t=>ellExtent(a/2, 0.5, t + Math.PI/2)); // étendue sur le côté
+  const ringMin = (RING[n] || 0.8) * (et.reduce((x,y)=>x + y, 0) / n) / Math.sin(Math.PI / n);
+  const base = 0.45;
+  const R0 = er.map(e=>Math.max(TUCK * base + e, ringMin));
+  // Le cœur grandit si besoin : jamais de blanc entre le cœur et les pétales.
+  let cR = base;
+  R0.forEach((r, i)=>{ cR = Math.max(cR, (r - er[i]) / 0.85); });
+  const sp = state.style.spacing / 100;
+  const R = R0.map(r=>r * sp);
+  const cRx = state.center.shape === "oval" ? cR * 1.3 : cR;
   let x0 = -cRx, x1 = cRx, y0 = -cR, y1 = cR;
-  angles.forEach(t=>{
-    const x = R * Math.cos(t), y = R * Math.sin(t);
+  angles.forEach((t, i)=>{
+    const x = R[i] * Math.cos(t), y = R[i] * Math.sin(t);
     x0 = Math.min(x0, x - a/2); x1 = Math.max(x1, x + a/2);
     y0 = Math.min(y0, y - 0.5); y1 = Math.max(y1, y + 0.5);
   });
+  return {angles, R, cR, cRx, box:[x0, x1, y0, y1]};
+}
 
-  const top = Math.max(MARGIN, headerBottom);
-  const W = pg.w - 2 * MARGIN, H = pg.h - MARGIN - top;
-  const h = Math.min(W / (x1 - x0), H / (y1 - y0)) * state.style.flowerSize / 100;
+/* Disposition automatique : on essaie plusieurs orientations et étirements,
+   et on garde la fleur la plus grande qui tient dans la zone libre, centrée. */
+function layout(pg, top, bottomLimit){
+  const n = state.petals.length;
+  const aBase = SHAPES[state.style.shape].ratio;
+  const offs = state.stem.on ? [n % 2 === 0 ? Math.PI / n : 0] : [0, Math.PI / n];
+  const W = pg.w - 2 * MARGIN, H = bottomLimit - top;
+  const Hf = state.stem.on ? H * 0.82 : H; // place gardée en bas pour voir la tige
+  let best = null;
+  for(const off of offs) for(const s of [0.85, 1, 1.2, 1.4, 1.6]){
+    const g = ringGeometry(n, aBase * s, off);
+    const [x0, x1, y0, y1] = g.box;
+    const h = Math.min(W / (x1 - x0), Hf / (y1 - y0));
+    const score = h * h * aBase * s;
+    if(!best || score > best.score) best = {score, h, s, g};
+  }
+  const g = best.g, [x0, x1, y0, y1] = g.box;
+  const h = best.h * state.style.flowerSize / 100;
   const cx = pg.w / 2 - h * (x0 + x1) / 2 + state.style.globalX;
-  const cy = top + H / 2 - h * (y0 + y1) / 2 + state.style.globalY;
+  const cy = top + Hf / 2 - h * (y0 + y1) / 2 + state.style.globalY;
   const k = state.center.size / 100;
-  return {h, a, R:R * h, cx, cy, angles, cR:cR * h * k, cRx:cRx * h * k, cR0:cR * h, cRx0:cRx * h, bottom:pg.h - MARGIN};
+  return {
+    h, stretch:best.s, cx, cy, angles:g.angles,
+    px:g.angles.map((t, i)=>cx + g.R[i] * h * Math.cos(t)),
+    py:g.angles.map((t, i)=>cy + g.R[i] * h * Math.sin(t)),
+    cR:g.cR * h * k, cRx:g.cRx * h * k, cR0:g.cR * h, cRx0:g.cRx * h,
+    bottom:bottomLimit, flowerBottom:cy + h * y1
+  };
 }
 
 function bezier(p, t){
@@ -827,7 +884,12 @@ function renderStem(sheet, pg, L){
   path.setAttribute("stroke-width", Math.max(3, L.h * 0.075 * st.width / 100));
   path.setAttribute("fill", "none"); path.setAttribute("stroke-linecap", "round");
   svg.append(path);
-  const [lx, ly] = bezier(P, 0.72);
+  // Les feuilles se placent sur la partie visible de la tige, sous la fleur.
+  const visTop = L.flowerBottom + st.dy;
+  const targetY = ey - visTop > 40 ? visTop + (ey - visTop) * 0.45 : sy + len * 0.72;
+  let lo = 0, hi = 1;
+  for(let k = 0; k < 20; k++){ const m = (lo + hi) / 2; if(bezier(P, m)[1] < targetY) lo = m; else hi = m; }
+  const [lx, ly] = bezier(P, lo);
   const lw = L.h * 0.42 * st.leafSize / 100, lh = L.h * 0.16 * st.leafSize / 100;
   [[st.leafL, -1, 30], [st.leafR, 1, -30]].forEach(([show, side, rot])=>{
     if(!show) return;
@@ -839,6 +901,97 @@ function renderStem(sheet, pg, L){
     svg.append(leaf);
   });
   sheet.append(svg);
+}
+
+/* ---------- Zone de texte protégée de chaque pétale ----------
+   On cherche, dans le pétale, le plus grand rectangle qui n'est caché
+   ni par le cœur ni par un pétale posé par-dessus. */
+const rectCache = new Map();
+function textRects(geo, heart){
+  const r = v=>Math.round(v * 2) / 2;
+  const key = JSON.stringify([geo.map(g=>[r(g.cx), r(g.cy), r(g.w), r(g.h), +g.rot.toFixed(3), g.z]),
+                              [r(heart.cx), r(heart.cy), r(heart.rx), r(heart.ry), heart.z]]);
+  if(rectCache.has(key)) return rectCache.get(key);
+  const rects = geo.map((g, i)=>bestRect(g, i, geo, heart));
+  if(rectCache.size > 60) rectCache.clear();
+  rectCache.set(key, rects);
+  return rects;
+}
+function bestRect(g, i, geo, heart){
+  const m = 5;
+  const above = geo.filter((o, j)=>j !== i && (o.z > g.z || (o.z === g.z && j > i)));
+  const heartAbove = heart.z > g.z;
+  const cos = Math.cos(g.rot), sin = Math.sin(g.rot);
+  const ok = (lx, ly)=>{
+    if((lx / (g.w * 0.46)) ** 2 + (ly / (g.h * 0.46)) ** 2 > 1) return false;
+    const x = g.cx + lx * cos - ly * sin, y = g.cy + lx * sin + ly * cos;
+    if(heartAbove && ((x - heart.cx) / (heart.rx + m)) ** 2 + ((y - heart.cy) / (heart.ry + m)) ** 2 < 1) return false;
+    for(const o of above){
+      const dx = x - o.cx, dy = y - o.cy, c = Math.cos(o.rot), s = Math.sin(o.rot);
+      const ox = dx * c + dy * s, oy = -dx * s + dy * c;
+      if((ox / (o.w / 2 + m)) ** 2 + (oy / (o.h / 2 + m)) ** 2 < 1) return false;
+    }
+    return true;
+  };
+  const F = [-1, -1/3, 1/3, 1];
+  const rectOk = (cx, cy, hw, hh)=>{
+    for(const fx of F) if(!ok(cx + fx * hw, cy - hh) || !ok(cx + fx * hw, cy + hh)) return false;
+    for(const fy of [-1/3, 1/3]) if(!ok(cx - hw, cy + fy * hh) || !ok(cx + hw, cy + fy * hh)) return false;
+    return true;
+  };
+  let best = null;
+  for(let gx = -3; gx <= 3; gx++) for(let gy = -3; gy <= 3; gy++){
+    const cx = gx * 0.1 * g.w, cy = gy * 0.1 * g.h;
+    if(!ok(cx, cy)) continue;
+    for(const k of [0.75, 1, 1.3, 1.7]){
+      const ar = (g.w / g.h) * k;
+      let lo = 0, hi = g.w / 2;
+      for(let it = 0; it < 9; it++){ const mid = (lo + hi) / 2; if(rectOk(cx, cy, mid, mid / ar)) lo = mid; else hi = mid; }
+      const score = (4 * lo * lo / ar) * (1 - 0.25 * Math.hypot(gx, gy) / 4.25);
+      if(!best || score > best.score) best = {score, cx, cy, hw:lo, hh:lo / ar};
+    }
+  }
+  return best && best.hw > 8 ? best : {cx:0, cy:0, hw:g.w * 0.33, hh:g.h * 0.36};
+}
+
+/* ---------- Définitions : repères ¹ ² ³ et encart « En savoir plus » ---------- */
+function validDefs(){ return state.showDefs ? state.defs.filter(d=>d.word.trim() && d.def.trim()) : []; }
+function escapeRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function insertMark(container, re, num){
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  for(let n = walker.nextNode(); n; n = walker.nextNode()){
+    if(n.parentElement.closest(".dnum")) continue;
+    const m = re.exec(n.data);
+    if(!m) continue;
+    const after = n.splitText(m.index + m[0].length);
+    after.parentNode.insertBefore(el("sup", "dnum", String(num)), after);
+    return true;
+  }
+  return false;
+}
+function markDefs(containers){
+  validDefs().forEach((d, k)=>{
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(d.word.trim())}(?![\\p{L}\\p{N}])`, "iu");
+    for(const c of containers) if(insertMark(c, re, k + 1)) break;
+  });
+}
+function renderDefs(sheet, pg){
+  const list = validDefs();
+  if(!list.length) return 0;
+  const box = el("div", "sh-defs");
+  box.append(el("div", "sh-defs-title", "En savoir plus"));
+  const ul = el("div", "sh-defs-list" + (list.length > 3 ? " two" : ""));
+  list.forEach((d, k)=>{
+    const row = el("div", "sh-def");
+    row.append(el("sup", "dnum", String(k + 1)), el("b", "", d.word.trim()), document.createTextNode(" : " + d.def.trim()));
+    ul.append(row);
+  });
+  box.append(ul);
+  sheet.append(box);
+  let fs = 15;
+  box.style.fontSize = fs + "px";
+  while(box.offsetHeight > pg.h * 0.3 && fs > 8){ fs -= 0.5; box.style.fontSize = fs + "px"; }
+  return box.offsetHeight;
 }
 
 function render(){
@@ -869,32 +1022,46 @@ function render(){
     if(head.childElementCount) headerBottom = head.offsetTop + head.offsetHeight + 16;
   }
 
-  const L = layout(pg, headerBottom);
+  // Encart « En savoir plus » en bas de page
+  const defsH = renderDefs(sheet, pg);
+  const bottomLimit = defsH ? pg.h - 36 - defsH - 14 : pg.h - MARGIN;
+
+  const L = layout(pg, Math.max(MARGIN, headerBottom), bottomLimit);
   lastL = L;
   if(state.stem.on) renderStem(sheet, pg, L);
 
-  // Pétales
-  const maxFontAuto = L.h * 0.16 * state.style.textMax / 100;
-  state.petals.forEach((p, i)=>{
-    const t = L.angles[i];
+  // Géométrie réelle (disposition auto + réglages manuels)
+  const ce = state.center;
+  const geo = state.petals.map((p, i)=>{
     const shape = SHAPES[p.shape || state.style.shape];
-    const h = L.h * p.h / 100, w = L.h * shape.ratio * p.w / 100;
-    const px = L.cx + L.R * Math.cos(t) + p.dx, py = L.cy + L.R * Math.sin(t) + p.dy;
-    const rot = p.rot + (state.style.hand ? HAND_JITTER[i % HAND_JITTER.length] : 0);
+    const h = L.h * p.h / 100, w = L.h * shape.ratio * L.stretch * p.w / 100;
+    return {cx:L.px[i] + p.dx, cy:L.py[i] + p.dy, w, h, shape,
+            rot:(p.rot + jitter(i)) * Math.PI / 180, z:10 + p.z};
+  });
+  const star = ce.shape === "star" || ce.shape === "heart";
+  const heart = {cx:L.cx + ce.dx, cy:L.cy + ce.dy, rx:L.cRx * (star ? 0.85 : 1), ry:L.cR * (star ? 0.85 : 1), z:30 + ce.z};
+  const rects = textRects(geo, heart);
+
+  // Pétales
+  const pins = [];
+  state.petals.forEach((p, i)=>{
+    const g = geo[i], rc = rects[i], bw = state.style.borderWidth;
     const box = el("div", "petal");
     box.dataset.i = i;
     Object.assign(box.style, {
-      left:(px - w/2) + "px", top:(py - h/2) + "px", width:w + "px", height:h + "px",
-      zIndex:10 + p.z,
-      transform:rot ? `rotate(${rot}deg)` : "",
+      left:(g.cx - g.w/2) + "px", top:(g.cy - g.h/2) + "px", width:g.w + "px", height:g.h + "px",
+      zIndex:g.z,
+      transform:g.rot ? `rotate(${g.rot * 180 / Math.PI}deg)` : "",
       background:p.color, color:p.textColor || readable(p.color),
-      borderRadius:shape.radius, borderColor:state.style.border,
-      borderWidth:state.style.borderWidth + "px",
+      borderRadius:g.shape.radius, borderColor:state.style.border,
+      borderWidth:bw + "px",
       boxShadow:state.style.shadow ? "0 6px 16px rgba(15,23,42,.18)" : "none",
-      padding:`${h * 0.14}px ${w * 0.17}px`,
       textAlign:p.align || state.style.align,
       fontFamily:p.font ? FONTS[p.font].css : ""
     });
+    const tb = el("div", "ptext");
+    Object.assign(tb.style, {left:(g.w/2 + rc.cx - rc.hw - bw) + "px", top:(g.h/2 + rc.cy - rc.hh - bw) + "px",
+                             width:(2 * rc.hw) + "px", height:(2 * rc.hh) + "px"});
     const inner = el("div", "pin");
     const fontLh = FONTS[p.font || state.style.font].lh || 0; // interligne conseillé (ex. Marelle)
     inner.style.lineHeight = p.lineHeight || Math.max(state.style.lineHeight, fontLh);
@@ -911,24 +1078,28 @@ function render(){
     } else if(state.blank.lines){
       for(let k = 0; k < state.blank.count; k++) inner.append(el("div", "p-line"));
     }
-    box.append(inner);
-    if(state.style.numbers) box.append(el("div", "num", String(i + 1)));
+    tb.append(inner);
+    box.append(tb);
+    if(state.style.numbers){
+      const num = el("div", "num", String(i + 1));
+      const t = L.angles[i];
+      num.style.left = (g.w/2 + Math.cos(t) * g.w * 0.3 - 13 - bw) + "px";
+      num.style.top = (g.h/2 + Math.sin(t) * g.h * 0.3 - 13 - bw) + "px";
+      box.append(num);
+    }
     sheet.append(box);
-    if(p.textSize) inner.style.fontSize = p.textSize + "px";
-    else fitText(box, inner, maxFontAuto, 8);
+    pins.push({p, tb, inner});
   });
 
   // Cœur
-  const ce = state.center;
   const c = el("div", "center");
   const cw = L.cRx * 2, ch = L.cR * 2;
-  const ccx = L.cx + ce.dx, ccy = L.cy + ce.dy;
   Object.assign(c.style, {
-    left:(ccx - cw/2) + "px", top:(ccy - ch/2) + "px", width:cw + "px", height:ch + "px",
-    zIndex:30 + ce.z, color:readable(ce.color),
+    left:(heart.cx - cw/2) + "px", top:(heart.cy - ch/2) + "px", width:cw + "px", height:ch + "px",
+    zIndex:heart.z, color:readable(ce.color),
     fontFamily:ce.font ? FONTS[ce.font].css : ""
   });
-  if(ce.shape === "circle" || ce.shape === "oval"){
+  if(!star){
     Object.assign(c.style, {
       background:ce.color, borderRadius:"50%", borderStyle:"solid",
       borderColor:state.style.border, borderWidth:state.style.borderWidth + "px",
@@ -953,39 +1124,76 @@ function render(){
   if(cLh) ct.style.lineHeight = Math.max(1.1, cLh * 0.8);
   c.append(ct);
   sheet.append(c);
+
+  // Repères des définitions, puis ajustement des tailles de texte
+  markDefs([ct, ...pins.map(x=>x.inner)]);
   if(ce.textSize) ct.style.fontSize = ce.textSize + "px";
   else fitText(c, ct, L.cR * 0.42, 8);
+  const maxFontAuto = L.h * 0.16 * state.style.textMax / 100;
+  const autoPins = [];
+  pins.forEach(({p, tb, inner})=>{
+    if(p.textSize) inner.style.fontSize = p.textSize + "px";
+    else { fitText(tb, inner, maxFontAuto, 8); autoPins.push(inner); }
+  });
+  if(state.style.sameSize && autoPins.length > 1){
+    const m = Math.min(...autoPins.map(x=>parseFloat(x.style.fontSize)));
+    autoPins.forEach(x=>x.style.fontSize = m + "px");
+  }
 
   drawSelection();
   fitPreview();
 }
 
 /* =========================================================
-   SÉLECTION, GLISSER-DÉPOSER, POIGNÉES
+   SÉLECTION (simple, multiple, lasso), GLISSER-DÉPOSER, POIGNÉES
    ========================================================= */
 let lastL = null;
-let sel = null;   // {kind:"petal", i} ou {kind:"center"}
+let sels = [];    // éléments sélectionnés : "p0"…"p7" (pétales), "c" (cœur), "s" (tige)
 let drag = null;
 
-function selElement(){
-  if(!sel) return null;
-  return sel.kind === "petal" ? $("sheet").querySelector(`.petal[data-i="${sel.i}"]`) : $("sheet").querySelector(".center");
+function keyObj(k){ return k === "c" ? state.center : k === "s" ? state.stem : state.petals[Number(k.slice(1))]; }
+function keyEl(k){
+  const sh = $("sheet");
+  return k === "c" ? sh.querySelector(".center") : k === "s" ? sh.querySelector("svg.stem") : sh.querySelector(`.petal[data-i="${k.slice(1)}"]`);
+}
+function keyFromTarget(t){
+  const p = t.closest(".petal"); if(p) return "p" + p.dataset.i;
+  if(t.closest(".center")) return "c";
+  if(t.closest("svg.stem")) return "s";
+  return null;
+}
+function allKeys(){ return [...state.petals.map((_, i)=>"p" + i), "c", ...(state.stem.on ? ["s"] : [])]; }
+function jitter(i){ return state.style.hand ? HAND_JITTER[i % HAND_JITTER.length] : 0; }
+function keyCenter(k){
+  const t = keyEl(k);
+  if(k === "s"){ const b = t.getBBox(); return {x:b.x + b.width/2, y:b.y + b.height/2}; }
+  return {x:parseFloat(t.style.left) + parseFloat(t.style.width)/2, y:parseFloat(t.style.top) + parseFloat(t.style.height)/2};
+}
+function frameFor(k){
+  const t = keyEl(k), f = el("div", "selframe");
+  f.dataset.key = k;
+  if(k === "s"){
+    const b = t.getBBox();
+    Object.assign(f.style, {left:(b.x - 6) + "px", top:(b.y - 6) + "px", width:(b.width + 12) + "px", height:(b.height + 12) + "px", transform:t.style.transform || ""});
+  } else ["left","top","width","height","transform"].forEach(p=>f.style[p] = t.style[p]);
+  return f;
 }
 function drawSelection(){
-  const old = $("sheet").querySelector(".selframe");
-  if(old) old.remove();
-  if(sel && sel.kind === "petal" && !state.petals[sel.i]) sel = null;
-  const target = selElement();
-  if(!target) return;
-  const f = el("div", "selframe");
-  ["left","top","width","height","transform"].forEach(k=>f.style[k] = target.style[k]);
-  const size = el("div", "hd hd-size"); size.dataset.op = "size"; size.title = "Agrandir / rétrécir";
-  f.append(size);
-  if(sel.kind === "petal"){
-    const rot = el("div", "hd hd-rot"); rot.dataset.op = "rot"; rot.title = "Faire pivoter (Maj : par pas de 15°)";
-    f.append(rot);
-  }
-  $("sheet").append(f);
+  const sh = $("sheet");
+  sh.querySelectorAll(".selframe").forEach(f=>f.remove());
+  sels = sels.filter(k=>keyObj(k) && keyEl(k));
+  sels.forEach(k=>{
+    const f = frameFor(k);
+    if(sels.length === 1 && k !== "s"){
+      const size = el("div", "hd hd-size"); size.dataset.op = "size"; size.title = "Agrandir / rétrécir";
+      f.append(size);
+      if(k[0] === "p"){
+        const rot = el("div", "hd hd-rot"); rot.dataset.op = "rot"; rot.title = "Faire pivoter (Maj : par pas de 15°)";
+        f.append(rot);
+      }
+    }
+    sh.append(f);
+  });
 }
 function toSheet(e){
   const sheet = $("sheet");
@@ -993,30 +1201,37 @@ function toSheet(e){
   const k = r.width / sheet.offsetWidth;
   return {x:(e.clientX - r.left) / k, y:(e.clientY - r.top) / k};
 }
-function selObject(){ return sel.kind === "petal" ? state.petals[sel.i] : state.center; }
-function jitter(i){ return state.style.hand ? HAND_JITTER[i % HAND_JITTER.length] : 0; }
+function capture(e){ try { $("sheet").setPointerCapture(e.pointerId); } catch(err){} e.preventDefault(); }
 
 function onSheetDown(e){
   if(e.button !== 0) return;
+  closeMenu();
   const pt = toSheet(e);
   const hd = e.target.closest(".hd");
-  let target;
-  if(hd && sel){
-    target = selElement();
-  } else {
-    const pe = e.target.closest(".petal"), ce = e.target.closest(".center");
-    if(!pe && !ce){ if(sel){ sel = null; drawSelection(); } return; }
-    sel = pe ? {kind:"petal", i:Number(pe.dataset.i)} : {kind:"center"};
-    target = pe || ce;
-    drawSelection();
+  if(hd && sels.length === 1){
+    const k = sels[0], t = keyEl(k);
+    const left = parseFloat(t.style.left), top = parseFloat(t.style.top), w = parseFloat(t.style.width), h = parseFloat(t.style.height);
+    drag = {op:hd.dataset.op, k, target:t, obj:keyObj(k), start:pt, moved:false, cx:left + w/2, cy:top + h/2};
+    capture(e); return;
   }
-  const obj = selObject();
-  const left = parseFloat(target.style.left), top = parseFloat(target.style.top);
-  const w = parseFloat(target.style.width), h = parseFloat(target.style.height);
-  drag = {op:hd ? hd.dataset.op : "move", target, obj, start:pt, moved:false,
-          left, top, w, h, cx:left + w/2, cy:top + h/2, dx0:obj.dx, dy0:obj.dy};
-  e.preventDefault();
-  try { $("sheet").setPointerCapture(e.pointerId); } catch(err){}
+  if(e.target.closest(".sh-defs")){ e.preventDefault(); openCard("defsCard", "contenu"); return; }
+  if(e.target.closest(".sh-title,.sh-sub,.sh-fields")){ e.preventDefault(); openCard("titleCard", "contenu", '[data-k="title"]'); return; }
+  const k = keyFromTarget(e.target);
+  if(!k){
+    drag = {op:"lasso", start:pt, base:e.shiftKey ? [...sels] : [], moved:false, box:null};
+    if(!e.shiftKey && sels.length){ sels = []; drawSelection(); }
+    capture(e); return;
+  }
+  if(e.shiftKey){
+    sels = sels.includes(k) ? sels.filter(x=>x !== k) : [...sels, k];
+    drawSelection(); e.preventDefault(); return;
+  }
+  if(!sels.includes(k)){ sels = [k]; drawSelection(); }
+  drag = {op:"move", k, start:pt, moved:false, items:sels.map(key=>{
+    const t = keyEl(key), o = keyObj(key);
+    return {key, t, o, dx0:o.dx, dy0:o.dy, left:parseFloat(t.style.left) || 0, top:parseFloat(t.style.top) || 0};
+  })};
+  capture(e);
 }
 function onSheetMove(e){
   if(!drag) return;
@@ -1024,24 +1239,44 @@ function onSheetMove(e){
   const ddx = pt.x - drag.start.x, ddy = pt.y - drag.start.y;
   if(!drag.moved && Math.hypot(ddx, ddy) < 4) return;
   drag.moved = true;
-  $("sheet").classList.add("dragging");
-  const t = drag.target, frame = $("sheet").querySelector(".selframe");
-  const pg = PAGES[state.page];
+  const sheet = $("sheet");
+  sheet.classList.add("dragging");
+  if(drag.op === "lasso"){
+    if(!drag.box){ drag.box = el("div", "lasso"); sheet.append(drag.box); }
+    const x0 = Math.min(pt.x, drag.start.x), y0 = Math.min(pt.y, drag.start.y);
+    const x1 = Math.max(pt.x, drag.start.x), y1 = Math.max(pt.y, drag.start.y);
+    Object.assign(drag.box.style, {left:x0 + "px", top:y0 + "px", width:(x1 - x0) + "px", height:(y1 - y0) + "px"});
+    const inside = allKeys().filter(k=>{ const c = keyCenter(k); return c.x >= x0 && c.x <= x1 && c.y >= y0 && c.y <= y1; });
+    sels = [...new Set([...drag.base, ...inside])];
+    drawSelection();
+    return;
+  }
   if(drag.op === "move"){
-    // On garde au moins le centre de l'élément sur la page.
-    const nx = clamp(drag.cx + ddx, 0, pg.w) - drag.cx, ny = clamp(drag.cy + ddy, 0, pg.h) - drag.cy;
-    drag.obj.dx = Math.round(drag.dx0 + nx);
-    drag.obj.dy = Math.round(drag.dy0 + ny);
-    t.style.left = (drag.left + nx) + "px";
-    t.style.top = (drag.top + ny) + "px";
-  } else if(drag.op === "size"){
-    const rot = sel.kind === "petal" ? (drag.obj.rot + jitter(sel.i)) * Math.PI / 180 : 0;
+    drag.items.forEach(it=>{
+      it.o.dx = Math.round(it.dx0 + ddx);
+      it.o.dy = Math.round(it.dy0 + ddy);
+      const f = sheet.querySelector(`.selframe[data-key="${it.key}"]`);
+      if(it.key === "s"){
+        it.t.style.transform = `translate(${ddx}px,${ddy}px)`;
+        if(f) f.style.transform = it.t.style.transform;
+      } else {
+        it.t.style.left = (it.left + ddx) + "px";
+        it.t.style.top = (it.top + ddy) + "px";
+        if(f){ f.style.left = it.t.style.left; f.style.top = it.t.style.top; }
+      }
+    });
+    return;
+  }
+  const t = drag.target, frame = sheet.querySelector(".selframe");
+  const isPetal = drag.k[0] === "p", i = isPetal ? Number(drag.k.slice(1)) : -1;
+  if(drag.op === "size"){
+    const rot = isPetal ? (drag.obj.rot + jitter(i)) * Math.PI / 180 : 0;
     const vx = pt.x - drag.cx, vy = pt.y - drag.cy;
     const lx = Math.abs(vx * Math.cos(rot) + vy * Math.sin(rot));
     const ly = Math.abs(-vx * Math.sin(rot) + vy * Math.cos(rot));
     let nw, nh;
-    if(sel.kind === "petal"){
-      const baseH = lastL.h, baseW = lastL.h * SHAPES[drag.obj.shape || state.style.shape].ratio;
+    if(isPetal){
+      const baseH = lastL.h, baseW = lastL.h * SHAPES[drag.obj.shape || state.style.shape].ratio * lastL.stretch;
       drag.obj.w = clamp(Math.round(2 * lx / baseW * 100), 30, 300);
       drag.obj.h = clamp(Math.round(2 * ly / baseH * 100), 30, 300);
       nw = baseW * drag.obj.w / 100; nh = baseH * drag.obj.h / 100;
@@ -1056,7 +1291,7 @@ function onSheetMove(e){
     if(e.shiftKey) ang = Math.round(ang / 15) * 15;
     else { const r90 = Math.round(ang / 90) * 90; if(Math.abs(ang - r90) < 4) ang = r90; }
     ang = ((ang + 540) % 360) - 180;
-    drag.obj.rot = Math.round(ang - jitter(sel.i));
+    drag.obj.rot = Math.round(ang - jitter(i));
     t.style.transform = `rotate(${ang}deg)`;
   }
   if(frame) ["left","top","width","height","transform"].forEach(k=>frame.style[k] = t.style[k]);
@@ -1065,24 +1300,90 @@ function onSheetUp(){
   if(!drag) return;
   const d = drag; drag = null;
   $("sheet").classList.remove("dragging");
-  if(d.moved){
-    changed(true);
-  } else if(d.op === "move"){
-    if(sel.kind === "petal") focusPetal(sel.i);
-    else { showTab("contenu"); $("centerText").focus({preventScroll:true}); }
-  }
+  if(d.op === "lasso"){ if(d.box) d.box.remove(); return; }
+  if(d.moved){ changed(true); return; }
+  if(d.op === "move"){ sels = [d.k]; drawSelection(); openSettings(d.k); }
+}
+function openSettings(k){
+  if(k[0] === "p") focusPetal(Number(k.slice(1)));
+  else if(k === "c") openCard("centerCard", "contenu", "#centerText");
+  else openCard("stemCard", "apparence");
+}
+/* Ouvre une rubrique du panneau (onglet + défilement + surbrillance). */
+function openCard(id, tab, focusSel){
+  showTab(tab);
+  const card = $(id);
+  if(!card) return;
+  if(prefs.mode === "advanced") card.querySelectorAll("details.more").forEach(d=>d.open = true);
+  card.scrollIntoView({behavior:"smooth", block:"center"});
+  card.classList.add("flash"); setTimeout(()=>card.classList.remove("flash"), 1200);
+  if(focusSel){ const f = card.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
 }
 function nudge(e){
-  if(!sel || e.ctrlKey || e.metaKey || e.altKey) return false;
+  if(!sels.length || e.ctrlKey || e.metaKey || e.altKey) return false;
   const t = e.target;
   if(t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return false;
-  if(e.key === "Escape"){ sel = null; drawSelection(); return true; }
+  if(e.key === "Escape"){ sels = []; drawSelection(); return true; }
   const step = e.shiftKey ? 10 : 1;
   const mv = {ArrowLeft:[-step,0], ArrowRight:[step,0], ArrowUp:[0,-step], ArrowDown:[0,step]}[e.key];
   if(!mv) return false;
-  const o = selObject(); o.dx += mv[0]; o.dy += mv[1];
+  sels.forEach(k=>{ const o = keyObj(k); o.dx += mv[0]; o.dy += mv[1]; });
   changed(true);
   return true;
+}
+
+/* ---------- Clic droit sur un mot : définition ---------- */
+let menuEl = null;
+function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl = null; } }
+function wordAtPoint(container, x, y){
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  const re = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
+  for(let n = walker.nextNode(); n; n = walker.nextNode()){
+    if(n.parentElement.closest(".dnum")) continue;
+    for(const m of n.data.matchAll(re)){
+      const r = document.createRange();
+      r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+      for(const b of r.getClientRects()){
+        if(x >= b.left - 1 && x <= b.right + 1 && y >= b.top - 1 && y <= b.bottom + 1) return m[0].replace(/['’-]+$/, "");
+      }
+    }
+  }
+  return "";
+}
+function findDef(w){ return state.defs.findIndex(d=>d.word.trim().toLowerCase() === w.trim().toLowerCase()); }
+function onContextMenu(e){
+  const c = e.target.closest(".pin,.ctext,.sh-title,.sh-sub");
+  if(!c) return;
+  const w = wordAtPoint(c, e.clientX, e.clientY);
+  if(!w) return;
+  e.preventDefault();
+  closeMenu();
+  const idx = findDef(w);
+  menuEl = el("div", "ctxmenu");
+  const item = (label, fn)=>{ const b = el("button", "", label); b.type = "button"; b.onclick = ()=>{ closeMenu(); fn(); }; menuEl.append(b); };
+  if(idx < 0) item(`📖 Ajouter une définition à « ${w} »`, ()=>editDef(-1, w));
+  else {
+    item(`✏️ Modifier la définition de « ${state.defs[idx].word.trim()} »`, ()=>editDef(idx));
+    item("🗑 Supprimer cette définition", ()=>{ state.defs.splice(idx, 1); changed(true); });
+  }
+  document.body.append(menuEl);
+  menuEl.style.left = Math.min(e.clientX, innerWidth - menuEl.offsetWidth - 8) + "px";
+  menuEl.style.top = Math.min(e.clientY, innerHeight - menuEl.offsetHeight - 8) + "px";
+}
+async function editDef(idx, word){
+  const d = idx >= 0 ? state.defs[idx] : {word, def:""};
+  const p = modal(`Définition de « ${escapeHtml(d.word.trim())} »`,
+    `<p class="small" style="margin-top:0">Elle apparaîtra dans l'encart « En savoir plus », en bas de la fiche, avec un petit numéro à côté du mot.</p>
+     <textarea id="defInput" rows="4" style="width:100%"></textarea>`,
+    [{label:"Enregistrer", value:"ok", primary:true}, {label:"Annuler", value:null}]);
+  const ta = $("defInput");
+  ta.value = d.def; ta.focus();
+  if(await p !== "ok") return;
+  const text = ta.value.trim();
+  if(idx >= 0) state.defs[idx].def = text;
+  else state.defs.push({word:d.word, def:text});
+  state.showDefs = true;
+  syncControls(); changed(true);
 }
 
 function fitPreview(){
@@ -1284,7 +1585,32 @@ function buildPetalCards(){
     card.append(head, f1, f2, det);
     host.append(card);
   });
+  buildDefs();
   syncControls();
+}
+
+function buildDefs(){
+  const host = $("defList");
+  host.innerHTML = "";
+  let n = 0;
+  state.defs.forEach((d, k)=>{
+    const valid = d.word.trim() && d.def.trim();
+    const row = el("div", "pcard");
+    row.style.borderLeftColor = "#b42318";
+    const head = el("div", "phead");
+    head.append(el("strong", "", valid ? "Définition " + (++n) : "Définition (incomplète)"));
+    const del = el("button", "ibtn", "🗑"); del.type = "button"; del.title = "Supprimer cette définition";
+    del.onclick = ()=>{ state.defs.splice(k, 1); changed(true); };
+    head.append(del);
+    const w = el("input"); w.type = "text"; w.value = d.word; w.placeholder = "Mot (tel qu'il est écrit dans la fleur)";
+    w.oninput = ()=>{ d.word = w.value; changed(); };
+    const t = el("textarea"); t.value = d.def; t.placeholder = "Définition"; t.rows = 2; t.style.minHeight = "54px";
+    t.oninput = ()=>{ d.def = t.value; changed(); };
+    const f1 = el("div", "field"); f1.append(w);
+    const f2 = el("div", "field"); f2.append(t);
+    row.append(head, f1, f2);
+    host.append(row);
+  });
 }
 
 function movePetal(i, d){
@@ -1420,7 +1746,7 @@ function importOld(d){
     blank:{lines:!!(d.blank && d.blank.enabled), count:clamp(num(d.blank && d.blank.count, 4), 1, 8)}
   };
   state = normalize(s);
-  sel = null;
+  sels = [];
   render(); // calcule la disposition automatique, pour y recaler les anciennes positions
 
   // Anciennes positions absolues (centre de chaque élément, en px de la feuille, même taille de page).
@@ -1431,12 +1757,11 @@ function importOld(d){
   state.petals.forEach((p, i)=>{
     const op = d.petals[i];
     const sh = SHAPES[p.shape || state.style.shape];
-    p.w = clamp(Math.round(num(op.w, 210) * k / (L.h * sh.ratio) * 100), 30, 300);
+    p.w = clamp(Math.round(num(op.w, 210) * k / (L.h * sh.ratio * L.stretch) * 100), 30, 300);
     p.h = clamp(Math.round(num(op.h, 155) * k / L.h * 100), 30, 300);
     if(free){
-      const t = L.angles[i];
-      p.dx = Math.round(ox + num(op.freeX, 0) * k - (L.cx + L.R * Math.cos(t)));
-      p.dy = Math.round(oy + num(op.freeY, 0) * k - (L.cy + L.R * Math.sin(t)));
+      p.dx = Math.round(ox + num(op.freeX, 0) * k - L.px[i]);
+      p.dy = Math.round(oy + num(op.freeY, 0) * k - L.py[i]);
     }
   });
   state.center.size = clamp(Math.round(num(ce.size, 190) * k / (2 * L.cR0) * 100), 30, 300);
@@ -1460,7 +1785,7 @@ function importOld(d){
 function cloneSheet(){
   const c = $("sheet").cloneNode(true);
   c.removeAttribute("id");
-  c.querySelectorAll(".selframe").forEach(f=>f.remove());
+  c.querySelectorAll(".selframe,.lasso").forEach(f=>f.remove());
   c.style.transform = "none";
   c.style.position = "relative";
   return c;
@@ -1599,6 +1924,13 @@ function bind(){
   $("sheet").addEventListener("pointerup", onSheetUp);
   $("sheet").addEventListener("pointercancel", onSheetUp);
   document.addEventListener("keydown", e=>{ if(nudge(e)) e.preventDefault(); });
+  $("sheet").addEventListener("contextmenu", onContextMenu);
+  document.addEventListener("pointerdown", e=>{ if(menuEl && !menuEl.contains(e.target)) closeMenu(); });
+  document.addEventListener("keydown", e=>{ if(e.key === "Escape") closeMenu(); });
+  $("addDefBtn").onclick = async ()=>{
+    state.defs.push({word:"", def:""}); state.showDefs = true; syncControls(); changed(true);
+    const last = $("defList").lastElementChild; if(last) last.querySelector("input").focus();
+  };
 
   // Raccourcis clavier
   document.addEventListener("keydown", e=>{
@@ -1607,6 +1939,7 @@ function bind(){
     const t = e.target;
     const typing = t.isContentEditable || (/^(INPUT|TEXTAREA)$/.test(t.tagName) && t.type !== "checkbox" && t.type !== "range");
     if(k === "s"){ e.preventDefault(); saveFile(); }
+    else if(k === "a" && !typing){ e.preventDefault(); sels = allKeys(); drawSelection(); }
     else if(k === "p"){ e.preventDefault(); printSheet(); }
     else if(!typing && k === "z" && !e.shiftKey){ e.preventDefault(); undo(); }
     else if(!typing && (k === "y" || (k === "z" && e.shiftKey))){ e.preventDefault(); redo(); }

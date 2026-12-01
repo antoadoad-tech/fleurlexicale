@@ -40,7 +40,7 @@ Décidé le 29/11/2026. Chaque itération : test en ligne → validation → sui
 ## État au 01/12/2026 (fin de la 1re conversation Claude Code) — à lire pour reprendre
 - **Fait et en ligne** : refonte (itérations 3 et 5), étape A (itération 6), étape A bis (itération 7, version affichée « Itération 7 – étape A bis »). Les itérations 2 et 4 viennent d'autres sessions (GoatCounter, icône d'onglet, signature-lien vers la vitrine) : toujours garder leurs blocs tels quels.
 - **Étape B + correctifs A bis : faits (itération 8)**, testés OK.
-- **Étape C + cartes de vocabulaire + tri en projection : faits (itération 9)**, en attente des tests en ligne.
-- **Prochaine étape** : retours des tests de l'itération 9, puis étape D (bibliothèque + modèles + jeux de l'appli « Mes-dict-es-projeter » + partage + hors ligne).
+- **Étape C + cartes de vocabulaire + tri en projection : faits (itération 9)** ; améliorations après tests : itération 10, en attente des tests en ligne.
+- **Prochaine étape** : retours des tests de l'itération 10, puis étape D (bibliothèque + modèles + jeux de l'appli « Mes-dict-es-projeter » + partage + hors ligne).
 - Idées en réserve : plus de place aux pétales très remplis ; même taille de texte (option déjà là).
 - Méthode : demander le feu vert 🟢 avant toute mise en ligne de `index.html` ; les notes peuvent être poussées sans feu vert ; vérifier `main` avant de pousser (d'autres sessions y écrivent).

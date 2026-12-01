@@ -79,7 +79,7 @@
 - Modèle fourni (zip « cartes et étiquettes », fleur Automne) : cartes = les 18 mots **surlignés** ; 9 cartes par A4 paysage (3×3), mot en gras en haut + photo ; versions avec déterminant / sans déterminant (ordre alphabétique) / images seules ; 2× et 4× exemplaires.
 - Réponses finales cartes (01/12/2026) : 1b (cartes = tous les mots, à décocher ; l'outil Surligner reste), 2a (texte modifiable carte par carte + ordre fleur / alphabétique / mélangé), 3c (familles de couleurs + couleur libre par carte), 4a (familles vides au départ), 5a (petites 20 / moyennes 12 / grandes 9 par feuille + nombre d'exemplaires), 6a (image reprise de la fleur, mais modifiable sur la carte sans toucher la fleur), 7a+b (tri en pétales ou en colonnes = familles, au choix), 8a (cartes blanches pendant le tri, couleurs révélées par « Vérifier »), 9a (onglet ④ Cartes). Feu vert donné → itération 9.
 
-## Retours des tests de l'itération 9 (02/12/2026) — à corriger AVANT l'étape D
+## Retours des tests de l'itération 9 (02/12/2026) → ✅ corrigés (itération 10 ; réponses 1a, 2c, 3a, 4a, 5a, 6a, 7a, 8a)
 - Test 3 : cacher un mot est très compliqué → montrer la **zone cliquable du mot au survol** (ne plus cliquer « au pif ») ; le concept cacher / montrer est difficile à comprendre.
 - **Zoomer sur la fleur** sans zoomer toute la page du navigateur.
 - Tri en projection : une carte posée cache le pétale → **zones de la couleur pâle du pétale étendues jusqu'au bord de l'écran**, qui s'éclairent au survol ; **cartes plus petites**.

@@ -74,3 +74,9 @@ html2canvas 1.4.1 (capture PNG/PDF), jsPDF 2.5.1 (PDF), Google Fonts Andika, Ope
 - 2 par page : `sheetVariants()` + `withStudent(v, fn)` (rend la fleur en version complète/élève le temps d'une copie ou d'une capture, sync ou async).
 - Projection : `revealMode`, `shownPetals`, `shownWords` (locaux à la fenêtre, conservés lors des mises à jour `storage`) ; clic sur `.gap` ou sur un pétale. Tri : `?projection=1&tri=1` → `startSort()` / `buildSort()` / `placeSortCards()` (taille des cartes calculée pour tenir dans le bac, police réduite jusqu'à tenir) / `sortDown()` (glisser, cible via `elementsFromPoint` : `.petal` ou `.scol`) / `checkSort()`. Pas de mise à jour en direct dans la fenêtre de tri.
 - Numéros : pastille centrée sur le contour (`rad(t) + bw/2`), contre-rotation ; plus aucun effet sur le texte.
+
+## Itération 10
+- Onglet `trous` (③). `hideMode` (fenêtre principale) : `render()` passe à `applyGaps(body, p.hide, mode, i, pick)` la liste des expressions (`parseItems`) → `span.itm` (cliquable, `isHidden` barré) ; `onSheetDown` ne fait que cacher/réafficher (`hideWord` / `unhideWord`) tant que `hideMode` est actif. `buildChips()` (étiquettes). `printVersion(perPage, student)`.
+- `flashWord()` : cadre `.wordflash` sur le mot du clic droit (retiré par `closeMenu`).
+- Zoom : variable `zoom` (0,5–4), `setZoom(z, e)` garde le point sous la souris ; `#sheetWrap{margin:auto}` dans `.preview` (flex sans centrage) pour pouvoir défiler.
+- Tri : `sortMode` `"petals" | "columns" | "pcols"` (aussi `state.cards.sortMode`). `drawSectors()` dessine dans `#sortSectors` une part par pétale (bissectrices entre les angles des pétales autour du cœur, rayon = 2 × diagonale) ; `targetAt(x, y)` = part (angle) ou `.scol` (`data-target`). Bac à droite (`--tray: 24vw`), sous `#projBar`. `pale(hex, k)` éclaircit une couleur. `famsFromPetals()`.

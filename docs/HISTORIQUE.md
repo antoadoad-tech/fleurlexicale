@@ -85,3 +85,13 @@
   - Onglet ④ Cartes : une carte par mot ou expression de la fleur (séparateurs « - », « / », virgule, retour à la ligne), à cocher/décocher (bouton « Surlignées » pour ne garder que les mots surlignés), texte et image modifiables sans toucher la fleur (image de la fleur reprise par défaut), familles de couleurs libres + couleur par carte, contenu mot + image / mot / image, 3 tailles (9, 12, 20 par feuille A4 paysage, bord à bord), ordre fleur / alphabétique / mélangé, 1 à 6 exemplaires du jeu, impression et PDF, aperçu à droite.
   - Tri en projection (nouvelle fenêtre) : cartes blanches mélangées en bas, à glisser (souris ou doigt) dans les pétales (titres seuls) ou dans des colonnes (familles) ; « ✔ Vérifier » (couleurs révélées, cadre vert/rouge, score), « 🔀 Recommencer », bascule pétales/colonnes.
   - Bogue évité : la fleur reste mesurable quand l'onglet ④ est ouvert (impression correcte depuis cet onglet).
+
+## Itération 10 — améliorations après les tests de l'itération 9 — 02/12/2026
+- Demande : cacher des mots trop compliqué (zone du mot invisible, concept incompris, niveaux et banque introuvables) ; zoomer sur la fleur sans zoomer la page ; dans le tri, une carte posée cache le pétale → zones de couleur pâle jusqu'au bord, qui s'éclairent, cartes plus petites ; bouton « à partir des noms des pétales » (tri en colonnes + familles). Réponses : 1a, 2c, 3a, 4a, 5a, 6a, 7a, 8a.
+- Fait :
+  - Nouvel onglet **③ À compléter** en 4 étapes numérotées (choisir les mots / niveau avec aperçu / banque de mots / voir et imprimer). Les onglets deviennent ① Contenu ② Apparence ③ À compléter ④ Imprimer ⑤ Cartes.
+  - Bouton « 🙈 Choisir les mots à cacher » : chaque mot ou expression s'encadre au survol, un clic le cache (barré en rouge), un second le réaffiche ; bandeau rouge « Terminé » ; Échap pour sortir. Étiquettes cliquables par pétale dans l'onglet. Choisir un niveau affiche la version élève.
+  - Clic droit sur un mot : le mot visé est encadré.
+  - Zoom de la fleur seule : boutons − / % / + en bas à droite, Ctrl + molette (zoom autour de la souris), défilement quand on est zoomé.
+  - Tri : bac de cartes en colonne à droite (sous les boutons), curseur « Cartes » (taille), petite fleur au centre entourée de zones de la couleur pâle de chaque pétale jusqu'au bord de l'écran ; la zone sous la carte s'éclaire pendant le glisser ; menu Pétales / Colonnes = familles / Colonnes = pétales ; score dans la barre (plus de chevauchement avec le titre).
+  - Onglet ⑤ → Familles : « 🌼 Créer à partir des noms des pétales » (une famille par pétale, couleur pâle, cartes rangées).

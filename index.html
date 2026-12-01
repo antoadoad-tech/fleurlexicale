@@ -62,14 +62,36 @@ body.simple .adv{display:none!important}
 /* ============ STRUCTURE ============ */
 .app{display:grid;grid-template-columns:420px minmax(0,1fr);height:calc(100vh - 56px)}
 .panel{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--border)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border)}
+.tabs{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;border-bottom:1px solid var(--border)}
 .tab{border:0;border-bottom:3px solid transparent;background:none;padding:12px 4px;font-weight:700;font-size:14px;color:var(--muted)}
 .tab.on{color:var(--accent);border-bottom-color:var(--accent)}
 .pane{display:none;flex:1;overflow:auto;padding:14px 16px 70px}
 .pane.on{display:block}
-.preview{position:relative;overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px}
+.preview{position:relative;overflow:auto;display:flex;padding:24px}
 .hint{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted)}
-#sheetWrap{position:relative;flex:none;box-shadow:0 6px 26px rgba(15,23,42,.18)}
+#sheetWrap{position:relative;flex:none;margin:auto;box-shadow:0 6px 26px rgba(15,23,42,.18)}
+#zoomBar{position:fixed;right:18px;bottom:30px;display:flex;gap:4px;z-index:60}
+#zoomBar .ibtn{min-width:38px;height:36px;font-size:15px;font-weight:800;box-shadow:var(--shadow)}
+#zoomReset{font-size:12px!important;min-width:58px!important}
+body.cardsmode #zoomBar,body.projmode #zoomBar{display:none}
+#hideBanner{display:none;position:fixed;top:62px;left:calc(210px + 50vw);transform:translateX(-50%);z-index:60;background:#b42318;color:#fff;font-weight:700;padding:8px 12px;border-radius:10px;box-shadow:var(--shadow);gap:10px;align-items:center}
+body.hidemode #hideBanner{display:flex}
+body.hidemode .hint{visibility:hidden}
+.sheet.hidemode .itm,.sheet.hidemode .gap{pointer-events:auto;cursor:pointer;border-radius:4px}
+.sheet.hidemode .itm:hover,.sheet.hidemode .gap:hover{outline:2.5px solid #3557c5;background:rgba(53,87,197,.15)}
+.sheet.hidemode .itm.isHidden{text-decoration:line-through 2.5px #b42318;color:#b42318}
+.sheet.hidemode path.hit{cursor:default}
+.wordflash{position:absolute;z-index:700;pointer-events:none;outline:2.5px solid #3557c5;background:rgba(53,87,197,.15);border-radius:4px}
+.stepn{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-text);align-items:center;justify-content:center;font-size:13px;flex:none}
+.levels{display:grid;gap:6px}
+.lvl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;border:2px solid var(--border);border-radius:10px;background:var(--panel);padding:8px 10px}
+.lvl span{grid-column:1;font-size:12px;color:var(--muted)}
+.lvl i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-family:Arial,sans-serif;font-size:15px;letter-spacing:.05em}
+.lvl.on{border-color:var(--accent);background:var(--accent-soft)}
+.chips-p{margin:6px 0 2px;font-size:12px;font-weight:700;color:var(--muted)}
+.chip{display:inline-block;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:3px 10px;margin:2px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:#fde2e1;border-color:#b42318;color:#b42318;text-decoration:line-through}
 #sheetWrap .sheet{position:absolute;left:0;top:0;transform-origin:0 0}
 
 /* ============ PANNEAU : BLOCS ET CHAMPS ============ */
@@ -208,7 +230,7 @@ body.projmode.revealing #sheet{pointer-events:auto}
 #cardsView{display:none;position:absolute;inset:0;overflow:auto;padding:24px;flex-direction:column;align-items:center;gap:18px}
 body.cardsmode #cardsView{display:flex}
 body.cardsmode .hint{display:none}
-body.cardsmode #sheetWrap{visibility:hidden;position:absolute;left:-30000px;top:0} /* reste mesurable (impression de la fleur depuis l'onglet ④) */
+body.cardsmode #sheetWrap{visibility:hidden;position:absolute;left:-30000px;top:0} /* reste mesurable (impression de la fleur depuis l'onglet ⑤) */
 .cpage{position:relative;background:#fff;color:#1f2937;flex:none;box-shadow:0 6px 26px rgba(15,23,42,.18)}
 .cpage-in{position:absolute;inset:38px;display:grid}
 .vcard{position:relative;border:1.5px solid #1f2937;margin:-0.75px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:6px;text-align:center;cursor:pointer}
@@ -235,13 +257,32 @@ body.cardsmode #sheetWrap{visibility:hidden;position:absolute;left:-30000px;top:
 /* Tri en projection */
 #sortStage{display:none}
 body.sortmode #sortStage{display:block}
-body.sortmode .preview{height:68vh!important}
+body.sortmode .preview{position:fixed;left:0;top:0;width:calc(100vw - var(--tray));height:100vh!important;background:transparent;z-index:2;pointer-events:none}
+body.sortmode .sheet{background:transparent}
+body.sortmode .sh-credit{display:none}
 body.sortmode.cols .preview{display:none}
-#sortTray{position:fixed;left:0;right:0;bottom:0;height:32vh;background:#1f2937;border-top:2px solid #374151}
-body.sortmode.cols #sortTray{height:34vh}
-#sortCols{display:none;position:fixed;left:0;right:0;top:0;height:66vh;padding:64px 16px 16px;gap:12px}
+body.sortmode{--tray:24vw}
+#sortSectors{position:fixed;left:0;top:0;width:calc(100vw - var(--tray));height:100vh;z-index:1}
+#sortSectors path{transition:opacity .15s}
+#sortSectors path.over{stroke:#111827;stroke-width:5;filter:saturate(1.8) brightness(1.03)}
+#sortTray{position:fixed;right:0;top:0;bottom:0;width:var(--tray);background:#1f2937;border-left:2px solid #374151}
+#sortCols{display:none;position:fixed;left:0;top:0;width:calc(100vw - var(--tray));height:100vh;padding:72px 14px 14px;gap:12px}
 body.sortmode.cols #sortCols{display:flex}
-.scol{flex:1;border:3px dashed #64748b;border-radius:16px;background:#111827;color:#e5e7eb;display:flex;flex-direction:column;align-items:center;padding-top:10px;font-size:26px;font-weight:700}
+body.sortmode.cols #sortSectors{display:none}
+.scol.over{border-style:solid;border-color:#f9fafb;filter:brightness(1.15)}
+#projBar{background:rgba(17,24,39,.88);padding:6px;border-radius:12px}
+#projBar select,#projBar label{height:40px;border-radius:10px;border:1px solid #475569;background:#1f2937;color:#f9fafb;padding:0 8px;display:flex;align-items:center;gap:6px;font-weight:700}
+#projBar select[hidden],#projBar label[hidden]{display:none}
+body.sortmode #projMsg{display:none}
+body.sortmode #projBar{top:0;right:0;width:var(--tray);flex-wrap:wrap;justify-content:center;border-radius:0;background:#111827;padding:8px}
+body.sortmode #projBar.idle{opacity:1}
+body.sortmode #projBar .btn{white-space:nowrap;min-height:38px;padding:6px 10px}
+#projBar select{width:auto;max-width:100%}
+#sortScore:empty{display:none}
+#sortScore{background:#14532d;border-radius:8px;padding:6px 10px}
+body.sortmode #sortCols{padding-top:14px}
+.scol{font-size:clamp(14px,2vw,26px);text-align:center;overflow-wrap:anywhere;padding:10px 4px 0}
+.scol{flex:1;border:3px dashed #475569;border-radius:16px;background:#e5e7eb;color:#1f2937;display:flex;flex-direction:column;align-items:center;padding-top:10px;font-size:26px;font-weight:700}
 .scard{position:fixed;z-index:960;background:#fff;color:#1f2937;border:2px solid #1f2937;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;text-align:center;cursor:grab;touch-action:none;user-select:none;box-shadow:0 4px 12px rgba(0,0,0,.35);overflow:hidden}
 .scard.drag{cursor:grabbing;z-index:970;box-shadow:0 10px 24px rgba(0,0,0,.5)}
 .scard .cw{font-weight:700;line-height:1.1;overflow-wrap:normal;word-break:normal;max-width:100%}
@@ -262,7 +303,7 @@ body.projmode #projBar{display:flex}
 @media (max-width:1300px){ .seg.stu .tblabel{display:none} }
 .topbar{gap:8px}
 .optall,.seg button{white-space:nowrap}
-.tab{font-size:13px;white-space:nowrap;padding:12px 2px}
+.tab{font-size:12px;white-space:nowrap;padding:12px 2px;letter-spacing:-.2px}
 .hd-rot::after{content:"";position:absolute;left:50%;top:17px;width:2px;height:20px;background:#3557c5;margin-left:-1px}
 .pin{width:100%;overflow-wrap:normal;word-break:normal}
 .p-title{font-weight:700;line-height:1.15;margin-bottom:.25em}
@@ -364,8 +405,9 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
   <nav class="tabs">
     <button type="button" class="tab" data-tab="contenu">① Contenu</button>
     <button type="button" class="tab" data-tab="apparence">② Apparence</button>
-    <button type="button" class="tab" data-tab="sortie">③ Imprimer</button>
-    <button type="button" class="tab" data-tab="cartes">④ Cartes</button>
+    <button type="button" class="tab" data-tab="trous">③ À compléter</button>
+    <button type="button" class="tab" data-tab="sortie">④ Imprimer</button>
+    <button type="button" class="tab" data-tab="cartes">⑤ Cartes</button>
   </nav>
 
   <!-- ===================== ONGLET 1 : CONTENU ===================== -->
@@ -423,27 +465,6 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       </div>
     </div>
     <div id="petalCards"></div>
-
-    <div class="card" id="gapCard">
-      <h3>✏️ Fleur à compléter <button type="button" class="help" data-help="gaps">?</button></h3>
-      <p class="small" style="margin:0 0 8px">Clic droit sur un mot de la fleur → « Cacher ce mot ». Les mots cachés sont soulignés en rouge dans la version complète ; dans la <b>version élève</b> (bouton ✏️ en haut), ils deviennent des trous.</p>
-      <div class="btns">
-        <button type="button" class="btn sm" id="hideAllBtn">🙈 Tout cacher sauf les titres</button>
-        <button type="button" class="btn sm" id="showAllBtn">👁 Tout réafficher</button>
-      </div>
-      <div class="field" style="margin-top:10px"><label class="l">Cacher des mots au hasard</label>
-        <div class="row" style="align-items:center">
-          <div class="rng"><input type="range" min="10" max="100" step="5" value="30" id="randPct"><output id="randOut">30 %</output></div>
-          <button type="button" class="btn sm" id="randBtn" style="flex:none">🎲 Tirer</button>
-        </div>
-      </div>
-      <p class="small" id="gapCount"></p>
-      <div class="field"><label class="l">Niveau (version élève)</label>
-        <select data-k="gap.level"><option value="1">★ Facile : première lettre + une case par lettre</option><option value="2">★★ Moyen : une ligne de la longueur du mot</option><option value="3">★★★ Difficile : pétale vide avec des lignes</option></select>
-      </div>
-      <label class="check"><input type="checkbox" data-k="gap.bank"> Banque de mots en bas de la fiche</label>
-      <label class="check"><input type="checkbox" data-k="gap.cut"> … sous forme d'étiquettes à découper</label>
-    </div>
 
     <div class="card" id="imgCard">
       <h3>🖼️ Images <button type="button" class="help" data-help="images">?</button></h3>
@@ -576,6 +597,53 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     </div>
   </section>
 
+  <!-- ===================== ONGLET 3 : FLEUR À COMPLÉTER ===================== -->
+  <section class="pane" id="pane-trous">
+    <div class="card">
+      <h3>✏️ Fleur à compléter <button type="button" class="help" data-help="gaps">?</button></h3>
+      <p class="small" style="margin:0">Tu choisis des mots à cacher. La <b>version complète</b> (👩‍🏫) les montre ; la <b>version élève</b> (✏️) les remplace par des trous. Le bouton 👩‍🏫 / ✏️ en haut passe de l'une à l'autre à tout moment.</p>
+    </div>
+    <div class="card step">
+      <h3><span class="stepn">1</span> Choisir les mots à cacher</h3>
+      <button type="button" class="btn primary full" id="hideModeBtn">🙈 Choisir les mots à cacher sur la fleur</button>
+      <p class="small">Clique sur un mot de la fleur pour le cacher (il devient barré en rouge) ; reclique pour le réafficher. Ou clique sur les étiquettes ci-dessous.</p>
+      <div id="chipList"></div>
+      <div class="btns" style="margin-top:8px">
+        <button type="button" class="btn sm" id="hideAllBtn">🙈 Tout cacher sauf les titres</button>
+        <button type="button" class="btn sm" id="showAllBtn">👁 Tout réafficher</button>
+      </div>
+      <div class="row" style="align-items:center;margin-top:8px">
+        <div class="rng"><input type="range" min="10" max="100" step="5" value="30" id="randPct" title="Part des mots à cacher au hasard"><output id="randOut">30 %</output></div>
+        <button type="button" class="btn sm" id="randBtn" style="flex:none">🎲 Cacher au hasard</button>
+      </div>
+      <p class="small" id="gapCount"></p>
+    </div>
+    <div class="card step">
+      <h3><span class="stepn">2</span> Choisir le niveau</h3>
+      <div class="levels">
+        <button type="button" class="lvl" data-level="1"><b>★ Facile</b><span>première lettre + une case par lettre</span><i>c _ _ _ _ _ _ _</i></button>
+        <button type="button" class="lvl" data-level="2"><b>★★ Moyen</b><span>une ligne de la longueur du mot</span><i><u>&emsp;&emsp;&emsp;&emsp;&emsp;</u></i></button>
+        <button type="button" class="lvl" data-level="3"><b>★★★ Difficile</b><span>le pétale est vide, avec des lignes (le titre reste)</span><i>≡</i></button>
+      </div>
+    </div>
+    <div class="card step">
+      <h3><span class="stepn">3</span> Banque de mots (aide)</h3>
+      <label class="check"><input type="checkbox" data-k="gap.bank"> Afficher les mots cachés, mélangés, en bas de la fiche</label>
+      <label class="check"><input type="checkbox" data-k="gap.cut"> … dans des étiquettes à découper</label>
+      <p class="small">Elle n'apparaît que dans la version élève.</p>
+    </div>
+    <div class="card step">
+      <h3><span class="stepn">4</span> Voir et imprimer</h3>
+      <div class="btns">
+        <button type="button" class="btn" id="seeStudentBtn">👀 Voir la version élève</button>
+        <button type="button" class="btn" id="seeTeacherBtn">👩‍🏫 Revenir à la complète</button>
+        <button type="button" class="btn primary" id="printStudentBtn">🖨️ Imprimer la version élève</button>
+        <button type="button" class="btn primary" id="printMixBtn">🖨️ Complète + élève sur 1 feuille</button>
+      </div>
+      <p class="small">Le PDF et les autres choix d'impression sont dans l'onglet ④ Imprimer.</p>
+    </div>
+  </section>
+
   <!-- ===================== ONGLET 3 : IMPRIMER / PROJETER ===================== -->
   <section class="pane" id="pane-sortie">
     <div class="card">
@@ -621,7 +689,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     <div class="card">
       <h3>🧩 Trier en projection <button type="button" class="help" data-help="sort">?</button></h3>
       <div class="field"><label class="l">Trier dans</label>
-        <select data-k="cards.sortMode"><option value="petals">Les pétales de la fleur (titres seulement)</option><option value="columns">Des colonnes = les familles de couleurs</option></select></div>
+        <select data-k="cards.sortMode"><option value="petals">Les pétales de la fleur (titres seulement)</option><option value="columns">Des colonnes = les familles de couleurs</option><option value="pcols">Des colonnes = les titres des pétales</option></select></div>
       <button type="button" class="btn primary full" id="sortBtn">🧩 Ouvrir le tri (nouvelle fenêtre)</button>
     </div>
 
@@ -629,7 +697,10 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       <h3>🎨 Familles de couleurs</h3>
       <p class="small" style="margin:0 0 8px">Crée tes familles (ex. noms, verbes…), puis choisis la famille de chaque carte. Changer la couleur d'une famille recolore toutes ses cartes.</p>
       <div id="famList"></div>
-      <button type="button" class="btn sm" id="addFamBtn">+ Ajouter une famille</button>
+      <div class="btns">
+        <button type="button" class="btn sm" id="addFamBtn">+ Ajouter une famille</button>
+        <button type="button" class="btn sm" id="famFromPetalsBtn" title="Une famille par pétale (même nom, couleur pâle du pétale), et chaque carte rangée dans la famille de son pétale">🌼 Créer à partir des noms des pétales</button>
+      </div>
     </div>
 
     <div class="card">
@@ -649,6 +720,8 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
   <div class="hint">Clic : modifier · glisser : déplacer · Maj+clic ou glisser sur le fond : plusieurs éléments · Ctrl+A : tout · clic droit sur un mot : définition</div>
   <div id="sheetWrap"><div class="sheet" id="sheet"></div></div>
   <div id="cardsView"></div>
+  <div id="zoomBar"><button type="button" class="ibtn" id="zoomOut" title="Dézoomer (Ctrl + molette)">−</button><button type="button" class="ibtn" id="zoomReset" title="Taille normale"></button><button type="button" class="ibtn" id="zoomIn" title="Zoomer (Ctrl + molette)">+</button></div>
+  <div id="hideBanner">🙈 Clique sur les mots à cacher (reclique pour les réafficher) <button type="button" class="btn sm primary" id="hideDoneBtn">✔ Terminé</button></div>
 </main>
 </div>
 
@@ -656,11 +729,12 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 <div id="projBar"><span id="projMsg">Glisse cette fenêtre sur le vidéoprojecteur, puis clique sur « Plein écran ». Elle se met à jour toute seule.</span>
   <span id="sortScore"></span>
   <button type="button" class="btn" id="revealBtn" title="Cacher les pétales, puis les révéler un par un en cliquant dessus">🎭 Révélation</button>
-  <button type="button" class="btn" id="sortModeBtn" hidden></button>
+  <select id="sortModeSel" hidden><option value="petals">🌼 Trier dans les pétales</option><option value="columns">▥ Colonnes = familles</option><option value="pcols">▥ Colonnes = pétales</option></select>
+  <label id="sortSizeLab" hidden>Cartes <input type="range" id="sortSize" min="50" max="220" value="110"></label>
   <button type="button" class="btn" id="sortResetBtn" hidden>🔀 Recommencer</button>
   <button type="button" class="btn primary" id="sortCheckBtn" hidden>✔ Vérifier</button>
   <button type="button" class="btn primary" id="projFull">⛶ Plein écran</button></div>
-<div id="sortStage"><div id="sortCols"></div><div id="sortTray"></div></div>
+<div id="sortStage"><svg id="sortSectors"></svg><div id="sortCols"></div><div id="sortTray"></div></div>
 <div id="exportHost"></div>
 <div id="printArea"></div>
 
@@ -669,7 +743,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 9 – étape C (fleur à compléter, révélation) + cartes de vocabulaire et tri";
+const APP_VERSION = "Itération 10 – fleur à compléter simplifiée, zoom, tri en zones";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
 const SORT = PROJ && new URLSearchParams(location.search).has("tri"); // fenêtre de tri des cartes
@@ -721,7 +795,7 @@ const HILITE = "#FFF59D";
 
 const HELP = {
   general:`<p><b>GénéraFleur</b> fabrique des fleurs lexicales : un mot au cœur, des familles de mots dans les pétales.</p>
-    <p>1. <b>Contenu</b> : écris le cœur et le texte des pétales.<br>2. <b>Apparence</b> : couleurs, police, formes, tige.<br>3. <b>Imprimer</b> : projeter, imprimer, enregistrer.</p>
+    <p>1. <b>Contenu</b> : écris le cœur et le texte des pétales.<br>2. <b>Apparence</b> : couleurs, police, formes, tige.<br>3. <b>À compléter</b> : mots à cacher pour la version élève.<br>4. <b>Imprimer</b> : imprimer, PDF.<br>5. <b>Cartes</b> : cartes de vocabulaire et tri en projection.</p>
     <p>Sur la fleur : glisser = déplacer · Maj+clic ou cliquer-glisser sur le fond = sélectionner plusieurs éléments · Ctrl+A = tout sélectionner · clic droit sur un mot = définition.</p>
     <p>Raccourcis : Ctrl+Z annuler · Ctrl+Y rétablir · Ctrl+S enregistrer · Ctrl+P imprimer · Ctrl+B gras · Ctrl+I italique · Ctrl+U souligné.</p>
     <p class="small">Version : ${APP_VERSION}</p>`,
@@ -748,11 +822,12 @@ const HELP = {
   print:`<p><b>1 fleur par feuille</b> : la fiche telle que tu la vois.</p>
     <p><b>2 fleurs par feuille</b> : la même fleur est imprimée deux fois côte à côte sur une feuille A4 paysage, avec un trait pour découper (une demi-feuille par élève). Conseil : choisis la page « A4 portrait » (onglet Apparence) pour que chaque fleur remplisse bien sa moitié.</p>
     <p>Le PDF suit ce même choix. L'image PNG contient toujours une seule fleur.</p>`,
-  gaps:`<p><b>Cacher un mot</b> : clic droit sur le mot dans la fleur → « Cacher ce mot » (ou toute l'expression, ex. « pomme de pin »). Les boutons permettent aussi de tout cacher sauf les titres, ou de cacher des mots au hasard.</p>
-    <p>Dans la <b>version complète</b> (👩‍🏫), les mots cachés sont soulignés en rouge (seulement à l'écran). Dans la <b>version élève</b> (✏️), ils deviennent des trous ; l'impression, le PDF et la projection suivent ce choix.</p>
-    <p>Niveaux : ★ première lettre + une case par lettre ; ★★ une ligne de la longueur du mot ; ★★★ pétale vide avec des lignes (le titre reste). Une image placée devant un mot reste visible.</p>
-    <p><b>Banque de mots</b> : les mots cachés, mélangés, en bas de la fiche (option : étiquettes à découper).</p>
-    <p>En projection : clique sur un trou pour révéler le mot ; « 🎭 Révélation » cache les pétales, puis un clic sur un pétale le révèle.</p>`,
+  gaps:`<p>Une fleur « à compléter » se prépare en 4 étapes (onglet ③) :</p>
+    <p><b>1. Choisir les mots à cacher</b> : bouton « 🙈 Choisir les mots à cacher », puis clique sur les mots de la fleur (ils s'encadrent au survol). Un mot caché est barré en rouge ; reclique pour le réafficher. Les étiquettes de l'onglet font la même chose. Un clic cache l'expression entière (ex. « pomme de pin »).</p>
+    <p><b>2. Niveau</b> : ★ première lettre + une case par lettre ; ★★ une ligne ; ★★★ pétale vide avec des lignes (le titre reste). Une image devant un mot caché reste visible.</p>
+    <p><b>3. Banque de mots</b> : les mots cachés, mélangés, en bas de la fiche (option étiquettes à découper).</p>
+    <p><b>4. Voir et imprimer</b> : le bouton 👩‍🏫 Complète / ✏️ Élève en haut change l'affichage ; l'impression, le PDF et la projection suivent ce choix.</p>
+    <p>En projection : clic sur un trou = le mot apparaît ; « 🎭 Révélation » cache les pétales et un clic sur un pétale le révèle.</p>`,
   cards:`<p>Chaque mot ou expression de la fleur (séparés par « - », une virgule ou un retour à la ligne) devient une <b>carte</b>. « pomme de pin » ou « gelé/glacé » restent une seule carte.</p>
     <p>Pour chaque carte : case à cocher (imprimer ou non), <b>texte</b> modifiable (ex. « un hérisson » : la fleur ne change pas), <b>image</b> (clic sur la vignette : celle de la fleur est reprise si le mot en a une), <b>famille</b> et <b>couleur</b> libre.</p>
     <p><b>Familles de couleurs</b> : crée-les comme tu veux (noms, verbes, saisons…). Sans famille ni couleur, la carte est blanche.</p>
@@ -1238,6 +1313,7 @@ function markDefs(containers){
 }
 /* ---------- Fleur à compléter : mots cachés → trous ---------- */
 let revealMode = false;              // projection : pétales cachés, révélés au clic
+let hideMode = false;                // fenêtre principale : « choisir les mots à cacher » (clic = cacher / réafficher)
 const shownPetals = new Set();       // projection : pétales révélés
 const shownWords = new Set();        // projection : trous révélés ("i|mot")
 function hiddenRe(words){
@@ -1257,9 +1333,20 @@ function makeGap(word, mode, i){
   }
   return g;
 }
-function applyGaps(container, words, mode, i){
-  const re = hiddenRe(words);
+/* Remplace dans le texte : les mots cachés (trou, repère rouge, ou rien si mode null) et, en mode « choisir les mots »,
+   entoure chaque mot/expression d'une zone cliquable (span.itm). */
+function applyGaps(container, words, mode, i, pick){
+  pick = pick || [];
+  const hid = new Set(words.map(w=>w.trim().toLowerCase()));
+  const re = hiddenRe([...words, ...pick]);
   if(!re) return;
+  const piece = w=>{
+    const isH = hid.has(w.toLowerCase());
+    if(isH && mode === "gaps") return makeGap(w, mode, i);
+    if(isH && (mode === "marks" || pick.length)){ const sp = el("span", "hidw" + (pick.length ? " itm isHidden" : ""), w); sp.dataset.w = w; return sp; }
+    if(pick.length){ const sp = el("span", "itm", w); sp.dataset.w = w; return sp; }
+    return document.createTextNode(w);
+  };
   const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
   const nodes = [];
   for(let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
@@ -1270,7 +1357,7 @@ function applyGaps(container, words, mode, i){
     const frag = document.createDocumentFragment();
     let last = 0, m;
     while((m = re.exec(n.data))){
-      frag.append(n.data.slice(last, m.index), makeGap(m[0], mode, i));
+      frag.append(n.data.slice(last, m.index), piece(m[0]));
       last = m.index + m[0].length;
     }
     frag.append(n.data.slice(last));
@@ -1360,6 +1447,7 @@ function render(){
   sheet.style.fontFamily = FONTS[state.style.font].css;
   sheet.classList.toggle("upper", state.style.upper);
   sheet.classList.toggle("marks", !PROJ && !state.student);
+  sheet.classList.toggle("hidemode", hideMode);
   sheet.innerHTML = "";
 
   // En-tête
@@ -1455,7 +1543,7 @@ function render(){
       inner.append(tt);
     }
     const veiled = SORT || (PROJ && revealMode && !shownPetals.has(i));   // tri : titres seuls ; « révélation » : pétale pas encore révélé
-    const level3 = state.student && state.gap.level === "3" && p.hide.length && !(PROJ && shownPetals.has(i));
+    const level3 = state.student && state.gap.level === "3" && p.hide.length && !hideMode && !(PROJ && shownPetals.has(i));
     if(veiled){
       if(!p.title.trim() && !SORT) inner.append(el("div", "p-title", "?"));
     } else if(level3){
@@ -1463,9 +1551,8 @@ function render(){
     } else if(hasBody(p.html)){
       const body = el("div", "p-body");
       body.innerHTML = p.html;
-      if(p.hide.length){
-        if(state.student) applyGaps(body, p.hide, "gaps", i);
-        else if(!PROJ) applyGaps(body, p.hide, "marks", i);
+      if(p.hide.length || hideMode){
+        applyGaps(body, p.hide, state.student ? "gaps" : PROJ ? null : "marks", i, hideMode ? parseItems(p).map(x=>x.word) : []);
       }
       inner.append(body);
     } else if(state.blank.lines){
@@ -1550,7 +1637,10 @@ function render(){
     updateGapCount();
     document.querySelectorAll("[data-student]").forEach(b=>b.classList.toggle("on", b.dataset.student === (state.student ? "1" : "0")));
     renderCardsView();
+    if(prefs.tab === "trous") buildChips();
+    document.querySelectorAll(".lvl").forEach(b=>b.classList.toggle("on", b.dataset.level === state.gap.level));
   }
+  if(SORT) drawSectors();
 }
 
 /* =========================================================
@@ -1640,6 +1730,17 @@ function capture(e){ try { $("sheet").setPointerCapture(e.pointerId); } catch(er
 function onSheetDown(e){
   if(e.button !== 0) return;
   closeMenu();
+  if(hideMode){
+    // Choisir les mots à cacher : un clic cache / réaffiche ; rien d'autre ne bouge
+    e.preventDefault();
+    const t = e.target.closest(".itm,.gap");
+    const pe = t && t.closest(".petal");
+    if(pe){
+      const p = state.petals[Number(pe.dataset.i)], w = t.dataset.w;
+      if(p.hide.some(x=>x.toLowerCase() === w.toLowerCase())) unhideWord(p, w); else hideWord(p, w);
+    }
+    return;
+  }
   const pt = toSheet(e);
   const hd = e.target.closest(".hd");
   if(hd && sels.length === 1){
@@ -1798,7 +1899,17 @@ function nudge(e){
 
 /* ---------- Clic droit sur un mot : définition ---------- */
 let menuEl = null;
-function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl = null; } }
+function closeMenu(){ if(menuEl){ menuEl.remove(); menuEl = null; } document.querySelectorAll(".wordflash").forEach(f=>f.remove()); }
+/* Encadre le mot visé par le clic droit (pour savoir sur quel mot on agit). */
+function flashWord(node, start, end){
+  const sh = $("sheet"), sr = sh.getBoundingClientRect(), k = sr.width / sh.offsetWidth;
+  const r = document.createRange(); r.setStart(node, start); r.setEnd(node, end);
+  for(const b of r.getClientRects()){
+    const f = el("div", "wordflash");
+    Object.assign(f.style, {left:((b.left - sr.left) / k - 2) + "px", top:((b.top - sr.top) / k - 2) + "px", width:(b.width / k + 4) + "px", height:(b.height / k + 4) + "px"});
+    sh.append(f);
+  }
+}
 function wordAtPoint(container, x, y){
   const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
   const re = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
@@ -1808,7 +1919,7 @@ function wordAtPoint(container, x, y){
       const r = document.createRange();
       r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
       for(const b of r.getClientRects()){
-        if(x >= b.left - 1 && x <= b.right + 1 && y >= b.top - 1 && y <= b.bottom + 1) return {word:m[0].replace(/['’-]+$/, ""), node:n};
+        if(x >= b.left - 1 && x <= b.right + 1 && y >= b.top - 1 && y <= b.bottom + 1) return {word:m[0].replace(/['’-]+$/, ""), node:n, start:m.index, end:m.index + m[0].replace(/['’-]+$/, "").length};
       }
     }
   }
@@ -1851,6 +1962,7 @@ function onContextMenu(e){
   if(!hit) return;
   const w = hit.word;
   e.preventDefault();
+  flashWord(hit.node, hit.start, hit.end);
   const idx = findDef(w);
   menuEl = el("div", "ctxmenu");
   if(idx < 0) item(`📖 Ajouter une définition à « ${w} »`, ()=>editDef(-1, w));
@@ -1898,6 +2010,40 @@ function updateGapCount(){
   const n = allHidden().length;
   $("gapCount").textContent = n ? `${n} mot(s) caché(s).` : "Aucun mot caché pour l'instant.";
 }
+function setHideMode(on){
+  hideMode = on;
+  if(on){ sels = []; if(state.student && state.gap.level === "3") toast("Niveau ★★★ : les mots sont affichés le temps de les choisir"); }
+  document.body.classList.toggle("hidemode", on);
+  $("hideModeBtn").textContent = on ? "✔ Terminé : arrêter de choisir les mots" : "🙈 Choisir les mots à cacher sur la fleur";
+  render();
+}
+function buildChips(){
+  const host = $("chipList");
+  host.innerHTML = "";
+  state.petals.forEach((p, i)=>{
+    const items = parseItems(p);
+    if(!items.length) return;
+    host.append(el("div", "chips-p", p.title.trim() || "Pétale " + (i + 1)));
+    const seen = new Set();
+    items.forEach(it=>{
+      const lw = it.word.toLowerCase();
+      if(seen.has(lw)) return;
+      seen.add(lw);
+      const on = p.hide.some(x=>x.toLowerCase() === lw);
+      const c = el("button", "chip" + (on ? " on" : ""), it.word); c.type = "button";
+      c.title = on ? "Caché : clic pour le réafficher" : "Clic pour le cacher";
+      c.onclick = ()=>on ? unhideWord(p, it.word) : hideWord(p, it.word);
+      host.append(c);
+    });
+  });
+  if(!host.childElementCount) host.append(el("p", "small", "Écris d'abord des mots dans les pétales."));
+}
+function printVersion(perPage, student){
+  const sp = state.perPage, ss = state.student;
+  state.perPage = perPage; if(student !== null) state.student = student;
+  render();
+  try { printSheet(); } finally { state.perPage = sp; state.student = ss; render(); }
+}
 function showMenu(e){
   document.body.append(menuEl);
   menuEl.style.left = Math.min(e.clientX, innerWidth - menuEl.offsetWidth - 8) + "px";
@@ -1919,12 +2065,25 @@ async function editDef(idx, word){
   syncControls(); changed(true);
 }
 
+let zoom = 1;   // zoom de l'aperçu (n'agit que sur la fleur, jamais sur la page)
+function setZoom(z, e){
+  const pv = $("preview"), old = parseFloat($("sheetWrap").style.width) || 1;
+  zoom = clamp(Math.round(z * 100) / 100, 0.5, 4);
+  const r = pv.getBoundingClientRect();
+  const mx = e ? e.clientX - r.left : pv.clientWidth / 2, my = e ? e.clientY - r.top : pv.clientHeight / 2;
+  const ax = pv.scrollLeft + mx, ay = pv.scrollTop + my;
+  fitPreview();
+  const k = (parseFloat($("sheetWrap").style.width) || 1) / old;
+  pv.scrollLeft = ax * k - mx; pv.scrollTop = ay * k - my;
+}
 function fitPreview(){
   const pg = PAGES[state.page];
   const pv = $("preview");
   const m = PROJ ? 0 : 48;
   const s = Math.min((pv.clientWidth - m) / pg.w, (pv.clientHeight - m) / pg.h);
-  const scale = Math.max(0.2, Math.min(s, PROJ ? 5 : 1.4));
+  let scale = Math.max(0.2, Math.min(s, PROJ ? 5 : 1.4));
+  if(SORT) scale *= 0.62;                       // tri : petite fleur au centre, entourée des zones
+  else if(!PROJ){ scale *= zoom; $("zoomReset").textContent = Math.round(zoom * 100) + " %"; }
   const wrap = $("sheetWrap");
   wrap.style.width = (pg.w * scale) + "px";
   wrap.style.height = (pg.h * scale) + "px";
@@ -2278,68 +2437,121 @@ async function pdfCards(){
 }
 
 /* ---------- Tri des cartes en projection (fenêtre ?projection=1&tri=1) ---------- */
-let sortMode = "petals", sortCards = [], sortChecked = false;
+let sortMode = "petals", sortCards = [], sortChecked = false, sectors = [];
+function pale(hex, k){
+  k = k === undefined ? 0.55 : k;
+  const n = parseInt(hex.slice(1), 16), mix = v=>Math.round(v + (255 - v) * k);
+  return "#" + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v=>mix(v).toString(16).padStart(2, "0")).join("");
+}
 function startSort(){
   document.body.classList.add("projmode", "sortmode");
   sortMode = state.cards.sortMode;
   $("revealBtn").hidden = true;
-  ["sortModeBtn", "sortResetBtn", "sortCheckBtn"].forEach(id=>$(id).hidden = false);
-  $("projMsg").textContent = "Glisse les cartes à leur place, puis « Vérifier ».";
-  $("sortModeBtn").onclick = ()=>{ sortMode = sortMode === "petals" ? "columns" : "petals"; buildSort(true); };
+  ["sortModeSel", "sortSizeLab", "sortResetBtn", "sortCheckBtn"].forEach(id=>$(id).hidden = false);
+  $("sortModeSel").value = sortMode;
+  $("sortModeSel").onchange = ()=>{ sortMode = $("sortModeSel").value; buildSort(true); };
+  $("sortSize").oninput = placeSortCards;
   $("sortResetBtn").onclick = ()=>buildSort(true);
   $("sortCheckBtn").onclick = checkSort;
-  addEventListener("resize", ()=>{ fitPreview(); placeSortCards(); });
+  addEventListener("resize", ()=>{ fitPreview(); drawSectors(); placeSortCards(); });
   buildSort(true);
 }
 function buildSort(shuffle){
-  document.body.classList.toggle("cols", sortMode === "columns");
-  $("sortModeBtn").textContent = sortMode === "petals" ? "▥ Trier en colonnes" : "🌼 Trier dans les pétales";
+  const cols = sortMode !== "petals";
+  document.body.classList.toggle("cols", cols);
   $("sortScore").textContent = "";
   sortChecked = false;
   render();
-  const colsHost = $("sortCols");
-  colsHost.innerHTML = "";
+  const host = $("sortCols");
+  host.innerHTML = "";
   if(sortMode === "columns"){
-    if(!state.cards.fams.length) colsHost.append(el("div", "scol", "Crée des familles de couleurs dans l'onglet ④ Cartes"));
-    state.cards.fams.forEach(f=>{ const c = el("div", "scol", f.name || "(sans nom)"); c.dataset.fam = f.id; colsHost.append(c); });
+    if(!state.cards.fams.length) host.append(el("div", "scol", "Crée des familles de couleurs dans l'onglet ⑤ Cartes, ou choisis « Colonnes = pétales »"));
+    state.cards.fams.forEach(f=>{ const c = el("div", "scol", f.name || "(sans nom)"); c.dataset.target = f.id; c.style.background = pale(f.color, 0.35); host.append(c); });
+  } else if(sortMode === "pcols"){
+    state.petals.forEach((p, i)=>{ const c = el("div", "scol", p.title.trim() || "Pétale " + (i + 1)); c.dataset.target = i; c.style.background = pale(p.color, 0.45); host.append(c); });
   }
   document.querySelectorAll(".scard").forEach(x=>x.remove());
   const list = state.cards.items.filter(c=>c.on);
   if(shuffle) for(let k = list.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [list[k], list[j]] = [list[j], list[k]]; }
   sortCards = list.map(c=>({c, el:null, target:null, rx:null, ry:null}));
+  drawSectors();
   placeSortCards();
 }
-function sortTrayRect(){ const t = $("sortTray").getBoundingClientRect(); return {x:t.left + 10, y:t.top + 10, w:t.width - 20, h:t.height - 20}; }
+/* Tri dans les pétales : l'écran est découpé en parts autour du cœur, une par pétale, jusqu'au bord. */
+function drawSectors(){
+  const svg = $("sortSectors");
+  svg.innerHTML = "";
+  sectors = [];
+  if(!SORT || sortMode !== "petals") return;
+  const c = document.querySelector("#sheet .center");
+  if(!c) return;
+  const cr = c.getBoundingClientRect(), cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2;
+  const list = state.petals.map((p, i)=>{
+    const r = document.querySelector(`#sheet .petal[data-i="${i}"]`).getBoundingClientRect();
+    return {i, a:Math.atan2(r.top + r.height / 2 - cy, r.left + r.width / 2 - cx), color:p.color};
+  }).sort((u, v)=>u.a - v.a);
+  const n = list.length, R = Math.hypot(innerWidth, innerHeight) * 2;
+  list.forEach((s, k)=>{
+    const prev = list[(k - 1 + n) % n], next = list[(k + 1) % n];
+    let a0 = (prev.a + s.a) / 2, a1 = (s.a + next.a) / 2;
+    if(k === 0) a0 = (prev.a - 2 * Math.PI + s.a) / 2;
+    if(k === n - 1) a1 = (s.a + next.a + 2 * Math.PI) / 2;
+    let d = `M${cx},${cy}`;
+    for(let t = 0; t <= 24; t++){ const a = a0 + (a1 - a0) * t / 24; d += ` L${cx + R * Math.cos(a)},${cy + R * Math.sin(a)}`; }
+    const path = document.createElementNS(SVGNS, "path");
+    path.setAttribute("d", d + " Z");
+    path.setAttribute("fill", pale(s.color, 0.5));
+    path.dataset.i = s.i;
+    svg.append(path);
+    sectors.push({i:s.i, a0, a1, path});
+  });
+  sectors.cx = cx; sectors.cy = cy;
+}
+function targetAt(x, y){
+  if(x > $("sortTray").getBoundingClientRect().left) return null;
+  if(sortMode === "petals"){
+    if(!sectors.length) return null;
+    let a = Math.atan2(y - sectors.cy, x - sectors.cx);
+    for(const s of sectors){
+      for(const off of [0, 2 * Math.PI, -2 * Math.PI]) if(a + off >= s.a0 && a + off < s.a1) return {t:s.i, el:s.path};
+    }
+    return null;
+  }
+  for(const e of document.elementsFromPoint(x, y)){
+    const c = e.closest(".scol");
+    if(c && c.dataset.target !== undefined) return {t:sortMode === "pcols" ? Number(c.dataset.target) : c.dataset.target, el:c};
+  }
+  return null;
+}
 function placeSortCards(){
   const n = sortCards.length;
   if(!n) return;
-  const T = sortTrayRect();
-  let cw = 220, cols = 1;
-  for(; cw > 40; cw -= 4){
-    const ch = cw * 0.78;
-    cols = Math.max(1, Math.floor((T.w + 8) / (cw + 8)));
-    if(Math.ceil(n / cols) * (ch + 8) - 8 <= T.h) break;
+  const T = $("sortTray").getBoundingClientRect();
+  const W = T.width - 16, H = T.bottom - $("projBar").getBoundingClientRect().bottom - 16;
+  let cw = Number($("sortSize").value), cols = 1;
+  for(; cw > 40; cw -= 2){                     // la taille choisie, réduite si le bac est trop petit
+    cols = Math.max(1, Math.floor((W + 6) / (cw + 6)));
+    if(Math.ceil(n / cols) * (cw * 0.78 + 6) <= H) break;
   }
   const ch = cw * 0.78;
-  const x0 = T.x + (T.w - (Math.min(n, cols) * (cw + 8) - 8)) / 2;
+  const y0 = $("projBar").getBoundingClientRect().bottom + 8;
+  const x0 = T.left + 8 + (W - (cols * (cw + 6) - 6)) / 2;
   sortCards.forEach((s, k)=>{
     if(!s.el){
       s.el = cardEl(s.c, cw * 0.15, cw, false, "scard");
       s.el.addEventListener("pointerdown", e=>sortDown(e, s));
       document.body.append(s.el);
     }
-    Object.assign(s.el.style, {width:cw + "px", height:ch + "px"});
+    Object.assign(s.el.style, {width:cw + "px", height:ch + "px", fontFamily:FONTS[state.style.font].css, textTransform:state.style.upper ? "uppercase" : ""});
     const w = s.el.querySelector(".cw");
-    s.el.style.fontFamily = FONTS[state.style.font].css;
-    s.el.style.textTransform = state.style.upper ? "uppercase" : "";
     if(w){
       let fs = cw * (s.el.querySelector(".ci") ? 0.15 : 0.2);
       w.style.fontSize = fs + "px";
-      while(fs > 9 && (w.scrollWidth > w.clientWidth + 0.5 || w.offsetHeight > ch * 0.95)){ fs -= 1; w.style.fontSize = fs + "px"; }
+      while(fs > 8 && (w.scrollWidth > w.clientWidth + 0.5 || w.offsetHeight > ch * 0.95)){ fs -= 1; w.style.fontSize = fs + "px"; }
     }
     if(s.rx === null){
-      s.el.style.left = (x0 + (k % cols) * (cw + 8)) + "px";
-      s.el.style.top = (T.y + Math.floor(k / cols) * (ch + 8)) + "px";
+      s.el.style.left = (x0 + (k % cols) * (cw + 6)) + "px";
+      s.el.style.top = (y0 + Math.floor(k / cols) * (ch + 6)) + "px";
     } else {
       s.el.style.left = (s.rx * innerWidth - cw / 2) + "px";
       s.el.style.top = (s.ry * innerHeight - ch / 2) + "px";
@@ -2353,18 +2565,20 @@ function sortDown(e, s){
   el0.classList.add("drag");
   el0.classList.remove("ok", "ko");
   const m = el0.querySelector(".mark"); if(m) m.remove();
-  const move = ev=>{ el0.style.left = (ev.clientX - ox) + "px"; el0.style.top = (ev.clientY - oy) + "px"; };
+  let over = null;
+  const light = x=>{ if(over === x) return; if(over) over.classList.remove("over"); over = x; if(over) over.classList.add("over"); };
+  const move = ev=>{
+    el0.style.left = (ev.clientX - ox) + "px"; el0.style.top = (ev.clientY - oy) + "px";
+    const t = targetAt(ev.clientX, ev.clientY); light(t ? t.el : null);
+  };
   const up = ev=>{
     el0.removeEventListener("pointermove", move); el0.removeEventListener("pointerup", up); el0.removeEventListener("pointercancel", up);
     el0.classList.remove("drag");
-    const b = el0.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-    s.rx = cx / innerWidth; s.ry = cy / innerHeight;
-    s.target = null;
-    for(const x of document.elementsFromPoint(cx, cy)){
-      if(x.closest(".scard")) continue;
-      if(sortMode === "petals"){ const p = x.closest(".petal"); if(p){ s.target = Number(p.dataset.i); break; } }
-      else { const c = x.closest(".scol"); if(c && c.dataset.fam){ s.target = c.dataset.fam; break; } }
-    }
+    light(null);
+    const b = el0.getBoundingClientRect();
+    s.rx = (b.left + b.width / 2) / innerWidth; s.ry = (b.top + b.height / 2) / innerHeight;
+    const t = targetAt(ev.clientX, ev.clientY);
+    s.target = t ? t.t : null;
     if(sortChecked) checkSort();
   };
   el0.addEventListener("pointermove", move); el0.addEventListener("pointerup", up); el0.addEventListener("pointercancel", up);
@@ -2377,7 +2591,7 @@ function checkSort(){
     s.el.classList.remove("ok", "ko");
     const old = s.el.querySelector(".mark"); if(old) old.remove();
     if(s.target === null) return;
-    const answer = sortMode === "petals" ? s.c.petal : s.c.fam;
+    const answer = sortMode === "columns" ? s.c.fam : s.c.petal;
     if(answer === -1 || answer === "") return;     // carte sans bonne réponse (ajoutée à la main / sans famille)
     placed++;
     const good = s.target === answer;
@@ -2386,6 +2600,19 @@ function checkSort(){
     s.el.append(el("span", "mark", good ? "✅" : "❌"));
   });
   $("sortScore").textContent = placed ? `${ok} / ${placed} bien placée(s)` : "";
+  placeSortCards();   // la barre a pu grandir : les cartes du bac se recalent dessous
+}
+function famsFromPetals(){
+  const C = state.cards;
+  const map = state.petals.map((p, i)=>{
+    const name = p.title.trim() || "Pétale " + (i + 1);
+    let f = C.fams.find(x=>x.name.trim().toLowerCase() === name.toLowerCase());
+    if(!f){ f = {id:newImgId(), name, color:pale(p.color, 0.45)}; C.fams.push(f); }
+    return f.id;
+  });
+  C.items.forEach(c=>{ if(!c.manual && c.petal >= 0 && map[c.petal]) c.fam = map[c.petal]; });
+  changed(true);
+  toast("Familles créées à partir des pétales 🌼");
 }
 
 /* =========================================================
@@ -2706,7 +2933,9 @@ function showTab(t){
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on", b.dataset.tab === t));
   document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on", p.id === "pane-" + t));
   document.body.classList.toggle("cardsmode", t === "cartes");
+  if(t !== "trous" && typeof hideMode !== "undefined" && hideMode) setHideMode(false);
   renderCardsView();
+  if(t === "trous" && $("chipList")) buildChips();
 }
 function setMode(m){
   prefs.mode = m; savePrefs();
@@ -3054,6 +3283,28 @@ function bind(){
   $("sortBtn").onclick = ()=>project(true);
   document.querySelectorAll("[data-student]").forEach(b=>b.onclick = ()=>{ state.student = b.dataset.student === "1"; changed(); });
   $("hideAllBtn").onclick = hideAllWords;
+  $("hideModeBtn").onclick = ()=>setHideMode(!hideMode);
+  $("hideDoneBtn").onclick = ()=>setHideMode(false);
+  document.querySelectorAll(".lvl").forEach(b=>b.onclick = ()=>{
+    state.gap.level = b.dataset.level;
+    const show = !state.student;
+    state.student = true; syncControls(); changed();
+    if(show) toast("Version élève affichée ✏️");
+  });
+  $("seeStudentBtn").onclick = ()=>{ state.student = true; changed(); };
+  $("seeTeacherBtn").onclick = ()=>{ state.student = false; changed(); };
+  $("printStudentBtn").onclick = ()=>printVersion("1", true);
+  $("printMixBtn").onclick = ()=>printVersion("2mix", null);
+  $("famFromPetalsBtn").onclick = famsFromPetals;
+  $("zoomIn").onclick = ()=>setZoom(zoom * 1.2);
+  $("zoomOut").onclick = ()=>setZoom(zoom / 1.2);
+  $("zoomReset").onclick = ()=>setZoom(1);
+  $("preview").addEventListener("wheel", e=>{
+    if(!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();                                   // jamais le zoom de toute la page
+    setZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e);
+  }, {passive:false});
+  document.addEventListener("keydown", e=>{ if(e.key === "Escape" && hideMode) setHideMode(false); });
   $("showAllBtn").onclick = ()=>{ state.petals.forEach(p=>p.hide = []); changed(true); };
   $("randPct").oninput = ()=>$("randOut").textContent = $("randPct").value + " %";
   $("randBtn").onclick = ()=>hideRandom(Number($("randPct").value));
@@ -3180,7 +3431,7 @@ if(PROJ){
   bind();
   setMode(prefs.mode);
   setTheme(THEMES[prefs.theme] ? prefs.theme : "auto");
-  showTab(["contenu","apparence","sortie","cartes"].includes(prefs.tab) ? prefs.tab : "contenu");
+  showTab(["contenu","apparence","trous","sortie","cartes"].includes(prefs.tab) ? prefs.tab : "contenu");
   buildPetalCards();
   render();
   pushHistory();

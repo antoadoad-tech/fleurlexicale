@@ -30,3 +30,13 @@
   - Polices Marelle (cursive) et Marelle bâton (script) intégrées (`fonts/`, licence SIL OFL jointe), Calibri Light.
   - Pétales qui ne se chevauchent plus (texte jamais caché par le voisin).
   - Les fleurs de l'étape E1 gardées dans le navigateur sont converties automatiquement.
+
+## Itération 3 – étape E3 — 01/12/2026
+- Demande : retrouver le glisser-déposer libre des pétales (chevauchement autorisé), poignées taille/rotation, ouverture des anciens fichiers ; correctifs des tests E2 (interligne par pétale, élément « Derrière » plus cliquable).
+- Fait :
+  - Sur la fleur : clic = sélection (cadre bleu) + ouverture des réglages ; glisser = déplacer pétale ou cœur n'importe où, chevauchement libre ; poignée carrée = taille (pétale : largeur/hauteur ; cœur : taille) ; poignée ronde = rotation (Maj = pas de 15°, aimant à 0/90°) ; flèches du clavier = déplacement fin (Maj = ×10), Échap = désélection.
+  - La taille du cœur ne déplace plus les pétales.
+  - Tige et en-tête transparents aux clics : un élément envoyé tout « Derrière » reste cliquable.
+  - Interligne de chaque pétale en curseur (jusqu'à 3, tout à gauche = auto) ; interligne global jusqu'à 3 ; interligne conseillé automatique pour Marelle (1,75), Marelle bâton (1,35) et OpenDyslexic (1,45).
+  - Ouverture des fichiers de l'ancienne version : texte, couleurs, polices, formes, tailles, rotation, champs Prénom/Date/Classe, tige ; positions reprises en disposition libre (sinon disposition automatique). Les images seront reprises à l'itération « Images ».
+- Tests E2 : 1-4, 6, 7, 9-16 OK ; 5 et 8 corrigés ici.

@@ -29,3 +29,11 @@ html2canvas 1.4.1 (capture PNG/PDF), jsPDF 2.5.1 (PDF), Google Fonts Andika, Ope
 - Visite comptée sous `/fleurlexicale` au chargement. Signal de temps : `setInterval` de 60 s ; si `document.visibilityState === 'visible'` et une activité (`click`, `pointerdown`, `keydown`, `scroll`, `wheel`, `touchstart`, écoutés en capture) date de moins de 2 min (l'ouverture de la page compte), envoi de l'événement `/temps/fleurlexicale` (1 = une minute).
 - L'adresse est construite avec `goatcounter.url()` + `&ns=true` (sans session : chaque minute est comptée) et envoyée par `navigator.sendBeacon` (image en secours) ; `goatcounter.filter()` est respecté (`#toggle-goatcounter`). À défaut, `goatcounter.count()`.
 - Tout est dans des `try/catch` et vérifie que `window.goatcounter` existe : un bloqueur de pub ou l'absence de réseau n'a aucun effet sur l'appli. Aucun cookie, aucune donnée de l'appli n'est envoyée.
+
+## Interactions sur la fleur (E3)
+- `sel` = élément sélectionné (`{kind:"petal", i}` ou `{kind:"center"}`), `lastL` = dernière disposition calculée. `drawSelection()` ajoute un `.selframe` (cadre + poignées `.hd-size`, `.hd-rot`) recopiant position/taille/rotation de l'élément ; retiré des clones (export, impression, projection).
+- `onSheetDown/Move/Up` (Pointer Events, capture sur la feuille) : coordonnées converties en px de feuille (`toSheet`) ; pendant le geste on ne modifie que le style de l'élément (pas de nouveau rendu), puis `changed(true)` au relâchement. Clic sans mouvement = ouvrir les réglages.
+- Redimensionnement : vecteur pointeur-centre ramené dans le repère du pétale (rotation inverse) → `w`, `h` en % de la taille auto. Rotation : `atan2` + 90°, moins le léger décalage de l'aspect dessiné.
+- `.stem` et `.sh-head` ont `pointer-events:none` (sinon le SVG pleine page de la tige masquait les éléments placés derrière).
+- `FONTS[x].lh` = interligne minimal conseillé pour la police.
+- `importOld()` : convertit un fichier de l'ancienne version (objet `state` brut avec `petals[].contentHtml`, `composition`, `decor`…). Positions absolues = centre de page + `globalX/centerOffsetX` + `freeX × scale` (mode libre), recalées en `dx/dy` par rapport à la disposition auto ; tailles converties en % de la taille auto.

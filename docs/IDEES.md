@@ -31,7 +31,7 @@
 - 29/11/2026 : fonctions supprimées par la refonte (réglages individuels des pétales, Marelle…) → inventaire fait, A. D'ORIO choisit lesquelles reviennent (à intégrer à l'étape suivante).
 - 29/11/2026 : export PNG/PDF (html2canvas) aplatit un peu les courbes des pétales → envisager un rendu des formes en SVG, ou proposer « Imprimer → Enregistrer en PDF » (rendu exact).
 - 29/11/2026 : option « même taille de texte dans tous les pétales » (aujourd'hui chaque pétale s'ajuste seul) ; avec 7–8 pétales la fleur pourrait s'étirer en largeur (disposition en ellipse).
-- 29/11/2026 : glisser librement les pétales (et le cœur) à la souris sur la page, chevauchement autorisé → **très important**, prévu à l'étape E3.
-- 01/12/2026 (tests E2, test 5) : interligne réglable par pétale plus visible/plus large (aujourd'hui menu 1 à 2) ; en Marelle les lignes se chevauchent → interligne plus grand par défaut pour Marelle. → à intégrer à E3.
-- 01/12/2026 (tests E2, test 8) : 🐞 un élément envoyé tout « Derrière » passe sous le calque de la tige (SVG pleine page) et n'est plus cliquable → rendre la tige et l'en-tête « transparents aux clics ». → à intégrer à E3.
+- 29/11/2026 : glisser librement les pétales (et le cœur) à la souris sur la page, chevauchement autorisé → **très important**, ✅ fait en E3.
+- 01/12/2026 (tests E2, test 5) : interligne réglable par pétale plus visible/plus large (aujourd'hui menu 1 à 2) ; en Marelle les lignes se chevauchent → interligne plus grand par défaut pour Marelle. → ✅ corrigé en E3.
+- 01/12/2026 (tests E2, test 8) : 🐞 un élément envoyé tout « Derrière » passe sous le calque de la tige (SVG pleine page) et n'est plus cliquable → rendre la tige et l'en-tête « transparents aux clics ». → ✅ corrigé en E3.
 - Tests E2 : 1-4, 6, 7, 9-16 OK.

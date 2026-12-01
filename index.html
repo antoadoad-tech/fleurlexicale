@@ -133,12 +133,19 @@ details.more[open] summary{margin-bottom:8px}
 /* ============ FEUILLE (toujours en mode clair) ============ */
 .sheet{position:relative;background:#fff;color:#1f2937;overflow:hidden}
 .sheet.upper{text-transform:uppercase}
-.sh-head{position:absolute;left:57px;right:57px;top:36px;text-align:center}
+.sh-head{position:absolute;left:57px;right:57px;top:36px;text-align:center;pointer-events:none}
 .sh-fields{display:flex;justify-content:space-between;gap:20px;font-size:16px;margin-bottom:8px;text-align:left}
 .sh-title{font-size:30px;font-weight:700;line-height:1.15}
 .sh-sub{font-size:17px;color:#4b5563;margin-top:4px}
-.stem{position:absolute;left:0;top:0}
-.petal{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;border-style:solid;cursor:pointer}
+.stem{position:absolute;left:0;top:0;pointer-events:none}
+.petal{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;border-style:solid;cursor:grab;touch-action:none;user-select:none}
+.sheet.dragging .petal,.sheet.dragging .center{cursor:grabbing}
+/* Cadre de sélection et poignées (jamais exportés) */
+.selframe{position:absolute;z-index:500;pointer-events:none;border:2px dashed #3557c5;border-radius:10px}
+.hd{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #3557c5;pointer-events:auto;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.hd-size{right:-11px;bottom:-11px;cursor:nwse-resize;border-radius:4px}
+.hd-rot{left:50%;top:-40px;margin-left:-10px;cursor:grab}
+.hd-rot::after{content:"";position:absolute;left:50%;top:17px;width:2px;height:20px;background:#3557c5;margin-left:-1px}
 .pin{width:100%;overflow-wrap:normal;word-break:normal}
 .p-title{font-weight:700;line-height:1.15;margin-bottom:.25em}
 .p-title.u{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.15em}
@@ -146,7 +153,7 @@ details.more[open] summary{margin-bottom:8px}
 .p-body p{margin:0}
 .p-line{height:1.6em;border-bottom:2px solid rgba(17,24,39,.45);margin:0 6%}
 .num{position:absolute;left:16%;top:9%;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.75);color:#1f2937;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.center{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;cursor:pointer}
+.center{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;cursor:grab;touch-action:none;user-select:none}
 .center svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .ctext{position:relative;line-height:1.1;width:100%}
 
@@ -234,14 +241,14 @@ details.more[open] summary{margin-bottom:8px}
           <div class="field"><label class="l">Police</label><select data-k="center.font" class="fontSelInherit"></select></div>
         </div>
         <div class="field"><label class="l">Taille du cœur</label>
-          <div class="rng"><input type="range" min="60" max="160" data-k="center.size"><output data-o="center.size" data-fmt="pct"></output></div></div>
+          <div class="rng"><input type="range" min="30" max="300" data-k="center.size"><output data-o="center.size" data-fmt="pct"></output></div></div>
         <div class="field"><label class="l">Taille du texte (0 = automatique)</label>
           <div class="rng"><input type="range" min="0" max="120" data-k="center.textSize"><output data-o="center.textSize" data-fmt="auto"></output></div></div>
         <div class="grid2">
           <div class="field"><label class="l">Position horizontale</label>
-            <div class="rng"><input type="range" min="-400" max="400" data-k="center.dx"><output data-o="center.dx" data-fmt="px"></output></div></div>
+            <div class="rng"><input type="range" min="-800" max="800" data-k="center.dx"><output data-o="center.dx" data-fmt="px"></output></div></div>
           <div class="field"><label class="l">Position verticale</label>
-            <div class="rng"><input type="range" min="-300" max="300" data-k="center.dy"><output data-o="center.dy" data-fmt="px"></output></div></div>
+            <div class="rng"><input type="range" min="-600" max="600" data-k="center.dy"><output data-o="center.dy" data-fmt="px"></output></div></div>
         </div>
         <div class="btns3" style="margin-top:10px">
           <button type="button" class="btn sm" data-z="center" data-dir="1">⬆ Devant</button>
@@ -281,7 +288,7 @@ details.more[open] summary{margin-bottom:8px}
           <select data-k="style.align"><option value="left">À gauche</option><option value="center">Centré</option><option value="right">À droite</option></select>
         </div>
         <div class="field"><label class="l">Interligne</label>
-          <div class="rng"><input type="range" min="1" max="2" step="0.05" data-k="style.lineHeight"><output data-o="style.lineHeight" data-fmt="num"></output></div>
+          <div class="rng"><input type="range" min="1" max="3" step="0.05" data-k="style.lineHeight"><output data-o="style.lineHeight" data-fmt="num"></output></div>
         </div>
         <div class="field"><label class="l">Taille maximale du texte automatique</label>
           <div class="rng"><input type="range" min="50" max="100" data-k="style.textMax"><output data-o="style.textMax" data-fmt="pct"></output></div>
@@ -412,7 +419,7 @@ details.more[open] summary{margin-bottom:8px}
 </aside>
 
 <main class="preview" id="preview">
-  <div class="hint">Clique sur un pétale ou sur le cœur pour le modifier.</div>
+  <div class="hint">Clique sur un pétale ou le cœur pour le modifier · fais-le glisser pour le déplacer · poignées : taille ▢ et rotation ◯ · flèches du clavier : petit déplacement</div>
   <div id="sheetWrap"><div class="sheet" id="sheet"></div></div>
 </main>
 </div>
@@ -426,7 +433,7 @@ details.more[open] summary{margin-bottom:8px}
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 3 – étape E2";
+const APP_VERSION = "Itération 3 – étape E3";
 const STORE_KEY = "generafleur.v2";
 const PREFS_KEY = "generafleur.prefs";
 const MARGIN = 57; // 15 mm
@@ -441,11 +448,11 @@ const FONTS = {
   Calibri:{label:"Calibri", css:"Calibri, Carlito, 'Segoe UI', Arial, sans-serif"},
   CalibriLight:{label:"Calibri Light", css:"'Calibri Light', Calibri, Carlito, Arial, sans-serif"},
   Andika:{label:"Andika (lecture)", css:"Andika, Calibri, Arial, sans-serif"},
-  Marelle:{label:"Marelle (cursive)", css:"Marelle, cursive"},
-  MarelleBaton:{label:"Marelle bâton (script)", css:"'Marelle Baton', Arial, sans-serif"},
+  Marelle:{label:"Marelle (cursive)", css:"Marelle, cursive", lh:1.75},
+  MarelleBaton:{label:"Marelle bâton (script)", css:"'Marelle Baton', Arial, sans-serif", lh:1.35},
   Arial:{label:"Arial", css:"Arial, Helvetica, sans-serif"},
   Verdana:{label:"Verdana", css:"Verdana, Geneva, sans-serif"},
-  OpenDyslexic:{label:"OpenDyslexic (dyslexie)", css:"OpenDyslexic, Verdana, sans-serif"}
+  OpenDyslexic:{label:"OpenDyslexic (dyslexie)", css:"OpenDyslexic, Verdana, sans-serif", lh:1.45}
 };
 
 const SHAPES = {
@@ -485,7 +492,8 @@ const HELP = {
     <p>Le texte, sa mise en forme (gras, souligné…), les polices, les formes et les couleurs ne sont jamais modifiés.</p>`,
   petals:`<p>Chaque pétale a un <b>titre</b> (facultatif) et un <b>texte libre</b> : mots, phrases, listes… comme tu veux.</p>
     <p>La barre au-dessus du texte permet de mettre en <b>gras</b>, en <i>italique</i>, de souligner, de surligner ou de faire une liste.</p>
-    <p>Le texte rétrécit tout seul pour tenir dans le pétale. En mode Avancé, « Réglages de ce pétale » permet tout régler à la main.</p>`,
+    <p>Le texte rétrécit tout seul pour tenir dans le pétale. En mode Avancé, « Réglages de ce pétale » permet tout régler à la main.</p>
+    <p><b>Sur la fleur</b> : fais glisser un pétale ou le cœur pour le placer où tu veux (il peut chevaucher un autre). Le carré ▢ l'agrandit, le rond ◯ le fait pivoter (Maj = par pas de 15°). Les flèches du clavier le déplacent finement (Maj = plus vite), Échap désélectionne.</p>`,
   blank:`<p>Un pétale <b>sans texte</b> peut afficher des lignes d'écriture : pratique pour une fleur que les élèves complètent.</p><p>Astuce : garde le titre du pétale et efface son texte.</p>`,
   save:`<p><b>Enregistrer</b> crée un fichier <i>.generafleur</i> (sur ton ordinateur ou une clé USB). <b>Ouvrir</b> le recharge plus tard, ici ou sur un autre ordinateur.</p><p>La fleur en cours est aussi gardée automatiquement dans ce navigateur, mais elle peut être effacée si tu vides l'historique : enregistre un fichier pour ne rien perdre.</p>`
 };
@@ -751,7 +759,7 @@ function layout(pg, headerBottom){
   const a = SHAPES[state.style.shape].ratio;
   const off = (state.stem.on && n % 2 === 0) ? Math.PI / n : 0;
   const angles = state.petals.map((_, i)=> -Math.PI/2 + off + i * 2 * Math.PI / n);
-  const cR = 0.45 * state.center.size / 100;             // rayon du cœur (pour h = 1)
+  const cR = 0.45;                                       // rayon du cœur à 100 % (pour h = 1) ; la taille du cœur ne déplace pas les pétales
   const cRx = state.center.shape === "oval" ? cR * 1.3 : cR;
   const neighbour = ((1 + a) / 2) * 0.98 / (2 * Math.sin(Math.PI / n)); // pétales qui se touchent à peine
   const R = Math.max(neighbour, cR + 0.32) * state.style.spacing / 100;
@@ -768,7 +776,8 @@ function layout(pg, headerBottom){
   const h = Math.min(W / (x1 - x0), H / (y1 - y0)) * state.style.flowerSize / 100;
   const cx = pg.w / 2 - h * (x0 + x1) / 2 + state.style.globalX;
   const cy = top + H / 2 - h * (y0 + y1) / 2 + state.style.globalY;
-  return {h, a, R:R * h, cx, cy, angles, cR:cR * h, cRx:cRx * h, bottom:pg.h - MARGIN};
+  const k = state.center.size / 100;
+  return {h, a, R:R * h, cx, cy, angles, cR:cR * h * k, cRx:cRx * h * k, cR0:cR * h, cRx0:cRx * h, bottom:pg.h - MARGIN};
 }
 
 function bezier(p, t){
@@ -838,6 +847,7 @@ function render(){
   }
 
   const L = layout(pg, headerBottom);
+  lastL = L;
   if(state.stem.on) renderStem(sheet, pg, L);
 
   // Pétales
@@ -863,10 +873,12 @@ function render(){
       fontFamily:p.font ? FONTS[p.font].css : ""
     });
     const inner = el("div", "pin");
-    inner.style.lineHeight = p.lineHeight || state.style.lineHeight;
+    const fontLh = FONTS[p.font || state.style.font].lh || 0; // interligne conseillé (ex. Marelle)
+    inner.style.lineHeight = p.lineHeight || Math.max(state.style.lineHeight, fontLh);
     if(p.title.trim()){
       const tt = el("div", "p-title" + (state.style.underline ? " u" : ""), p.title.trim());
       tt.style.fontSize = p.titleSize ? p.titleSize + "px" : "1.12em";
+      if(fontLh) tt.style.lineHeight = Math.max(1.15, fontLh * 0.85);
       inner.append(tt);
     }
     if(htmlText(p.html)){
@@ -914,12 +926,140 @@ function render(){
     c.style.padding = ce.shape === "heart" ? `${ch*0.2}px ${cw*0.2}px ${ch*0.3}px` : `${ch*0.34}px ${cw*0.3}px ${ch*0.26}px`;
   }
   const ct = el("div", "ctext", ce.text);
+  const cLh = FONTS[ce.font || state.style.font].lh;
+  if(cLh) ct.style.lineHeight = Math.max(1.1, cLh * 0.8);
   c.append(ct);
   sheet.append(c);
   if(ce.textSize) ct.style.fontSize = ce.textSize + "px";
   else fitText(c, ct, L.cR * 0.42, 8);
 
+  drawSelection();
   fitPreview();
+}
+
+/* =========================================================
+   SÉLECTION, GLISSER-DÉPOSER, POIGNÉES
+   ========================================================= */
+let lastL = null;
+let sel = null;   // {kind:"petal", i} ou {kind:"center"}
+let drag = null;
+
+function selElement(){
+  if(!sel) return null;
+  return sel.kind === "petal" ? $("sheet").querySelector(`.petal[data-i="${sel.i}"]`) : $("sheet").querySelector(".center");
+}
+function drawSelection(){
+  const old = $("sheet").querySelector(".selframe");
+  if(old) old.remove();
+  if(sel && sel.kind === "petal" && !state.petals[sel.i]) sel = null;
+  const target = selElement();
+  if(!target) return;
+  const f = el("div", "selframe");
+  ["left","top","width","height","transform"].forEach(k=>f.style[k] = target.style[k]);
+  const size = el("div", "hd hd-size"); size.dataset.op = "size"; size.title = "Agrandir / rétrécir";
+  f.append(size);
+  if(sel.kind === "petal"){
+    const rot = el("div", "hd hd-rot"); rot.dataset.op = "rot"; rot.title = "Faire pivoter (Maj : par pas de 15°)";
+    f.append(rot);
+  }
+  $("sheet").append(f);
+}
+function toSheet(e){
+  const sheet = $("sheet");
+  const r = sheet.getBoundingClientRect();
+  const k = r.width / sheet.offsetWidth;
+  return {x:(e.clientX - r.left) / k, y:(e.clientY - r.top) / k};
+}
+function selObject(){ return sel.kind === "petal" ? state.petals[sel.i] : state.center; }
+function jitter(i){ return state.style.hand ? HAND_JITTER[i % HAND_JITTER.length] : 0; }
+
+function onSheetDown(e){
+  if(e.button !== 0) return;
+  const pt = toSheet(e);
+  const hd = e.target.closest(".hd");
+  let target;
+  if(hd && sel){
+    target = selElement();
+  } else {
+    const pe = e.target.closest(".petal"), ce = e.target.closest(".center");
+    if(!pe && !ce){ if(sel){ sel = null; drawSelection(); } return; }
+    sel = pe ? {kind:"petal", i:Number(pe.dataset.i)} : {kind:"center"};
+    target = pe || ce;
+    drawSelection();
+  }
+  const obj = selObject();
+  const left = parseFloat(target.style.left), top = parseFloat(target.style.top);
+  const w = parseFloat(target.style.width), h = parseFloat(target.style.height);
+  drag = {op:hd ? hd.dataset.op : "move", target, obj, start:pt, moved:false,
+          left, top, w, h, cx:left + w/2, cy:top + h/2, dx0:obj.dx, dy0:obj.dy};
+  e.preventDefault();
+  try { $("sheet").setPointerCapture(e.pointerId); } catch(err){}
+}
+function onSheetMove(e){
+  if(!drag) return;
+  const pt = toSheet(e);
+  const ddx = pt.x - drag.start.x, ddy = pt.y - drag.start.y;
+  if(!drag.moved && Math.hypot(ddx, ddy) < 4) return;
+  drag.moved = true;
+  $("sheet").classList.add("dragging");
+  const t = drag.target, frame = $("sheet").querySelector(".selframe");
+  const pg = PAGES[state.page];
+  if(drag.op === "move"){
+    // On garde au moins le centre de l'élément sur la page.
+    const nx = clamp(drag.cx + ddx, 0, pg.w) - drag.cx, ny = clamp(drag.cy + ddy, 0, pg.h) - drag.cy;
+    drag.obj.dx = Math.round(drag.dx0 + nx);
+    drag.obj.dy = Math.round(drag.dy0 + ny);
+    t.style.left = (drag.left + nx) + "px";
+    t.style.top = (drag.top + ny) + "px";
+  } else if(drag.op === "size"){
+    const rot = sel.kind === "petal" ? (drag.obj.rot + jitter(sel.i)) * Math.PI / 180 : 0;
+    const vx = pt.x - drag.cx, vy = pt.y - drag.cy;
+    const lx = Math.abs(vx * Math.cos(rot) + vy * Math.sin(rot));
+    const ly = Math.abs(-vx * Math.sin(rot) + vy * Math.cos(rot));
+    let nw, nh;
+    if(sel.kind === "petal"){
+      const baseH = lastL.h, baseW = lastL.h * SHAPES[drag.obj.shape || state.style.shape].ratio;
+      drag.obj.w = clamp(Math.round(2 * lx / baseW * 100), 30, 300);
+      drag.obj.h = clamp(Math.round(2 * ly / baseH * 100), 30, 300);
+      nw = baseW * drag.obj.w / 100; nh = baseH * drag.obj.h / 100;
+    } else {
+      const k = Math.max(lx / lastL.cRx0, ly / lastL.cR0);
+      drag.obj.size = clamp(Math.round(k * 100), 30, 300);
+      nw = 2 * lastL.cRx0 * drag.obj.size / 100; nh = 2 * lastL.cR0 * drag.obj.size / 100;
+    }
+    Object.assign(t.style, {width:nw + "px", height:nh + "px", left:(drag.cx - nw/2) + "px", top:(drag.cy - nh/2) + "px"});
+  } else if(drag.op === "rot"){
+    let ang = Math.atan2(pt.y - drag.cy, pt.x - drag.cx) * 180 / Math.PI + 90;
+    if(e.shiftKey) ang = Math.round(ang / 15) * 15;
+    else { const r90 = Math.round(ang / 90) * 90; if(Math.abs(ang - r90) < 4) ang = r90; }
+    ang = ((ang + 540) % 360) - 180;
+    drag.obj.rot = Math.round(ang - jitter(sel.i));
+    t.style.transform = `rotate(${ang}deg)`;
+  }
+  if(frame) ["left","top","width","height","transform"].forEach(k=>frame.style[k] = t.style[k]);
+}
+function onSheetUp(){
+  if(!drag) return;
+  const d = drag; drag = null;
+  $("sheet").classList.remove("dragging");
+  if(d.moved){
+    changed(true);
+  } else if(d.op === "move"){
+    if(sel.kind === "petal") focusPetal(sel.i);
+    else { showTab("contenu"); $("centerText").focus({preventScroll:true}); }
+  }
+}
+function nudge(e){
+  if(!sel || e.ctrlKey || e.metaKey || e.altKey) return false;
+  const t = e.target;
+  if(t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return false;
+  if(e.key === "Escape"){ sel = null; drawSelection(); return true; }
+  const step = e.shiftKey ? 10 : 1;
+  const mv = {ArrowLeft:[-step,0], ArrowRight:[step,0], ArrowUp:[0,-step], ArrowDown:[0,step]}[e.key];
+  if(!mv) return false;
+  const o = selObject(); o.dx += mv[0]; o.dy += mv[1];
+  changed(true);
+  return true;
 }
 
 function fitPreview(){
@@ -958,6 +1098,7 @@ function fmt(kind, v){
   if(kind === "px") return v + " px";
   if(kind === "deg") return v + "°";
   if(kind === "auto") return v ? v + " px" : "Auto";
+  if(kind === "lh") return v >= 0.75 ? String(v).replace(".", ",") : "Auto";
   return String(v);
 }
 
@@ -1089,7 +1230,7 @@ function buildPetalCards(){
       ctlSelect("Police", fontEntries, ()=>p.font, v=>p.font = v),
       ctlSelect("Forme", shapeEntries, ()=>p.shape, v=>p.shape = v),
       ctlSelect("Alignement", [["", "Comme toute la fleur"], ["left","À gauche"], ["center","Centré"], ["right","À droite"]], ()=>p.align, v=>p.align = v),
-      ctlSelect("Interligne", [["0","Comme toute la fleur"], ...[1,1.15,1.25,1.4,1.6,1.8,2].map(v=>[String(v), String(v).replace(".", ",")])], ()=>String(p.lineHeight), v=>p.lineHeight = Number(v))
+      ctlRange("Interligne (tout à gauche = auto)", 0.7, 3, 0.05, "lh", ()=>p.lineHeight || 0.7, v=>p.lineHeight = v < 0.75 ? 0 : v)
     );
     const tc = el("div", "field"); tc.append(el("label", "l", "Couleur du texte"));
     const tcRow = el("div", "row");
@@ -1101,12 +1242,12 @@ function buildPetalCards(){
     g.append(
       ctlRange("Taille du texte (0 = auto)", 0, 80, 1, "auto", ()=>p.textSize, v=>p.textSize = v),
       ctlRange("Taille du titre (0 = auto)", 0, 80, 1, "auto", ()=>p.titleSize, v=>p.titleSize = v),
-      ctlRange("Largeur", 40, 220, 1, "pct", ()=>p.w, v=>p.w = v),
-      ctlRange("Hauteur", 40, 220, 1, "pct", ()=>p.h, v=>p.h = v),
+      ctlRange("Largeur", 30, 300, 1, "pct", ()=>p.w, v=>p.w = v),
+      ctlRange("Hauteur", 30, 300, 1, "pct", ()=>p.h, v=>p.h = v),
       ctlRange("Rotation", -180, 180, 1, "deg", ()=>p.rot, v=>p.rot = v),
       el("div"),
-      ctlRange("Position horizontale", -400, 400, 1, "px", ()=>p.dx, v=>p.dx = v),
-      ctlRange("Position verticale", -300, 300, 1, "px", ()=>p.dy, v=>p.dy = v)
+      ctlRange("Position horizontale", -800, 800, 1, "px", ()=>p.dx, v=>p.dx = v),
+      ctlRange("Position verticale", -600, 600, 1, "px", ()=>p.dy, v=>p.dy = v)
     );
     const acts = el("div", "btns3"); acts.style.marginTop = "10px";
     acts.append(
@@ -1218,16 +1359,76 @@ function openFile(file){
       syncControls(); buildPetalCards(); render(); saveLocal(); pushHistory();
       dirty = false;
       toast("Fleur ouverte ✔");
-    } else if(data){
-      modal("Fichier de l'ancienne version",
-        `<p>Ce fichier a été créé avec l'ancienne version de GénéraFleur.</p>
-         <p>La nouvelle version saura l'ouvrir très bientôt. En attendant, tu peux l'ouvrir dans
-         <a href="ancienne.html" target="_blank" rel="noopener">l'ancienne version</a>.</p>`);
+    } else if(data && Array.isArray(data.petals)){
+      importOld(data);
     } else {
       modal("Fichier illisible", "<p>Ce fichier n'est pas une fleur GénéraFleur.</p>");
     }
   };
   r.readAsText(file);
+}
+
+/* Ouvre un fichier de l'ancienne version (avant la refonte). */
+const OLD_FONTS = {"Calibri":"Calibri", "Calibri Light":"CalibriLight", "Verdana":"Verdana", "Marelle":"Marelle", "OpenDyslexic":"OpenDyslexic"};
+function importOld(d){
+  const num = (v, def)=>Number.isFinite(Number(v)) ? Number(v) : def;
+  const hd = d.header || {}, st = d.style || {}, dc = d.decor || {}, cm = d.composition || {}, ce = d.center || {}, pg = d.page || {};
+  const font = OLD_FONTS[d.font] || "Calibri";
+  const s = {
+    title:hd.title || "", subtitle:hd.sub || "", showHeader:hd.on !== false,
+    showFields:!!(hd.name || hd.date || hd.className),
+    fields:{name:hd.name || "", date:hd.date || "", cls:hd.className || ""},
+    center:{text:ce.text || "", color:ce.color || "#FFD966", shape:CENTER_SHAPES[ce.shape] ? ce.shape : "circle",
+            font:OLD_FONTS[ce.fontFamily] && OLD_FONTS[ce.fontFamily] !== font ? OLD_FONTS[ce.fontFamily] : ""},
+    petals:d.petals.map(op=>({
+      title:op.title || "", html:op.contentHtml || op.content || "", color:op.color,
+      textColor:op.textColor && op.textColor !== "auto" ? op.textColor : "",
+      font:OLD_FONTS[op.fontFamily] && OLD_FONTS[op.fontFamily] !== font ? OLD_FONTS[op.fontFamily] : "",
+      shape:SHAPES[op.shape] && op.shape !== (st.defaultShape || "classic") ? op.shape : "",
+      align:["left","center","right"].includes(op.align) ? op.align : "",
+      lineHeight:num(op.line, 0), rot:Math.round(((num(op.rot, 0) + 540) % 360) - 180)
+    })),
+    style:{font, shape:SHAPES[st.defaultShape] ? st.defaultShape : "classic", border:st.borderColor || "#ffffff",
+           borderWidth:num(st.borderWidth, 4), shadow:st.shadow !== false, hand:!!st.hand, numbers:!!st.numbers},
+    stem:{on:dc.stem !== false, color:dc.stemColor || "#6AA84F", leafColor:dc.leafColor || "#6AA84F",
+          leafL:dc.leafL !== false, leafR:dc.leafR !== false,
+          curve:num(dc.curve, 0) < 0 ? "left" : num(dc.curve, 0) > 0 ? "right" : "straight"},
+    page:PAGES[pg.key] ? pg.key : "A4L",
+    blank:{lines:!!(d.blank && d.blank.enabled), count:clamp(num(d.blank && d.blank.count, 4), 1, 8)}
+  };
+  state = normalize(s);
+  sel = null;
+  render(); // calcule la disposition automatique, pour y recaler les anciennes positions
+
+  // Anciennes positions absolues (centre de chaque élément, en px de la feuille, même taille de page).
+  const P = PAGES[state.page], L = lastL, k = num(cm.scale, 1);
+  const ox = P.w / 2 + num(cm.globalX, 0) + num(cm.centerOffsetX, 0);
+  const oy = P.h / 2 + num(cm.globalY, 0) + num(cm.centerOffsetY, 0);
+  const free = cm.mode === "free";
+  state.petals.forEach((p, i)=>{
+    const op = d.petals[i];
+    const sh = SHAPES[p.shape || state.style.shape];
+    p.w = clamp(Math.round(num(op.w, 210) * k / (L.h * sh.ratio) * 100), 30, 300);
+    p.h = clamp(Math.round(num(op.h, 155) * k / L.h * 100), 30, 300);
+    if(free){
+      const t = L.angles[i];
+      p.dx = Math.round(ox + num(op.freeX, 0) * k - (L.cx + L.R * Math.cos(t)));
+      p.dy = Math.round(oy + num(op.freeY, 0) * k - (L.cy + L.R * Math.sin(t)));
+    }
+  });
+  state.center.size = clamp(Math.round(num(ce.size, 190) * k / (2 * L.cR0) * 100), 30, 300);
+  state.center.dx = Math.round(ox + num(ce.x, 0) - L.cx);
+  state.center.dy = Math.round(oy + num(ce.y, 0) - L.cy);
+
+  syncControls(); buildPetalCards(); render(); saveLocal(); pushHistory();
+  dirty = true;
+  const imgs = Array.isArray(d.images) ? d.images.length : 0;
+  modal("Ancienne fleur ouverte",
+    `<p>Le texte, les couleurs, les polices, les formes, les tailles et la rotation des pétales ont été repris.</p>
+     <p>${free ? "Les pétales ont été replacés comme dans l'ancienne version." : "La fleur était en disposition automatique : elle a été redisposée avec la nouvelle mise en page."}
+     Tu peux tout ajuster en faisant glisser les éléments, ou cliquer sur <b>✨ Tout optimiser</b>.</p>
+     ${imgs ? `<p>⚠️ Ce fichier contient ${imgs} image(s) : elles reviendront avec l'étape « Images ». En attendant, elles restent visibles dans <a href="ancienne.html" target="_blank" rel="noopener">l'ancienne version</a>.</p>` : ""}
+     <p>Pense à <b>💾 Enregistrer</b> : le nouveau fichier s'ouvrira directement la prochaine fois.</p>`);
 }
 
 /* =========================================================
@@ -1236,6 +1437,7 @@ function openFile(file){
 function cloneSheet(){
   const c = $("sheet").cloneNode(true);
   c.removeAttribute("id");
+  c.querySelectorAll(".selframe").forEach(f=>f.remove());
   c.style.transform = "none";
   c.style.position = "relative";
   return c;
@@ -1368,14 +1570,12 @@ function bind(){
     }
   };
 
-  // Clic dans l'aperçu
-  $("sheet").addEventListener("click", e=>{
-    const p = e.target.closest(".petal");
-    if(p){ focusPetal(Number(p.dataset.i)); return; }
-    if(e.target.closest(".center")){
-      showTab("contenu"); $("centerText").focus(); $("centerText").select();
-    }
-  });
+  // Aperçu : clic = sélectionner et ouvrir les réglages ; glisser = déplacer ; poignées = taille / rotation
+  $("sheet").addEventListener("pointerdown", onSheetDown);
+  $("sheet").addEventListener("pointermove", onSheetMove);
+  $("sheet").addEventListener("pointerup", onSheetUp);
+  $("sheet").addEventListener("pointercancel", onSheetUp);
+  document.addEventListener("keydown", e=>{ if(nudge(e)) e.preventDefault(); });
 
   // Raccourcis clavier
   document.addEventListener("keydown", e=>{

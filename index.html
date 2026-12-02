@@ -432,12 +432,15 @@ body.gamesmode #sheetWrap{visibility:hidden;position:absolute;left:-30000px;top:
 .gm-alert{background:#fff7e0;color:#5b4300;border:1px solid #f0d58c;border-radius:10px;padding:8px 12px;font-size:13px}
 .gm-empty{text-align:center;color:var(--muted);font-weight:700;padding:40px 10px}
 .gm-pages{display:flex;flex-direction:column;gap:18px;align-items:center}
-.gm-words{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px;max-height:150px;overflow:auto}
-.gm-words{scrollbar-color:var(--border) transparent;scrollbar-width:thin}
-.gm-words .chip{font-size:12px;color:var(--text)}
-.gm-words .chip.off{color:#b42318;text-decoration:line-through 2px;border-color:#b42318;background:var(--danger-bg);opacity:.85}
-.gm-words .chip.def{border-color:#16a34a}
-.gm-words .chip.def:not(.off)::after{content:" 📖";font-size:10px}
+.modal.wordswin{max-width:880px;width:94vw;max-height:88vh;display:flex;flex-direction:column}
+.ww-bar{display:flex;gap:8px;margin:6px 0 10px}
+.ww-bar input{flex:1}
+.ww-list{flex:1;overflow:auto;min-height:120px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;padding:2px;scrollbar-color:var(--border) transparent;scrollbar-width:thin}
+.ww-list .chip{font-size:15px;padding:6px 14px;color:var(--text)}
+.ww-list .chip.off{color:#b42318;text-decoration:line-through 2px;border-color:#b42318;background:var(--danger-bg);opacity:.85}
+.ww-list .chip.def:not(.off)::after{content:" 📖";font-size:11px}
+.ww-count{margin-right:auto;font-weight:700;align-self:center}
+.ww-list .chip.def{border-color:#16a34a}
 .gm-checks{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
 .gm-checks .check{padding:3px 0;font-size:13px}
 #gameProj{display:none}
@@ -907,7 +910,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 11 bis – choix des mots des jeux";
+const APP_VERSION = "Itération 11 ter – fenêtre des mots des jeux";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
 const SORT = PROJ && new URLSearchParams(location.search).has("tri"); // fenêtre de tri des cartes
@@ -1000,7 +1003,7 @@ const HELP = {
   sort:`<p>Le tri s'ouvre dans une fenêtre à glisser sur le vidéoprojecteur (ou le tableau interactif).</p>
     <p>Les cartes mélangées sont en bas. On les fait glisser à la souris ou au doigt dans les <b>pétales</b> (seuls les titres sont affichés) ou dans des <b>colonnes</b> (une par famille de couleurs).</p>
     <p>Pendant le tri, les cartes sont blanches. <b>✔ Vérifier</b> montre leurs couleurs et entoure en vert les cartes bien placées, en rouge les autres (qu'on peut redéplacer). <b>🔀 Recommencer</b> remet les cartes en bas.</p>`,
-  games:`<p>Les jeux sont fabriqués avec les <b>mots de la fleur cochés dans l'onglet ⑤ Cartes</b>. Dans l'onglet ⑥, <b>clique sur un mot</b> pour l'exclure des jeux seulement (il est barré en rouge ; les cartes ne changent pas) ; « ☐ Aucun » puis clic sur les mots voulus pour n'en garder que quelques-uns. Les phrases trop longues sont écartées. Les <b>définitions</b> (clic droit sur un mot) servent d'indices pour les mots croisés et « Relie le mot à sa définition ».</p>
+  games:`<p>Les jeux sont fabriqués avec les <b>mots de la fleur cochés dans l'onglet ⑤ Cartes</b>. Dans l'onglet ⑥, <b>✏️ Modifier la liste des mots</b> ouvre une fenêtre : clique sur un mot pour l'exclure des jeux seulement (barré en rouge ; les cartes ne changent pas) ; « ☐ Aucun » puis clic sur les mots voulus pour n'en garder que quelques-uns ; « ✔ Valider » refait les fiches, « Annuler » ne change rien. Les phrases trop longues sont écartées. Les <b>définitions</b> (clic droit sur un mot) servent d'indices pour les mots croisés et « Relie le mot à sa définition ».</p>
     <p><b>Fiches à imprimer</b> : coche les jeux voulus ; chaque jeu tient sur une page A4, avec « Prénom / Date », et les solutions sont à la fin. « 🔀 Mélanger à nouveau » fabrique d'autres grilles.</p>
     <p><b>Projeter</b> : le jeu s'affiche dans la fenêtre 📽️ (à la place de la fleur). Pour le <b>pendu</b>, tape les lettres au clavier (dans la fenêtre de projection ou ici) ; Entrée = mot suivant. Pour le <b>mot flash</b>, le mot s'affiche quelques secondes ; Espace = correction puis mot suivant. « 🌼 Revenir à la fleur » remet la fleur.</p>
     <p class="small">Jeux repris de l'appli « Mes dictées projetées » (A. D'ORIO).</p>`,
@@ -4836,20 +4839,14 @@ function buildGamesPane(){
   const G = state.games;
   const set = (fn, rebuild)=>{ fn(G); changed(); if(rebuild) buildGamesPane(); };
   const {mots, all} = gameWords();
-  const isOff = m=>G.excl.some(x=>String(x).toLowerCase() === m.texte.toLowerCase());
-  const toggle = m=>set(g=>{ g.excl = isOff(m) ? g.excl.filter(x=>String(x).toLowerCase() !== m.texte.toLowerCase()) : [...g.excl, m.texte]; }, true);
   const sel = (label, entries, get, put, cls)=>mk("div", {class:"field" + (cls ? " " + cls : "")}, mk("label", {class:"l"}, label),
     mk("select", {onchange:e=>set(g=>put(g, e.target.value))}, entries.map(([v, l])=>mk("option", {value:v, selected:String(get()) === String(v)}, l))));
   host.innerHTML = "";
   host.append(
     mk("div", {class:"card"},
       mk("h3", null, "🎲 Jeux sur les mots ", mk("button", {type:"button", class:"help", onclick:()=>modal("Aide", HELP.games)}, "?")),
-      mk("p", {class:"small", style:"margin:0"}, `${mots.length} mot${mots.length > 1 ? "s" : ""} dans les jeux` + (all.length > mots.length ? ` (sur ${all.length})` : "") + ` : ceux de la fleur cochés dans l'onglet ⑤ Cartes. Clique sur un mot pour l'exclure des jeux (barré en rouge) ou le remettre. Les définitions (clic droit sur un mot de la fleur) servent d'indices.`),
-      all.length ? mk("div", {class:"btns", style:"margin-top:8px"},
-        mk("button", {type:"button", class:"btn sm", onclick:()=>set(g=>g.excl = [], true)}, "☑ Tous"),
-        mk("button", {type:"button", class:"btn sm", onclick:()=>set(g=>g.excl = all.map(m=>m.texte), true)}, "☐ Aucun")) : null,
-      all.length ? mk("div", {class:"gm-words"}, all.map(m=>mk("button", {type:"button", class:"chip" + (m.indice ? " def" : "") + (isOff(m) ? " off" : ""),
-        title:(isOff(m) ? "Exclu des jeux — clic pour le remettre" : "Clic pour l'exclure des jeux") + (m.indice ? "\nDéfinition : " + m.indice : ""), onclick:()=>toggle(m)}, m.texte))) : null),
+      mk("p", {class:"small", style:"margin:0"}, `${mots.length} mot${mots.length > 1 ? "s" : ""} dans les jeux` + (all.length > mots.length ? ` (sur ${all.length})` : "") + ` : ceux de la fleur cochés dans l'onglet ⑤ Cartes. Les définitions (clic droit sur un mot de la fleur) servent d'indices.`),
+      all.length ? mk("button", {type:"button", class:"btn full", style:"margin-top:8px", onclick:openWordsWin}, "✏️ Modifier la liste des mots compris dans les jeux") : null),
     mk("div", {class:"card"},
       mk("h3", null, "🖨️ Fiches à imprimer"),
       mk("div", {class:"gm-checks"}, JEUX.map(([k, l])=>mk("label", {class:"check"}, mk("input", {type:"checkbox", checked:!!G.on[k], onchange:e=>set(g=>g.on[k] = e.target.checked)}), l))),
@@ -4883,6 +4880,55 @@ function buildGamesPane(){
   updateGameStatus();
 }
 
+/* Fenêtre « mots compris dans les jeux » : un clic barre / remet un mot sans rien refabriquer ;
+   les fiches ne sont refaites qu'à « Valider » (ordinateurs lents). Ne se ferme que par Valider ou Annuler. */
+function openWordsWin(){
+  const {all} = gameWords();
+  const low = t=>String(t).toLowerCase();
+  const off = new Set(state.games.excl.map(low));
+  const back = el("div", "modal-back");
+  const box = el("div", "modal wordswin"); box.setAttribute("role", "dialog");
+  const count = el("div", "ww-count");
+  const upd = ()=>{ const n = all.filter(m=>!off.has(low(m.texte))).length; count.textContent = `${n} mot${n > 1 ? "s" : ""} retenu${n > 1 ? "s" : ""} sur ${all.length}`; };
+  const q = el("input"); q.type = "text"; q.placeholder = "🔍 Chercher un mot";
+  const list = el("div", "ww-list");
+  const chips = all.map(m=>{
+    const c = el("button", "chip" + (m.indice ? " def" : "") + (off.has(low(m.texte)) ? " off" : ""), m.texte);
+    c.type = "button";
+    c.title = "Clic : exclure des jeux / remettre" + (m.indice ? "\nDéfinition : " + m.indice : "");
+    c.onclick = ()=>{ const k = low(m.texte); if(off.has(k)) off.delete(k); else off.add(k); c.classList.toggle("off", off.has(k)); upd(); };
+    list.append(c);
+    return {m, c};
+  });
+  const visible = ()=>chips.filter(x=>x.c.style.display !== "none");
+  q.oninput = ()=>{ const t = sansAccent(q.value.trim()).toLowerCase(); chips.forEach(x=>x.c.style.display = !t || sansAccent(x.m.texte).toLowerCase().includes(t) ? "" : "none"); };
+  const allBtn = el("button", "btn sm", "☑ Tous"), noneBtn = el("button", "btn sm", "☐ Aucun");
+  allBtn.type = noneBtn.type = "button";
+  allBtn.title = noneBtn.title = "S'applique aux mots affichés (ceux de la recherche, s'il y en a une)";
+  allBtn.onclick = ()=>{ visible().forEach(x=>{ off.delete(low(x.m.texte)); x.c.classList.remove("off"); }); upd(); };
+  noneBtn.onclick = ()=>{ visible().forEach(x=>{ off.add(low(x.m.texte)); x.c.classList.add("off"); }); upd(); };
+  const cancel = el("button", "btn", "Annuler"), ok = el("button", "btn primary", "✔ Valider");
+  cancel.type = ok.type = "button";
+  const onKey = e=>{ if(e.key === "Escape"){ e.stopPropagation(); e.preventDefault(); } };
+  const close = ()=>{ back.remove(); document.removeEventListener("keydown", onKey, true); };
+  cancel.onclick = close;
+  ok.onclick = ()=>{
+    const present = new Set(all.map(m=>low(m.texte)));
+    // mots exclus absents de la fleur pour l'instant : gardés ; mots de la fleur : selon les choix de la fenêtre
+    state.games.excl = [...state.games.excl.filter(x=>!present.has(low(x))), ...all.filter(m=>off.has(low(m.texte))).map(m=>m.texte)];
+    close(); changed(); buildGamesPane();
+    toast("Liste des mots des jeux mise à jour ✔");
+  };
+  const bar = el("div", "ww-bar"); bar.append(q, allBtn, noneBtn);
+  const foot = el("div", "mfoot"); foot.append(count, cancel, ok);
+  box.append(el("h2", "", "✏️ Mots compris dans les jeux"),
+    el("p", "small", "Clique sur un mot pour l'exclure des jeux (barré en rouge) ou le remettre. Les cartes de l'onglet ⑤ ne changent pas. Les fiches sont refaites quand tu cliques sur « Valider »."),
+    bar, list, foot);
+  back.append(box);
+  document.body.append(back);
+  document.addEventListener("keydown", onKey, true);
+  upd(); q.focus();
+}
 /* ---------- Projection d'un jeu (même fenêtre 📽️ que la fleur) ---------- */
 function readGame(){ try { return JSON.parse(localStorage.getItem(GAME_KEY)) || null; } catch(e){ return null; } }
 function writeGame(g){

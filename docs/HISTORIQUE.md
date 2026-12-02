@@ -119,3 +119,7 @@
 ## Itération 11 bis — 02/12/2026
 - Demande : tests de l'itération 11 tous OK. Dans l'onglet ⑥, cliquer sur un mot pour le barrer en rouge et l'exclure des jeux (réponses 1a : jeux seulement, cartes inchangées ; 2a : boutons Tous / Aucun ; 3a : tout de suite).
 - Fait : mots cliquables (barré rouge = exclu, reclic = remis), boutons « ☑ Tous » / « ☐ Aucun », compteur « N mots dans les jeux (sur M) », barre de défilement de la liste harmonisée en thème sombre.
+
+## Itération 11 ter — 02/12/2026
+- Demande : un clic sur un mot bas dans la liste faisait remonter la liste ; bouton « Modifier la liste des mots compris dans les jeux » ouvrant une fenêtre dédiée, fiches refaites seulement à la validation (ordinateurs lents). Réponses 1b, 2b, 3a, 4a, 5a.
+- Fait : l'onglet ⑥ montre un résumé + le bouton ✏️ ; fenêtre avec grandes étiquettes (barré rouge = exclu), recherche, « ☑ Tous » / « ☐ Aucun » (sur les mots affichés), compteur en direct, définition au survol ; un clic ne redessine rien (plus de remontée) ; fermeture seulement par « ✔ Valider » (fiches refaites une seule fois) ou « Annuler » (rien ne change) ; Échap et clic à côté ne ferment pas.

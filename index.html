@@ -62,7 +62,7 @@ body.simple .adv{display:none!important}
 /* ============ STRUCTURE ============ */
 .app{display:grid;grid-template-columns:420px minmax(0,1fr);height:calc(100vh - 56px)}
 .panel{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--border)}
-.tabs{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;border-bottom:1px solid var(--border)}
+.tabs{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;border-bottom:1px solid var(--border)}
 .tab{border:0;border-bottom:3px solid transparent;background:none;padding:12px 4px;font-weight:700;font-size:14px;color:var(--muted)}
 .tab.on{color:var(--accent);border-bottom-color:var(--accent)}
 .pane{display:none;flex:1;overflow:auto;padding:14px 16px 70px}
@@ -345,11 +345,157 @@ body.projmode #projBar{display:flex}
   .app{grid-template-columns:1fr;height:auto}
 }
 
+/* ============ JEUX (itération 11) : fiches reprises de « Mes dictées projetées » ============ */
+.feuille.gz {-webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.gz .grille-meles td.trouve {color: #8e0000; }
+.gz .contenu-feuille {width: 186mm; }
+.feuille.gz {width: 210mm; height: 297mm; padding: 13mm 12mm; background: #fff; color: #111; box-shadow: 0 2px 10px rgba(0,0,0,.25); overflow: hidden; font-size: 13pt; }
+.feuille.gz.solution {background: #fbfbf4; }
+.gz .entete-fiche {display: flex; justify-content: space-between; font-family: system-ui, sans-serif; font-size: 12pt; margin-bottom: 6mm; }
+.gz .titre-jeu {font-family: "Marelle", cursive; font-weight: normal; font-size: 24pt; margin: 0 0 3mm; text-decoration: underline; text-underline-offset: 0.15em; }
+.gz .consigne {font-family: "Marelle", cursive; font-size: 15pt; margin: 0 0 7mm; }
+.gz .grille-meles, .gz .grille-croises {border-collapse: collapse; margin: 0 auto; }
+.gz .grille-meles td {width: var(--cell); height: var(--cell); border: 0.3mm solid #555; text-align: center; vertical-align: middle; font-family: Arial, sans-serif; font-weight: bold; font-size: calc(var(--cell) * 0.55); padding: 0; }
+.gz .liste-mots-jeu {display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 6mm; margin-top: 8mm; font-family: "Marelle", cursive; font-size: 16pt; }
+.gz .grille-croises {display: grid; width: max-content; }
+.gz .grille-croises .pleine {position: relative; background: #fff; outline: 0.4mm solid #222; outline-offset: -0.2mm; }
+.gz .grille-croises .gnum {position: absolute; left: 0.4mm; top: 0.1mm; font-family: Arial, sans-serif; font-size: calc(var(--cell) * 0.28); line-height: 1; }
+.gz .grille-croises .lettre {display: flex; align-items: center; justify-content: center; height: 100%; font-family: Arial, sans-serif; font-weight: bold; font-size: calc(var(--cell) * 0.55); color: #c62828; }
+.gz .indices-croises {display: grid; grid-template-columns: 1fr; gap: 4mm; margin-top: 7mm; font-family: "Marelle", cursive; font-size: 13pt; line-height: 1.7; }
+.gz .indices-croises h4 {margin: 0 0 2mm; font-family: system-ui, sans-serif; font-size: 12pt; }
+.gz .indices-croises ol {margin: 0; padding-left: 8mm; }
+.gz .cadre-mots {display: flex; flex-wrap: wrap; justify-content: center; gap: 3mm 9mm; border: 0.4mm solid #333; border-radius: 3mm; padding: 5mm; font-family: "Marelle", cursive; font-size: 19pt; margin-bottom: 8mm; }
+.gz .lignes-reponse {font-family: "Marelle", cursive; font-size: 18pt; padding-left: 12mm; margin: 0; }
+.gz .lignes-reponse li {height: 15mm; border-bottom: 0.3mm solid #999; width: 110mm; display: list-item; }
+.gz .lignes-reponse .reponse {color: #c62828; }
+.gz .jeu-lettres {font-family: "Marelle", cursive; font-size: 17pt; }
+.gz .jeu-lettres .ligne-lettres {display: grid; grid-template-columns: 10mm 1fr auto 52mm; align-items: end; gap: 2mm; min-height: 17mm; line-height: 1.6; }
+.gz .jeu-lettres .ligne-ecrire {display: inline-block; height: 1.3em; border-bottom: 0.3mm solid #777; color: #c62828; }
+.feuille.gz .jeu-lettres .ligne-ecrire:not(:empty) {color: #111; }
+.feuille.gz.solution .jeu-lettres .ligne-ecrire {color: #c62828; }
+.gz .grille-meles td.grise {background: #d6d6d6; }
+.gz .grille-meles td.mystere {color: #0d47a1; text-decoration: underline; background: #e3f2fd; }
+.gz .ligne-mystere {font-family: "Marelle", cursive; font-size: 17pt; margin-top: 6mm; }
+.gz .ligne-mystere .ligne-ecrire {display: inline-block; min-width: 70mm; border-bottom: 0.3mm solid #777; color: #c62828; }
+.gz .liste-boites {display: grid; grid-template-columns: 1fr 1fr; gap: 9mm 8mm; margin-top: 4mm; }
+.gz .ligne-boite {display: flex; align-items: center; gap: 3mm; font-family: "Marelle", cursive; font-size: 17pt; }
+.gz .boite {display: inline-flex; align-items: center; height: 21mm; }
+.gz .boite .case {width: 6.5mm; border: 0.35mm solid #333; margin-left: -0.35mm; display: flex; align-items: center; justify-content: center; font-family: "Andika", sans-serif; font-size: 13pt; color: #c62828; }
+.gz .boite .case.petite {height: 7mm; }
+.gz .boite .case.haute {height: 14mm; transform: translateY(-3.5mm); align-items: flex-end; padding-bottom: 1mm; }
+.gz .boite .case.basse {height: 14mm; transform: translateY(3.5mm); align-items: flex-start; padding-top: 1mm; }
+.gz .boite .espace-boite {width: 4mm; text-align: center; }
+.gz .jeu-manquantes .ligne-manquante {display: grid; grid-template-columns: 10mm 1fr 8mm 58mm; align-items: center; gap: 2mm; min-height: 19mm; }
+.gz .indice-manquant {font-family: "Marelle", cursive; font-size: 11.5pt; line-height: 1.7; color: #444; }
+.gz .sous-titre-jeu {font-family: "Marelle", cursive; font-size: 16pt; margin: -1mm 0 3mm; color: #333; }
+.gz .lettres-trous {font-family: "Andika", sans-serif; font-size: 20pt; letter-spacing: 0.08em; }
+.gz .trou-lettre {display: inline-block; min-width: 0.65em; border-bottom: 0.4mm solid #333; margin: 0 0.06em; text-align: center; color: #c62828; }
+.gz .jeu-manquantes, .gz .jeu-bonmot, .gz .phrases-trous {font-family: "Marelle", cursive; font-size: 17pt; }
+.gz .jeu-manquantes .ligne-ecrire {display: inline-block; height: 1.3em; border-bottom: 0.3mm solid #777; color: #c62828; font-family: "Marelle", cursive; }
+.gz .phrases-trous {padding-left: 9mm; line-height: 2.3; margin: 0; }
+.gz .trou-phrase {display: inline-block; min-width: 34mm; border-bottom: 0.35mm solid #333; text-align: center; color: #c62828; line-height: 1.2; }
+.gz .jeu-relie {display: grid; grid-template-columns: 0.75fr 1.45fr; column-gap: 24mm; font-family: "Marelle", cursive; font-size: 14pt; }
+.gz .item-relie {display: flex; justify-content: space-between; align-items: center; gap: 3mm; min-height: 20mm; }
+.gz .col-indices .item-relie {justify-content: flex-start; line-height: 1.75; }
+.gz .item-relie .point {font-size: 10pt; color: #333; }
+.gz .solution-relie {grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 3mm 9mm; margin-top: 6mm; color: #c62828; font-size: 17pt; }
+.gz .jeu-bonmot {padding-left: 10mm; line-height: 2.2; margin: 0; }
+.gz .choix-bonmot {display: inline-block; min-width: 42mm; }
+.gz .choix-bonmot.juste {color: #c62828; }
+.gz .choix-bonmot .cercle {border: 0.4mm solid #c62828; border-radius: 50%; padding: 0 2mm; }
+.gz .lettres-melangees {white-space: nowrap; }
+.gz .jeu-script .ligne-script {display: flex; align-items: center; gap: 4mm; margin-bottom: 2mm; }
+.gz .mot-script {width: 48mm; font-family: "Andika", sans-serif; font-size: 17pt; }
+.gz .bande-seyes {display: block; }
+.gz .jeu-anime {position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vh; font-family: "Marelle", cursive; color: #111; }
+.gz .pendu-haut {display: flex; align-items: center; gap: 6vw; }
+.gz .neige {height: 45vh; }
+.gz .pendu-info {font-family: system-ui, sans-serif; font-size: 3.2vh; display: flex; flex-direction: column; gap: 1.5vh; }
+.gz .pendu-compteur {font-family: system-ui, sans-serif; font-size: 2.6vh; color: #777; }
+.gz .pendu-essais {display: flex; flex-wrap: wrap; gap: 1vh; max-width: 30vw; font-family: "Andika", sans-serif; font-size: 4vh; }
+.gz .pendu-essais .faux {color: #c62828; text-decoration: line-through; }
+.gz .pendu-essais .bon {color: #2e7d32; }
+.gz .pendu-reste {font-weight: 600; }
+.gz .pendu-mot {display: flex; gap: 1.6vw; font-size: 11vh; }
+.gz .pendu-lettre {min-width: 0.75em; text-align: center; border-bottom: 0.6vh solid #333; line-height: 1.3; }
+.gz .pendu-mot.gagne {color: #2e7d32; }
+.gz .pendu-mot.perdu {color: #c62828; }
+.gz .flash-mot {font-size: 20vh; }
+.gz .flash-mot.correction {color: #2e7d32; }
+.gz .flash-cache {font-size: 7vh; color: #555; }
+.gz .jeu-projete { position: absolute; left: 50%; top: 50%; width: 190mm; transform-origin: 50% 50%; color: #111; }
+#gamesView{display:none;position:absolute;inset:0;overflow:auto;padding:24px;flex-direction:column;align-items:center;gap:14px}
+body.gamesmode #gamesView{display:flex}
+body.gamesmode .hint,body.gamesmode #zoomBar{display:none}
+body.gamesmode #sheetWrap{visibility:hidden;position:absolute;left:-30000px;top:0}
+.gm-info{width:210mm;max-width:100%;display:flex;flex-direction:column;gap:6px}
+.gm-alert{background:#fff7e0;color:#5b4300;border:1px solid #f0d58c;border-radius:10px;padding:8px 12px;font-size:13px}
+.gm-empty{text-align:center;color:var(--muted);font-weight:700;padding:40px 10px}
+.gm-pages{display:flex;flex-direction:column;gap:18px;align-items:center}
+.gm-words{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px;max-height:150px;overflow:auto}
+.gm-words .chip{cursor:default;font-size:12px}
+.gm-words .chip.def{border-color:#16a34a}
+.gm-words .chip.def::after{content:" 📖";font-size:10px}
+.gm-checks{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.gm-checks .check{padding:3px 0;font-size:13px}
+#gameProj{display:none}
+.gz .pendu-lettre.sep{border-bottom-color:transparent;min-width:.45em}
+body.projmode.gamemode #gameProj{display:block;position:fixed;inset:0;background:#fff;z-index:940;overflow:hidden}
+body.projmode.gamemode #revealBtn{display:none}
+#printArea.games .feuille{width:186mm;height:271mm;padding:0;box-shadow:none;background:#fff;break-after:page;page-break-after:always;break-inside:avoid}
+#printArea.games .feuille:last-child{break-after:auto;page-break-after:auto}
+
+/* ============ BIBLIOTHÈQUE (itération 11) ============ */
+.modal.libwin{max-width:1180px;width:96vw;height:90vh;display:flex;flex-direction:column;padding:16px 18px}
+.lib-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lib-head h2{margin:0;font-size:19px;margin-right:auto}
+.lib-tabs button{padding:8px 12px}
+.lib-bar{display:flex;gap:8px;margin-bottom:8px}
+.lib-bar input{flex:1}
+.lib-bar select{width:auto}
+.lib-tags{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-bottom:8px}
+.lib-tags .small{margin:0 6px 0 0}
+.chip.sel{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.lib-body{flex:1;overflow:auto;padding:2px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.lcard{position:relative;display:flex;flex-direction:column;gap:4px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);padding:8px}
+.lcard.cur{outline:3px solid var(--accent)}
+.lcard.sel{background:var(--accent-soft)}
+.lcard.dragging{opacity:.4}
+.lcard.dropto{outline:3px dashed var(--accent)}
+.lcard>input[type=checkbox]{position:absolute;left:12px;top:12px;width:20px;height:20px;z-index:2;accent-color:var(--accent)}
+.lthumb{display:flex;align-items:center;justify-content:center;aspect-ratio:210/297;border:1px solid var(--border);border-radius:8px;background:#fff;padding:0;overflow:hidden}
+button.lthumb:hover{outline:2px solid var(--accent)}
+.lthumb img{width:100%;height:100%;object-fit:contain}
+.lthumb-ph{font-size:46px}
+.lname{font-weight:700;font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lmeta{font-size:11px;color:var(--muted)}
+.ltags{display:flex;flex-wrap:wrap;gap:3px;min-height:4px}
+.ltag{font-size:11px;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:1px 8px;font-weight:700}
+.lacts{display:flex;flex-wrap:wrap;gap:4px}
+.lacts .ibtn{min-width:30px;height:30px;font-size:14px;padding:0 4px;flex:1}
+.lacts .danger-i:hover{background:var(--danger-bg)}
+.lcard.trashed .lthumb{opacity:.6}
+.lib-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--border);padding-top:10px;margin-top:10px}
+.lib-sp{flex:1}
+.lib-empty{text-align:center;font-size:16px;font-weight:700;color:var(--muted);padding:40px 10px 10px}
+.center-t{text-align:center}
+.lib-cycle{margin:16px 0 8px;font-size:15px}
+.mcard{display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid var(--border);border-radius:12px;background:var(--panel2);padding:12px;text-align:center}
+.mcard:hover{outline:2px solid var(--accent)}
+.mheart{border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#1f2937;padding:6px;line-height:1.1}
+.mpetals{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.mpetals span{font-size:11px;font-weight:700;color:#1f2937;border-radius:10px;padding:2px 8px}
+.mcard .lname{white-space:normal}
+
 /* Signature = lien vers la vitrine (nouvel onglet) : discrète au repos, soulignée au survol */
 a[data-lien-vitrine] { pointer-events: auto !important; cursor: pointer; text-decoration: none; }
 a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration: underline; }
 </style>
 <style id="pageStyle"></style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3557c5">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <!-- Icône de l'onglet : gérée depuis l'administration de la vitrine (ne rien modifier ici) -->
 <script>
 (function () {
@@ -377,13 +523,14 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
   <button type="button" class="ibtn optall" id="optAllBtn" title="Remet toute la fleur en disposition automatique (garde le texte, les polices et les couleurs)">✨ Tout optimiser</button>
   <button type="button" class="help" data-help="opt">?</button>
   <div class="tbgroup">
+    <button type="button" class="tbtn" id="libBtn" title="Ma bibliothèque de fleurs">📚<span class="tblabel"> Bibliothèque</span></button>
     <button type="button" class="tbtn" id="saveBtn" title="Enregistrer la fleur dans un fichier (Ctrl+S)">💾<span class="tblabel"> Enregistrer</span></button>
     <button type="button" class="tbtn" id="openBtn" title="Ouvrir une fleur enregistrée (y compris de l'ancienne version)">📂<span class="tblabel"> Ouvrir</span></button>
     <button type="button" class="tbtn" id="newBtn" title="Nouvelle fleur vide">🌼<span class="tblabel"> Nouvelle fleur</span></button>
     <button type="button" class="tbtn" id="projTopBtn" title="Projeter au tableau (nouvelle fenêtre mise à jour en direct)">📽️<span class="tblabel"> Projeter</span></button>
     <button type="button" class="tbtn" id="resetBtn" title="Remettre la fleur d'exemple">↺<span class="tblabel"> Exemple</span></button>
     <button type="button" class="help" data-help="save" style="align-self:center">?</button>
-    <input type="file" id="fileIn" accept=".generafleur,.json,application/json" hidden>
+    <input type="file" id="fileIn" accept=".generafleur,.generafleurs,.json,application/json" hidden>
   </div>
   <div class="seg stu" role="group" aria-label="Version de la fleur">
     <button type="button" data-student="0" title="Version complète (enseignant) : tous les mots visibles">👩‍🏫<span class="tblabel"> Complète</span></button>
@@ -408,6 +555,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     <button type="button" class="tab" data-tab="trous">③ À compléter</button>
     <button type="button" class="tab" data-tab="sortie">④ Imprimer</button>
     <button type="button" class="tab" data-tab="cartes">⑤ Cartes</button>
+    <button type="button" class="tab" data-tab="jeux">⑥ Jeux</button>
   </nav>
 
   <!-- ===================== ONGLET 1 : CONTENU ===================== -->
@@ -536,6 +684,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
         <label class="check"><input type="checkbox" data-k="style.shadow"> Ombre</label>
         <label class="check"><input type="checkbox" data-k="style.hand"> Aspect légèrement dessiné</label>
       </div>
+      <label class="check" title="Sinon, un pétale très rempli devient un peu plus grand qu'un pétale presque vide (fleur en étoile)"><input type="checkbox" id="equalChk"> Pétales de taille égale</label>
       <label class="check"><input type="checkbox" data-k="style.numbers"> Numéroter les pétales</label>
       <details class="more adv">
         <summary>Déplacer toute la fleur</summary>
@@ -660,6 +809,14 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       </div>
       <p class="small">Projeter au tableau : bouton 📽️ de la barre du haut.</p>
     </div>
+    <div class="card">
+      <h3>📶 Utiliser sans Internet <button type="button" class="help" data-help="offline">?</button></h3>
+      <div class="btns">
+        <button type="button" class="btn" id="installBtn" title="Installer GénéraFleur comme une appli : icône sur le bureau, fonctionne sans Internet">📲 Installer l'appli</button>
+        <button type="button" class="btn" id="offlineBtn" title="Un seul fichier HTML à ouvrir sans connexion (clé USB, ordinateur de la classe)">⬇️ Télécharger l'appli (1 fichier)</button>
+      </div>
+      <p class="small" id="offlineNote">Pour une classe sans Internet : installe l'appli, ou télécharge-la en un seul fichier à ouvrir d'un double-clic.</p>
+    </div>
     <p class="small">Besoin d'une ancienne fonction ? <a href="ancienne.html" target="_blank" rel="noopener">Ouvrir l'ancienne version de GénéraFleur</a>.</p>
     <p class="small">Police Marelle : © Ministère de l'Éducation nationale, licence SIL Open Font License (<a href="fonts/LICENSE-Marelle.txt" target="_blank" rel="noopener">texte de la licence</a>).</p>
   </section>
@@ -714,12 +871,16 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       <button type="button" class="btn sm" id="addCardBtn">+ Ajouter une carte</button>
     </div>
   </section>
+
+  <!-- ===================== ONGLET 6 : JEUX ===================== -->
+  <section class="pane" id="pane-jeux"><div id="gamesPane"></div></section>
 </aside>
 
 <main class="preview" id="preview">
   <div class="hint">Clic : modifier · glisser : déplacer · Maj+clic ou glisser sur le fond : plusieurs éléments · Ctrl+A : tout · clic droit sur un mot : définition</div>
   <div id="sheetWrap"><div class="sheet" id="sheet"></div></div>
   <div id="cardsView"></div>
+  <div id="gamesView"></div>
   <div id="zoomBar"><button type="button" class="ibtn" id="zoomOut" title="Dézoomer (Ctrl + molette)">−</button><button type="button" class="ibtn" id="zoomReset" title="Taille normale"></button><button type="button" class="ibtn" id="zoomIn" title="Zoomer (Ctrl + molette)">+</button></div>
   <div id="hideBanner">🙈 Clique sur les mots à cacher (reclique pour les réafficher) <button type="button" class="btn sm primary" id="hideDoneBtn">✔ Terminé</button></div>
 </main>
@@ -734,6 +895,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
   <button type="button" class="btn" id="sortResetBtn" hidden>🔀 Recommencer</button>
   <button type="button" class="btn primary" id="sortCheckBtn" hidden>✔ Vérifier</button>
   <button type="button" class="btn primary" id="projFull">⛶ Plein écran</button></div>
+<div id="gameProj" class="gz"></div>
 <div id="sortStage"><svg id="sortSectors"></svg><div id="sortCols"></div><div id="sortTray"></div></div>
 <div id="exportHost"></div>
 <div id="printArea"></div>
@@ -743,7 +905,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 10 ter – mot encadré au survol";
+const APP_VERSION = "Itération 11 – bibliothèque, modèles, jeux, hors ligne";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
 const SORT = PROJ && new URLSearchParams(location.search).has("tri"); // fenêtre de tri des cartes
@@ -795,10 +957,11 @@ const HILITE = "#FFF59D";
 
 const HELP = {
   general:`<p><b>GénéraFleur</b> fabrique des fleurs lexicales : un mot au cœur, des familles de mots dans les pétales.</p>
-    <p>1. <b>Contenu</b> : écris le cœur et le texte des pétales.<br>2. <b>Apparence</b> : couleurs, police, formes, tige.<br>3. <b>À compléter</b> : mots à cacher pour la version élève.<br>4. <b>Imprimer</b> : imprimer, PDF.<br>5. <b>Cartes</b> : cartes de vocabulaire et tri en projection.</p>
+    <p>1. <b>Contenu</b> : écris le cœur et le texte des pétales.<br>2. <b>Apparence</b> : couleurs, police, formes, tige.<br>3. <b>À compléter</b> : mots à cacher pour la version élève.<br>4. <b>Imprimer</b> : imprimer, PDF, image, utiliser sans Internet.<br>5. <b>Cartes</b> : cartes de vocabulaire et tri en projection.<br>6. <b>Jeux</b> : mots mêlés, mots croisés, pendu… avec les mots de la fleur.</p>
+    <p>📚 <b>Bibliothèque</b> : toutes tes fleurs, rangées automatiquement, et des modèles prêts par cycle.</p>
     <p>Sur la fleur : glisser = déplacer · Maj+clic ou cliquer-glisser sur le fond = sélectionner plusieurs éléments · Ctrl+A = tout sélectionner · clic droit sur un mot = définition.</p>
     <p>Raccourcis : Ctrl+Z annuler · Ctrl+Y rétablir · Ctrl+S enregistrer · Ctrl+P imprimer · Ctrl+B gras · Ctrl+I italique · Ctrl+U souligné.</p>
-    <p class="small">Version : ${APP_VERSION}</p>`,
+    <p class="small">Version : ${APP_VERSION}${typeof window.GF_OFFLINE === "string" ? " — fichier hors ligne téléchargé le " + window.GF_OFFLINE : ""}</p>`,
   mode:`<p><b>Simple</b> : seuls les réglages essentiels sont affichés.</p><p><b>Avancé</b> : tous les réglages (police, taille, position et rotation de chaque pétale, réglages du cœur et de la tige…).</p>`,
   opt:`<p>Par défaut, la fleur se dispose <b>toute seule</b> : taille, position et taille du texte sont calculées automatiquement.</p>
     <p>Dès que tu changes à la main la taille, la position, la rotation ou la taille du texte d'un élément, c'est ton réglage qui compte.</p>
@@ -821,7 +984,7 @@ const HELP = {
     <p class="small">Pictogrammes : Sergio Palao, ARASAAC (Gouvernement d'Aragon), licence CC BY-NC-SA. La mention s'ajoute toute seule en bas de la fiche quand un pictogramme est utilisé.</p>`,
   print:`<p><b>1 fleur par feuille</b> : la fiche telle que tu la vois.</p>
     <p><b>2 fleurs par feuille</b> : la même fleur est imprimée deux fois côte à côte sur une feuille A4 paysage, avec un trait pour découper (une demi-feuille par élève). Conseil : choisis la page « A4 portrait » (onglet Apparence) pour que chaque fleur remplisse bien sa moitié.</p>
-    <p>Le PDF suit ce même choix. L'image PNG contient toujours une seule fleur.</p>`,
+    <p>Le PDF et l'image PNG suivent ce même choix.</p>`,
   gaps:`<p>Une fleur « à compléter » se prépare en 4 étapes (onglet ③) :</p>
     <p><b>1. Choisir les mots à cacher</b> : bouton « 🙈 Choisir les mots à cacher », puis clique sur les mots de la fleur (ils s'encadrent au survol). Un mot caché est barré en rouge ; reclique pour le réafficher. Les étiquettes de l'onglet font la même chose. Un clic cache l'expression entière (ex. « pomme de pin »).</p>
     <p><b>2. Niveau</b> : ★ première lettre + une case par lettre ; ★★ une ligne ; ★★★ pétale vide avec des lignes (le titre reste). Une image devant un mot caché reste visible.</p>
@@ -835,7 +998,17 @@ const HELP = {
   sort:`<p>Le tri s'ouvre dans une fenêtre à glisser sur le vidéoprojecteur (ou le tableau interactif).</p>
     <p>Les cartes mélangées sont en bas. On les fait glisser à la souris ou au doigt dans les <b>pétales</b> (seuls les titres sont affichés) ou dans des <b>colonnes</b> (une par famille de couleurs).</p>
     <p>Pendant le tri, les cartes sont blanches. <b>✔ Vérifier</b> montre leurs couleurs et entoure en vert les cartes bien placées, en rouge les autres (qu'on peut redéplacer). <b>🔀 Recommencer</b> remet les cartes en bas.</p>`,
-  save:`<p><b>Enregistrer</b> crée un fichier <i>.generafleur</i> (sur ton ordinateur ou une clé USB). <b>Ouvrir</b> le recharge plus tard, ici ou sur un autre ordinateur.</p><p>La fleur en cours est aussi gardée automatiquement dans ce navigateur, mais elle peut être effacée si tu vides l'historique : enregistre un fichier pour ne rien perdre.</p>`
+  games:`<p>Les jeux sont fabriqués avec les <b>mots de la fleur cochés dans l'onglet ⑤ Cartes</b> (décoche une carte pour retirer un mot des jeux). Les phrases trop longues sont écartées. Les <b>définitions</b> (clic droit sur un mot) servent d'indices pour les mots croisés et « Relie le mot à sa définition ».</p>
+    <p><b>Fiches à imprimer</b> : coche les jeux voulus ; chaque jeu tient sur une page A4, avec « Prénom / Date », et les solutions sont à la fin. « 🔀 Mélanger à nouveau » fabrique d'autres grilles.</p>
+    <p><b>Projeter</b> : le jeu s'affiche dans la fenêtre 📽️ (à la place de la fleur). Pour le <b>pendu</b>, tape les lettres au clavier (dans la fenêtre de projection ou ici) ; Entrée = mot suivant. Pour le <b>mot flash</b>, le mot s'affiche quelques secondes ; Espace = correction puis mot suivant. « 🌼 Revenir à la fleur » remet la fleur.</p>
+    <p class="small">Jeux repris de l'appli « Mes dictées projetées » (A. D'ORIO).</p>`,
+  offline:`<p><b>📲 Installer l'appli</b> (Chrome, Edge) : GénéraFleur s'ouvre depuis une icône, dans sa propre fenêtre, et fonctionne <b>même sans Internet</b>. Elle se met à jour toute seule dès qu'Internet revient. Ta bibliothèque est la même que sur le site.</p>
+    <p><b>⬇️ Télécharger l'appli (1 fichier)</b> : un fichier HTML qui contient tout. Copie-le sur une clé USB ou sur l'ordinateur de la classe et double-clique dessus : pas besoin d'Internet. Sa bibliothèque est séparée : passe tes fleurs de l'une à l'autre avec 📚 → 💾 Sauvegarder / 📥 Importer. Il ne se met pas à jour tout seul.</p>
+    <p class="small">Sans Internet, la recherche de pictogrammes ARASAAC ne fonctionne pas (les images déjà dans tes fleurs, oui).</p>`,
+  save:`<p><b>📚 Bibliothèque</b> : chaque fleur que tu crées ou modifies y est rangée <b>toute seule</b>, avec sa miniature. Tu peux y chercher, ranger (glisser), renommer, dupliquer, étiqueter (ex. « CE1 », « Période 2 »), partager ou supprimer tes fleurs (corbeille gardée 30 jours). Elle contient aussi des <b>modèles</b> prêts par cycle.</p>
+    <p>La bibliothèque est rangée dans ce navigateur : pense à la <b>sauvegarder</b> (un seul fichier, à garder sur une clé USB). Un rappel s'affiche tous les 15 jours (réglable : 📚 → ⚙️ Réglages).</p>
+    <p><b>💾 Enregistrer</b> crée un fichier <i>.generafleur</i> avec la fleur en cours. <b>📂 Ouvrir</b> ouvre une fleur (elle entre dans ta bibliothèque) ou un fichier de plusieurs fleurs (.generafleurs).</p>
+    <p><b>🌼 Nouvelle fleur</b> et <b>↺ Exemple</b> ne font rien perdre : la fleur précédente reste dans la bibliothèque.</p>`
 };
 
 /* =========================================================
@@ -868,7 +1041,7 @@ function example(){
     petals:data.map((d,i)=>Object.assign(petalDefaults(), {title:d[0], html:d[1], color:c[i]})),
     style:{palette:"pastel", shape:"classic", orient:"radial", font:"Calibri", upper:false, align:"center", lineHeight:1.25,
            flowerSize:100, spacing:100, textMax:100, border:"#ffffff", borderWidth:4,
-           shadow:true, hand:false, numbers:false, underline:true, sameSize:false, globalX:0, globalY:0},
+           shadow:true, hand:false, numbers:false, underline:true, sameSize:false, globalX:0, globalY:0, petalSizes:"auto"},
     stem:{on:true, color:"#6AA84F", leafColor:"#6AA84F", leafL:true, leafR:true, leafSize:100,
           width:100, height:100, curve:"wave", dx:0, dy:0, z:0},
     page:"A4P",
@@ -876,7 +1049,10 @@ function example(){
     defs:[], showDefs:true,
     images:[], perPage:"1",
     student:false, gap:{level:"1", bank:false, cut:false},
-    cards:{items:[], fams:[], show:"both", size:"L", order:"flower", copies:"1", colored:true, sortMode:"petals", seed:1}
+    cards:{items:[], fams:[], show:"both", size:"L", order:"flower", copies:"1", colored:true, sortMode:"petals", seed:1},
+    games:{on:{meles:true, croises:true, alpha:true, lettres:true, boites:false, manquantes:false, relie:false, bonmot:false, script:false},
+           niveau:"facile", taille:0, premiere:false, mystere:"", ratio:0.34, repetitions:2, modele:false, graine:1,
+           projeter:"meles", solutions:false, maxErreurs:8, duree:3}
   };
 }
 
@@ -952,8 +1128,12 @@ function normalize(raw){
   if(raw.stem && typeof raw.stem.leaves === "boolean" && raw.stem.leafL === undefined){
     raw.stem.leafL = raw.stem.leafR = raw.stem.leaves;
   }
+  // Fleurs d'avant l'itération 11 : pétales de taille égale gardés (« keep ») jusqu'au prochain ✨ Tout optimiser.
+  const legacy = Array.isArray(raw.petals) && !(raw.style && typeof raw.style.petalSizes === "string");
   const s = merge(example(), raw);
   s.v = 2;
+  if(legacy) s.style.petalSizes = "keep";
+  if(!["auto","equal","keep"].includes(s.style.petalSizes)) s.style.petalSizes = "auto";
   if(!PAGES[s.page]) s.page = "A4L";
   if(!FONTS[s.style.font]) s.style.font = "Calibri";
   if(!SHAPES[s.style.shape]) s.style.shape = "classic";
@@ -1051,10 +1231,12 @@ function changed(structural){
   clearTimeout(saveTimer); saveTimer = setTimeout(saveLocal, 120);
   clearTimeout(histTimer); histTimer = setTimeout(pushHistory, 500);
   updateUndo();
+  if(typeof libSchedule === "function") libSchedule();
 }
 function restore(snap){
   state = normalize(JSON.parse(snap));
   syncControls(); buildPetalCards(); render(); saveLocal(); updateUndo();
+  libSchedule();
 }
 function undo(){
   if(histTimer) pushHistory();
@@ -1189,18 +1371,34 @@ function ellExtent(ax, ay, t){ return Math.hypot(ax * Math.cos(t), ay * Math.sin
      dont la base passe sous un petit cœur ; ils se chevauchent un peu à la base.
    - Droits : pétales à l'horizontale, collés au cœur.
    Unité : largeur d'un pétale = 1. Le cœur garde toujours une taille raisonnable. */
+/* Fleur équilibrée (itération 11) : un pétale très rempli devient un peu plus long et plus large,
+   un pétale presque vide un peu plus petit. Écarts volontairement faibles : l'harmonie d'abord. */
+function petalWeights(){
+  const n = state.petals.length;
+  if(state.style.orient === "upright" || state.style.petalSizes !== "auto") return Array(n).fill(1);
+  const raw = state.petals.map((p, i)=>{
+    const t = htmlText(p.html).length;
+    const lines = (p.html.match(/<br|<div|<li|<p[\s>]/gi) || []).length;
+    const imgs = (p.html.match(/<img/gi) || []).length + state.images.filter(im=>im.petal === i).length * 2;
+    return Math.sqrt(t + lines * 6 + imgs * 12 + p.title.trim().length * 0.4 + 14);
+  });
+  const m = raw.reduce((a, b)=>a + b, 0) / n;
+  return raw.map(x=>clamp(Math.pow(x / m, 0.75), 0.86, 1.18));
+}
 function layout(pg, top, bottomLimit){
   const n = state.petals.length;
   const radial = state.style.orient !== "upright";
   const sp = state.style.spacing / 100;
   const angles = [...Array(n)].map((_, i)=> -Math.PI/2 + i * 2 * Math.PI / n);
   let cR, len, R, axis;
+  const f = radial ? petalWeights() : Array(n).fill(1);       // longueur relative de chaque pétale
+  const g = f.map(x=>1 + (x - 1) * 0.35);                     // largeur relative (varie moins)
   if(radial){
     cR = 0.5;                                                 // rayon du cœur
     const need = 0.425 / Math.sin(Math.PI / n);               // voisins pas trop serrés à mi-longueur
     len = Math.max(1.6, 2 * (need - 0.55 * cR));              // longueur du pétale (largeur = 1)
     if(state.style.shape === "oval") len *= 1.1;
-    R = angles.map(()=> (0.55 * cR + len / 2) * sp);          // la base passe sous le cœur
+    R = angles.map((_, i)=> (0.55 * cR + len * f[i] / 2) * sp);   // la base passe sous le cœur
     axis = angles.map(t=>t * 180 / Math.PI);
   } else {
     cR = 0.45;
@@ -1212,8 +1410,8 @@ function layout(pg, top, bottomLimit){
   let x0 = -cRx, x1 = cRx, y0 = -cR, y1 = cR;
   angles.forEach((t, i)=>{
     const a = axis[i] * Math.PI / 180;
-    const ex = Math.hypot(len / 2 * Math.cos(a), 0.5 * Math.sin(a));
-    const ey = Math.hypot(len / 2 * Math.sin(a), 0.5 * Math.cos(a));
+    const ex = Math.hypot(len * f[i] / 2 * Math.cos(a), 0.5 * g[i] * Math.sin(a));
+    const ey = Math.hypot(len * f[i] / 2 * Math.sin(a), 0.5 * g[i] * Math.cos(a));
     const x = R[i] * Math.cos(t), y = R[i] * Math.sin(t);
     x0 = Math.min(x0, x - ex); x1 = Math.max(x1, x + ex);
     y0 = Math.min(y0, y - ey); y1 = Math.max(y1, y + ey);
@@ -1225,7 +1423,7 @@ function layout(pg, top, bottomLimit){
   const cy = top + Hf / 2 - h * (y0 + y1) / 2 + state.style.globalY;
   const k = state.center.size / 100;
   return {
-    h, radial, cx, cy, angles, axis, len,
+    h, radial, cx, cy, angles, axis, len, f, g,
     px:angles.map((t, i)=>cx + R[i] * h * Math.cos(t)),
     py:angles.map((t, i)=>cy + R[i] * h * Math.sin(t)),
     cR:cR * h * k, cRx:cRx * h * k, cR0:cR * h, cRx0:cRx * h,
@@ -1234,7 +1432,9 @@ function layout(pg, top, bottomLimit){
 }
 /* Taille de base d'un pétale (avant les réglages manuels), en px. */
 function petalBase(L, p){
-  if(L.radial) return {w:L.h * L.len * (p.shape === "oval" && state.style.shape !== "oval" ? 1.1 : 1), h:L.h};
+  const i = state.petals.indexOf(p);
+  const f = L.f && i >= 0 ? L.f[i] : 1, g = L.g && i >= 0 ? L.g[i] : 1;
+  if(L.radial) return {w:L.h * L.len * f * (p.shape === "oval" && state.style.shape !== "oval" ? 1.1 : 1), h:L.h * g};
   return {w:L.h * SHAPES[p.shape || state.style.shape].ratio, h:L.h};
 }
 /* Forme d'un pétale : en étoile, le grand axe est horizontal dans le pétale (il est ensuite tourné). */
@@ -1485,7 +1685,7 @@ function render(){
   // chaque texte reste à sa place dans son pétale.
   const ce = state.center;
   const heart = {cx:L.cx + ce.dx, cy:L.cy + ce.dy, z:30 + ce.z};
-  const pins = [];
+  const pins = [], boxes = [];
   state.petals.forEach((p, i)=>{
     const base = petalBase(L, p);
     const w = base.w * p.w / 100, h = base.h * p.h / 100;
@@ -1527,8 +1727,10 @@ function render(){
     }
     if(dist > 1 && dist < Math.max(w, h) / 2 + L.cR){
       // Petit décalage vers l'extérieur de la fleur (la base du pétale est sous le cœur).
-      ox = ux * a * 0.12; oy = uy * b * 0.12;
-      hw *= 0.92; hh *= 0.92;
+      // Fleur équilibrée avec beaucoup de pétales : le texte s'éloigne un peu plus de la base, que les voisins recouvrent.
+      const k = L.radial && state.style.petalSizes === "auto" && state.petals.length >= 6 ? 0.2 : 0.12;
+      ox = ux * a * k; oy = uy * b * k;
+      hw *= 1.04 - k; hh *= 1.04 - k;
     }
     const tb = el("div", "ptext");
     Object.assign(tb.style, {left:(bw + a + ox - hw) + "px", top:(bw + b + oy - hh) + "px", width:(2 * hw) + "px", height:(2 * hh) + "px",
@@ -1561,9 +1763,11 @@ function render(){
     tb.append(inner);
     box.append(tb);
     if(num) box.append(num);
-    sheet.append(box);
+    boxes.push({box, f:L.f ? L.f[i] : 1, i});
     pins.push({p, tb, inner, textAbs});
   });
+  // À même plan, les pétales les plus petits passent devant : leur texte n'est jamais caché par un grand voisin.
+  boxes.sort((x, y)=>y.f - x.f || x.i - y.i).forEach(x=>sheet.append(x.box));
 
   // Images : dans un pétale (au-dessus du texte) ou libres sur la page
   state.images.forEach(im=>{
@@ -1637,6 +1841,11 @@ function render(){
     updateGapCount();
     document.querySelectorAll("[data-student]").forEach(b=>b.classList.toggle("on", b.dataset.student === (state.student ? "1" : "0")));
     renderCardsView();
+    if(prefs.tab === "jeux"){
+      const sig = JSON.stringify(gameWords().mots.map(m=>[m.texte, m.indice]));
+      if(sig !== render.gameSig){ render.gameSig = sig; buildGamesPane(); }
+      renderGamesView();
+    }
     if(prefs.tab === "trous") buildChips();
     document.querySelectorAll(".lvl").forEach(b=>b.classList.toggle("on", b.dataset.level === state.gap.level));
   }
@@ -2656,6 +2865,7 @@ function optimizeAll(){
   state.petals.forEach((_, i)=>optimizePetal(i));
   optimizeCenter(); optimizeStem();
   Object.assign(state.style, {globalX:0, globalY:0, flowerSize:100, spacing:100, textMax:100});
+  if(state.style.petalSizes === "keep") state.style.petalSizes = "auto";
   syncControls(); changed(true);
   toast("Fleur optimisée ✨");
 }
@@ -2707,7 +2917,9 @@ function syncControls(){
   });
   document.querySelectorAll(".palbtn").forEach(b=>b.classList.toggle("on", b.dataset.pal === state.style.palette));
   $("countOut").textContent = state.petals.length;
+  $("equalChk").checked = state.style.petalSizes !== "auto";
   $("lessBtn").disabled = state.petals.length <= MIN_PETALS;
+  if(prefs.tab === "jeux" && typeof buildGamesPane === "function") buildGamesPane();
   $("moreBtn").disabled = state.petals.length >= MAX_PETALS;
 }
 
@@ -2964,6 +3176,8 @@ function showTab(t){
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on", b.dataset.tab === t));
   document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on", p.id === "pane-" + t));
   document.body.classList.toggle("cardsmode", t === "cartes");
+  document.body.classList.toggle("gamesmode", t === "jeux");
+  if(t === "jeux" && typeof buildGamesPane === "function"){ buildGamesPane(); renderGamesView(); }
   if(t !== "trous" && typeof hideMode !== "undefined" && hideMode) setHideMode(false);
   renderCardsView();
   if(t === "trous" && $("chipList")) buildChips();
@@ -3003,11 +3217,17 @@ function openFile(file){
   r.onload = ()=>{
     let data = null;
     try { data = JSON.parse(r.result); } catch(e){}
-    if(data && data.app === "GénéraFleur" && data.v === 2 && data.state){
-      state = normalize(data.state);
-      syncControls(); buildPetalCards(); render(); saveLocal(); pushHistory();
+    if(data && data.app === "GénéraFleur" && data.kind === "bibliotheque" && Array.isArray(data.flowers)){
+      libImport(data).then(n=>{ if(n){ toast(`${n} fleur${n > 1 ? "s" : ""} ajoutée${n > 1 ? "s" : ""} à la bibliothèque 📚`); libOpenWin("mine"); } else toast("Aucune fleur dans ce fichier"); });
+    } else if(data && data.app === "GénéraFleur" && data.v === 2 && data.state){
+      if(libDb) loadFlower(data.state, null, true).then(()=>toast("Fleur ouverte ✔ (rangée dans ta bibliothèque 📚)"));
+      else {
+        state = normalize(data.state);
+        syncControls(); buildPetalCards(); render(); saveLocal(); pushHistory();
+        toast("Fleur ouverte ✔");
+      }
       dirty = false;
-      toast("Fleur ouverte ✔");
+      if(libWin) libClose();
     } else if(data && Array.isArray(data.petals)){
       importOld(data);
     } else {
@@ -3045,6 +3265,7 @@ function importOld(d){
     page:PAGES[pg.key] ? pg.key : "A4L",
     blank:{lines:!!(d.blank && d.blank.enabled), count:clamp(num(d.blank && d.blank.count, 4), 1, 8)}
   };
+  if(libDb){ libFlush(); setCurId(null); libTouched = true; hist = []; hpos = -1; }
   state = normalize(s);
   sels = [];
   render(); // calcule la disposition automatique, pour y recaler les anciennes positions
@@ -3137,6 +3358,26 @@ async function snapshot(scale){
 }
 async function exportPNG(){
   try {
+    if(state.perPage !== "1"){
+      // 2 fleurs sur une feuille A4 (comme le PDF) : fiche portrait → feuille paysage, fiche paysage → feuille portrait
+      const pg = PAGES[state.page], land = pg.w > pg.h, S = 3;
+      const shots = [];
+      for(const v of sheetVariants()) shots.push(await withStudent(v, ()=>snapshot(S)));
+      const W = (land ? 794 : 1123) * S, H = (land ? 1123 : 794) * S;
+      const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+      const cw = land ? W : W / 2, ch = land ? H / 2 : H, k = Math.min(cw / shots[0].width, ch / shots[0].height);
+      shots.forEach((c, n)=>{
+        const w = c.width * k, h = c.height * k;
+        ctx.drawImage(c, (land ? 0 : n * cw) + (cw - w) / 2, (land ? n * ch : 0) + (ch - h) / 2, w, h);
+      });
+      ctx.strokeStyle = "#bbb"; ctx.lineWidth = S; ctx.setLineDash([6 * S, 6 * S]); ctx.beginPath();
+      if(land){ ctx.moveTo(12 * S, ch); ctx.lineTo(W - 12 * S, ch); } else { ctx.moveTo(cw, 12 * S); ctx.lineTo(cw, H - 12 * S); }
+      ctx.stroke();
+      cv.toBlob(b=>download(b, baseName() + "-2-par-page.png"), "image/png");
+      return;
+    }
     const canvas = await snapshot(3);
     canvas.toBlob(b=>download(b, baseName() + ".png"), "image/png");
   } catch(e){ exportError(e); }
@@ -3234,6 +3475,7 @@ function startProjection(){
   if(SORT) startSort();
   else {
     render();
+    initGameProjection();
     addEventListener("storage", e=>{
       if(e.key !== STORE_KEY || !e.newValue) return;
       try { state = normalize(JSON.parse(e.newValue)); render(); } catch(err){}
@@ -3301,6 +3543,7 @@ function bind(){
   $("optCenterBtn").onclick = ()=>{ optimizeCenter(); syncControls(); changed(); toast("Cœur optimisé ✨"); };
   $("optStemBtn").onclick = ()=>{ optimizeStem(); syncControls(); changed(); toast("Tige optimisée ✨"); };
   $("optAllBtn").onclick = optimizeAll;
+  $("equalChk").onchange = ()=>{ state.style.petalSizes = $("equalChk").checked ? "equal" : "auto"; changed(); };
 
   document.querySelectorAll(".tab").forEach(b=>b.onclick = ()=>showTab(b.dataset.tab));
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick = ()=>setMode(b.dataset.mode));
@@ -3367,16 +3610,24 @@ function bind(){
   $("saveBtn").onclick = saveFile;
   $("openBtn").onclick = ()=>$("fileIn").click();
   $("fileIn").onchange = e=>{ const f = e.target.files[0]; if(f) openFile(f); e.target.value = ""; };
+  // Avec la bibliothèque, la fleur actuelle y est déjà rangée : rien n'est perdu, pas besoin de confirmation.
+  const kept = ()=>curId ? " La précédente est rangée dans ta bibliothèque 📚" : "";
   $("newBtn").onclick = async ()=>{
+    if(libDb){ await libFlush(); const msg = kept(); await loadFlower(blankFlower(), null, false); showTab("contenu"); toast("🌼 Nouvelle fleur." + msg); return; }
     if(await confirmBig("Nouvelle fleur vide", "La fleur actuelle va être effacée.")){
       state = blankFlower(); syncControls(); changed(true); showTab("contenu");
     }
   };
   $("resetBtn").onclick = async ()=>{
+    if(libDb){ await libFlush(); const msg = kept(); await loadFlower(example(), null, false); toast("Fleur d'exemple." + msg); return; }
     if(await confirmBig("Remettre l'exemple", "La fleur actuelle et tous ses réglages vont être remplacés par l'exemple.")){
       state = example(); syncControls(); changed(true);
     }
   };
+  $("libBtn").onclick = ()=>libOpenWin("mine");
+  $("installBtn").onclick = installApp;
+  $("offlineBtn").onclick = downloadOffline;
+  if(OFFLINE_FILE) $("offlineNote").textContent = `Tu utilises la version « fichier » du ${window.GF_OFFLINE} (sans Internet). Pour la mettre à jour, retélécharge-la depuis ${ONLINE_URL}`;
 
   // Aperçu : clic = sélectionner et ouvrir les réglages ; glisser = déplacer ; poignées = taille / rotation
   $("sheet").addEventListener("pointerdown", onSheetDown);
@@ -3448,10 +3699,1290 @@ function bind(){
   addEventListener("beforeunload", e=>{
     if(PROJ) return;
     saveLocal();
-    if(dirty){ e.preventDefault(); e.returnValue = ""; }
+    if(libTimer) libSaveNow();
+    // Fleur rangée dans la bibliothèque : pas d'alerte. Sinon (bibliothèque indisponible), alerte comme avant.
+    if(dirty && !libDb){ e.preventDefault(); e.returnValue = ""; }
   });
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "hidden" && libTimer) libSaveNow(); });
 
-  $("brand").title = "GénéraFleur – " + APP_VERSION;
+  $("brand").title = "GénéraFleur – " + APP_VERSION + (OFFLINE_FILE ? ` (version fichier hors ligne du ${window.GF_OFFLINE})` : "");
+}
+
+/* =========================================================
+   BIBLIOTHÈQUE DE FLEURS (itération 11)
+   Rangée dans ce navigateur (IndexedDB : plus de place que le localStorage, rien en ligne).
+   Chaque fleur modifiée y est ajoutée et mise à jour automatiquement.
+   ========================================================= */
+const LIB_DB = "generafleur-bibliotheque";
+const DAY = 86400000;
+let libDb = null;              // base IndexedDB (null si indisponible)
+let curId = null;              // fleur en cours dans la bibliothèque (null = pas encore rangée)
+let libTimer = null;
+let libTouched = false;        // la fleur en cours a été modifiée (sinon : brouillon, pas rangé)
+let libWin = null;             // fenêtre de la bibliothèque ouverte
+const libUI = {tab:"mine", q:"", tag:"", sort:"order", sel:new Set()};
+
+function reqP(rq){ return new Promise((res, rej)=>{ rq.onsuccess = ()=>res(rq.result); rq.onerror = ()=>rej(rq.error); }); }
+function libOpenDb(){
+  return new Promise(res=>{
+    try {
+      const rq = indexedDB.open(LIB_DB, 1);
+      rq.onupgradeneeded = ()=>{ if(!rq.result.objectStoreNames.contains("flowers")) rq.result.createObjectStore("flowers", {keyPath:"id"}); };
+      rq.onsuccess = ()=>res(rq.result);
+      rq.onerror = ()=>res(null);
+      rq.onblocked = ()=>res(null);
+    } catch(e){ res(null); }
+  });
+}
+function libStore(mode){ return libDb.transaction("flowers", mode).objectStore("flowers"); }
+async function libAll(){ if(!libDb) return []; try { return await reqP(libStore("readonly").getAll()); } catch(e){ return []; } }
+async function libGet(id){ if(!libDb || !id) return null; try { return (await reqP(libStore("readonly").get(id))) || null; } catch(e){ return null; } }
+async function libPut(rec){ if(!libDb) return false; try { await reqP(libStore("readwrite").put(rec)); return true; } catch(e){ libFull(); return false; } }
+async function libDelete(id){ if(!libDb) return; try { await reqP(libStore("readwrite").delete(id)); } catch(e){} }
+let libFullWarned = false;
+function libFull(){
+  if(libFullWarned) return; libFullWarned = true;
+  modal("Bibliothèque pleine", "<p>La bibliothèque n'a pas pu enregistrer la fleur (mémoire du navigateur pleine). Vide la corbeille, supprime quelques fleurs avec beaucoup d'images, ou <b>💾 Enregistre</b> la fleur dans un fichier.</p>");
+}
+function newLibId(){ return "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function setCurId(id){ curId = id; prefs.curId = id; savePrefs(); }
+function flowerHasText(s){ return !!(s.title.trim() || s.center.text.trim() || s.petals.some(hasContent) || s.images.length); }
+function recName(r){ return (r.name || "").trim() || (r.state.title || "").trim() || (r.state.center && r.state.center.text || "").trim() || "Fleur sans titre"; }
+function fmtDate(t){ try { return new Date(t).toLocaleDateString("fr-FR", {day:"numeric", month:"short", year:"numeric"}); } catch(e){ return ""; } }
+function escapeHtmlAttr(s){ return escapeHtml(String(s)).replace(/"/g, "&quot;"); }
+
+/* Miniature : dessin vectoriel de la fleur affichée (formes, couleurs, titres), léger et net. */
+function makeThumb(){
+  const sh = $("sheet"); if(!sh) return "";
+  const pg = PAGES[state.page];
+  const esc = t=>escapeHtml(t);
+  let out = "";
+  const rotOf = t=>{ const m = /rotate\(([-\d.e]+)deg\)/.exec(t || ""); return m ? parseFloat(m[1]) : 0; };
+  sh.querySelectorAll(".stem path, .stem ellipse").forEach(p=>{ const c = p.cloneNode(true); c.removeAttribute("class"); out += c.outerHTML; });
+  const items = [...sh.children].filter(e=>e.classList.contains("petal") || e.classList.contains("center"))
+    .sort((a, b)=>(parseInt(a.style.zIndex) || 0) - (parseInt(b.style.zIndex) || 0));
+  items.forEach(e=>{
+    const x = parseFloat(e.style.left), y = parseFloat(e.style.top), w = parseFloat(e.style.width), h = parseFloat(e.style.height);
+    const T = rotOf(e.style.transform);
+    const svg = e.querySelector(":scope > svg");
+    if(svg){
+      if(svg.classList.contains("pshape")){
+        const P = -parseFloat(svg.style.left) || 0;
+        let inner = "";
+        svg.querySelectorAll("path").forEach(p=>{ inner += `<path d="${p.getAttribute("d")}" fill="${p.getAttribute("fill")}"/>`; });
+        out += `<g transform="rotate(${T} ${x + w / 2} ${y + h / 2}) translate(${x - P} ${y - P})">${inner}</g>`;
+      } else {
+        const p = svg.querySelector("path");
+        if(p) out += `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${p.getAttribute("d")}" fill="${p.getAttribute("fill")}" stroke="${p.getAttribute("stroke")}" stroke-width="${p.getAttribute("stroke-width")}"/></svg>`;
+      }
+    }
+    // Texte : titre du pétale (ou texte du cœur), au centre, dans le sens du texte
+    const tEl = e.classList.contains("center") ? e.querySelector(".ctext") : (e.querySelector(".p-title") || e.querySelector(".p-body"));
+    if(tEl){
+      const txt = (tEl.textContent || "").trim().split(/\n/)[0].slice(0, 22);
+      if(txt){
+        const tb = e.querySelector(".ptext");
+        const ang = T + (tb ? rotOf(tb.style.transform) : 0);
+        const fs = Math.max(10, Math.min(parseFloat(getComputedStyle(tEl).fontSize) || 16, h * 0.4));
+        out += `<text x="${x + w / 2}" y="${y + h / 2}" font-size="${fs}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="${e.style.color || "#1f2937"}" font-family="Calibri, Arial, sans-serif" transform="rotate(${ang} ${x + w / 2} ${y + h / 2})">${esc(txt)}</text>`;
+      }
+    }
+  });
+  const title = sh.querySelector(".sh-title");
+  if(title) out += `<text x="${pg.w / 2}" y="${MARGIN + 10}" font-size="30" font-weight="700" text-anchor="middle" fill="#1f2937" font-family="Calibri, Arial, sans-serif">${esc(title.textContent.slice(0, 40))}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pg.w} ${pg.h}"><rect width="${pg.w}" height="${pg.h}" fill="#fff"/>${out}</svg>`;
+}
+
+/* Rangement automatique de la fleur en cours (1,5 s après la dernière modification). */
+function libSchedule(){
+  if(PROJ || !libDb) return;
+  libTouched = true;
+  clearTimeout(libTimer); libTimer = setTimeout(libSaveNow, 1500);
+}
+async function libSaveNow(){
+  clearTimeout(libTimer); libTimer = null;
+  if(PROJ || !libDb) return;
+  if(!curId && !(libTouched && flowerHasText(state))) return;   // brouillon vide ou jamais modifié : pas rangé
+  const now = Date.now();
+  let rec = curId ? await libGet(curId) : null;
+  if(rec && rec.deleted) rec = null;                             // fleur mise à la corbeille entre-temps : nouvelle fiche
+  if(!rec){ rec = {id:newLibId(), name:"", tags:[], created:now, order:-now, deleted:0}; setCurId(rec.id); }
+  rec.state = JSON.parse(JSON.stringify(state));
+  rec.updated = now;
+  try { rec.thumb = makeThumb(); } catch(e){ rec.thumb = rec.thumb || ""; }
+  await libPut(rec);
+  if(libWin && libUI.tab === "mine") libRender();
+}
+async function libFlush(){ if(libTimer) await libSaveNow(); }
+
+/* Charge une fleur comme fleur en cours (id = sa fiche dans la bibliothèque, ou null pour une nouvelle). */
+async function loadFlower(s, id, touched){
+  await libFlush();
+  state = normalize(JSON.parse(JSON.stringify(s)));
+  setCurId(id || null);
+  libTouched = !!touched;
+  sels = [];
+  hist = []; hpos = -1;                 // l'historique repart de zéro : « annuler » ne mélange jamais deux fleurs
+  syncControls(); buildPetalCards(); render(); saveLocal(); pushHistory();
+  dirty = false;
+  if(touched) await libSaveNow();
+}
+
+async function libInit(){
+  if(PROJ || !window.indexedDB) return;
+  libDb = await libOpenDb();
+  if(!libDb) return;
+  const all = await libAll();
+  // Corbeille : suppression définitive après 30 jours
+  for(const r of all) if(r.deleted && Date.now() - r.deleted > 30 * DAY) await libDelete(r.id);
+  const live = all.filter(r=>!r.deleted);
+  curId = prefs.curId && live.some(r=>r.id === prefs.curId) ? prefs.curId : null;
+  if(!curId){
+    // Première ouverture : la fleur gardée dans le navigateur entre dans la bibliothèque (sauf l'exemple intact)
+    const ex = example();
+    const same = JSON.stringify(state.petals.map(p=>[p.title, p.html])) === JSON.stringify(ex.petals.map(p=>[p.title, p.html])) && state.title === ex.title;
+    if(!live.length && flowerHasText(state) && !same){ libTouched = true; await libSaveNow(); }
+    else setCurId(null);
+  }
+  libCheckReminder(live.length);
+  updateLibBadge();
+}
+async function updateLibBadge(){
+  const n = (await libAll()).filter(r=>!r.deleted).length;
+  const b = $("libBtn"); if(b) b.title = `Ma bibliothèque : ${n} fleur${n > 1 ? "s" : ""} (rangées automatiquement)`;
+}
+
+/* ---------- Rappel de sauvegarde (15 jours par défaut, réglable dans la bibliothèque → ⚙️) ---------- */
+function remindDays(){ return Number.isFinite(prefs.remindDays) ? prefs.remindDays : 15; }
+async function libCheckReminder(count){
+  const now = Date.now();
+  if(!prefs.lastBackup){ prefs.lastBackup = now; savePrefs(); return; }
+  const d = remindDays();
+  if(!d || !count || now - prefs.lastBackup < d * DAY || now < (prefs.remindSnooze || 0)) return;
+  const days = Math.floor((now - prefs.lastBackup) / DAY);
+  const v = await modal("💾 Pense à sauvegarder ta bibliothèque",
+    `<p>Ta bibliothèque contient <b>${count} fleur${count > 1 ? "s" : ""}</b>. Elle est rangée dans ce navigateur : elle serait perdue si tu vides les données de navigation ou changes d'ordinateur.</p>
+     <p>Dernière sauvegarde il y a ${days} jours. Un clic suffit : un fichier est téléchargé, à garder sur une clé USB ou dans tes documents.</p>
+     <p class="small">Fréquence du rappel : 📚 Bibliothèque → ⚙️ Réglages.</p>`,
+    [{label:"💾 Sauvegarder maintenant", value:"save", primary:true}, {label:"Plus tard", value:"later"}]);
+  if(v === "save") await libBackup();
+  else { prefs.remindSnooze = now + DAY; savePrefs(); }
+}
+
+/* ---------- Fichiers : une fleur (.generafleur) ou plusieurs (.generafleurs) ---------- */
+function stamp(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function packFlowers(recs){
+  return {app:"GénéraFleur", kind:"bibliotheque", v:1, saved:new Date().toISOString(),
+          flowers:recs.map(r=>({name:r.name || "", tags:r.tags || [], created:r.created, updated:r.updated, state:r.state}))};
+}
+async function libBackup(){
+  await libFlush();
+  const recs = (await libAll()).filter(r=>!r.deleted).sort((a, b)=>a.order - b.order);
+  download(new Blob([JSON.stringify(packFlowers(recs))], {type:"application/json"}), `bibliotheque-generafleur-${stamp()}.generafleurs`);
+  prefs.lastBackup = Date.now(); prefs.remindSnooze = 0; savePrefs();
+  toast(`Bibliothèque sauvegardée ✔ (${recs.length} fleur${recs.length > 1 ? "s" : ""})`);
+}
+async function libShare(recs){
+  if(!recs.length){ toast("Coche d'abord les fleurs à partager"); return; }
+  const one = recs.length === 1;
+  const v = await modal("📤 Partager " + (one ? "une fleur" : recs.length + " fleurs"),
+    `<p>Un fichier va être téléchargé${one ? ` (<b>${escapeHtml(safeName(recName(recs[0])))}.generafleur</b>)` : ` (<b>${recs.length} fleurs</b> dans un seul fichier)`}. Il contient tout : texte, couleurs, images, réglages.</p>
+     <p><b>Pour le partager :</b> envoie-le par mail ou dépose-le sur l'ENT, une clé USB, un dossier partagé…</p>
+     <p><b>Ton ou ta collègue</b> l'ouvre dans GénéraFleur avec le bouton <b>📂 Ouvrir</b> : ${one ? "la fleur s'affiche et entre dans sa bibliothèque" : "les fleurs entrent dans sa bibliothèque 📚"}.</p>`,
+    [{label:"⬇️ Télécharger le fichier", value:true, primary:true}, {label:"Annuler", value:null}]);
+  if(!v) return;
+  if(one){
+    const data = {app:"GénéraFleur", v:2, saved:new Date().toISOString(), state:recs[0].state};
+    download(new Blob([JSON.stringify(data)], {type:"application/json"}), safeName(recName(recs[0])) + ".generafleur");
+  } else {
+    download(new Blob([JSON.stringify(packFlowers(recs))], {type:"application/json"}), `fleurs-partagees-${stamp()}.generafleurs`);
+  }
+}
+/* Ajoute à la bibliothèque les fleurs d'un fichier (jamais d'écrasement). Renvoie le nombre de fleurs ajoutées. */
+async function libImport(data){
+  if(!libDb){ modal("Bibliothèque indisponible", "<p>Ce navigateur ne permet pas de ranger des fleurs (navigation privée ?).</p>"); return 0; }
+  const list = Array.isArray(data.flowers) ? data.flowers : [];
+  let n = 0, now = Date.now();
+  const top = Math.min(0, ...(await libAll()).map(r=>r.order || 0));
+  for(const f of list){
+    if(!f || !f.state || !Array.isArray(f.state.petals)) continue;
+    let st; try { st = normalize(f.state); } catch(e){ continue; }
+    await libPut({id:newLibId(), name:String(f.name || ""), tags:Array.isArray(f.tags) ? f.tags.map(String).slice(0, 20) : [],
+                  created:Number(f.created) || now, updated:Number(f.updated) || now, order:top - list.length + n, deleted:0, state:st, thumb:""});
+    n++;
+  }
+  updateLibBadge();
+  return n;
+}
+
+/* ---------- Fenêtre de la bibliothèque ---------- */
+async function libOpenWin(tab){
+  if(!libDb){
+    modal("Bibliothèque indisponible", "<p>Ce navigateur ne permet pas de ranger des fleurs (navigation privée, ou stockage bloqué). Utilise <b>💾 Enregistrer</b> et <b>📂 Ouvrir</b> pour garder tes fleurs dans des fichiers.</p>");
+    return;
+  }
+  await libFlush();
+  if(libWin) libWin.remove();
+  libUI.tab = tab || "mine"; libUI.sel.clear();
+  libWin = el("div", "modal-back lib-back");
+  const box = el("div", "modal libwin"); box.setAttribute("role", "dialog");
+  libWin.append(box);
+  libWin.addEventListener("mousedown", e=>{ if(e.target === libWin) libClose(); });
+  document.body.append(libWin);
+  document.addEventListener("keydown", libKey, true);
+  await libRender();
+}
+function libKey(e){ if(e.key === "Escape" && libWin && !document.querySelector(".modal-back:not(.lib-back)")){ e.stopPropagation(); libClose(); } }
+function libClose(){ if(libWin){ libWin.remove(); libWin = null; } document.removeEventListener("keydown", libKey, true); }
+
+async function libRender(){
+  if(!libWin) return;
+  const box = libWin.querySelector(".libwin");
+  const all = await libAll();
+  const live = all.filter(r=>!r.deleted), trash = all.filter(r=>r.deleted);
+  const scroll = box.querySelector(".lib-body") ? box.querySelector(".lib-body").scrollTop : 0;
+  box.innerHTML = "";
+  // En-tête
+  const head = el("div", "lib-head");
+  head.append(el("h2", "", "📚 Ma bibliothèque"));
+  const tabs = el("div", "seg lib-tabs");
+  [["mine", `🌼 Mes fleurs (${live.length})`], ["models", "🌱 Modèles"], ["trash", `🗑️ Corbeille (${trash.length})`]].forEach(([k, l])=>{
+    const b = el("button", libUI.tab === k ? "on" : "", l); b.type = "button";
+    b.onclick = ()=>{ libUI.tab = k; libRender(); }; tabs.append(b);
+  });
+  const close = el("button", "ibtn", "✕"); close.type = "button"; close.title = "Fermer (Échap)"; close.onclick = libClose;
+  head.append(tabs, close);
+  box.append(head);
+  const body = el("div", "lib-body");
+  box.append(body);
+  if(libUI.tab === "models") libRenderModels(body);
+  else if(libUI.tab === "trash") libRenderTrash(body, trash);
+  else libRenderMine(box, body, live);
+  body.scrollTop = scroll;
+}
+
+function libRenderMine(box, body, live){
+  // Barre d'outils : recherche, étiquettes, tri
+  const tags = [...new Set(live.flatMap(r=>r.tags || []))].sort((a, b)=>a.localeCompare(b, "fr"));
+  if(libUI.tag && !tags.includes(libUI.tag)) libUI.tag = "";
+  const bar = el("div", "lib-bar");
+  const q = el("input"); q.type = "text"; q.placeholder = "🔍 Chercher une fleur (titre, mot…)"; q.value = libUI.q;
+  q.oninput = ()=>{ libUI.q = q.value; clearTimeout(q.t); q.t = setTimeout(()=>{ libRender().then(()=>{ const n = libWin && libWin.querySelector(".lib-bar input"); if(n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }); }, 250); };
+  const sort = el("select"); fillSelect(sort, [["order", "Mon ordre (glisser pour ranger)"], ["recent", "Les plus récentes d'abord"], ["alpha", "Titre de A à Z"]]);
+  sort.value = libUI.sort; sort.onchange = ()=>{ libUI.sort = sort.value; libRender(); };
+  bar.append(q, sort);
+  box.insertBefore(bar, body);
+  if(tags.length){
+    const tl = el("div", "lib-tags");
+    tl.append(el("span", "small", "Étiquettes :"));
+    [["", "Toutes"], ...tags.map(t=>[t, t])].forEach(([v, l])=>{
+      const c = el("button", "chip" + (libUI.tag === v ? " sel" : ""), (v ? "🏷️ " : "") + l); c.type = "button";
+      c.onclick = ()=>{ libUI.tag = v; libRender(); }; tl.append(c);
+    });
+    box.insertBefore(tl, body);
+  }
+  // Liste filtrée et triée
+  const norm = t=>String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const nq = norm(libUI.q.trim());
+  let list = live.filter(r=>(!libUI.tag || (r.tags || []).includes(libUI.tag)) &&
+    (!nq || norm(recName(r) + " " + (r.tags || []).join(" ") + " " + r.state.center.text + " " + r.state.petals.map(p=>p.title + " " + htmlText(p.html)).join(" ")).includes(nq)));
+  if(libUI.sort === "recent") list.sort((a, b)=>b.updated - a.updated);
+  else if(libUI.sort === "alpha") list.sort((a, b)=>recName(a).localeCompare(recName(b), "fr", {sensitivity:"base"}));
+  else list.sort((a, b)=>a.order - b.order);
+  if(!live.length){
+    body.append(el("div", "lib-empty", "Ta bibliothèque est vide pour l'instant."),
+      el("p", "small center-t", "Chaque fleur que tu crées ou modifies y est rangée toute seule. Tu peux aussi partir d'un modèle (onglet 🌱 Modèles) ou importer un fichier de fleurs."));
+  } else if(!list.length){
+    body.append(el("div", "lib-empty", "Aucune fleur ne correspond à ta recherche."));
+  }
+  const grid = el("div", "lib-grid");
+  list.forEach(r=>grid.append(libCard(r, live)));
+  body.append(grid);
+  // Pied : sélection, partage, sauvegarde, import, réglages
+  libUI.sel.forEach(id=>{ if(!live.some(r=>r.id === id)) libUI.sel.delete(id); });
+  const foot = el("div", "lib-foot");
+  const selAll = el("button", "btn sm", list.length && list.every(r=>libUI.sel.has(r.id)) ? "☐ Tout désélectionner" : "☑ Tout sélectionner");
+  selAll.onclick = ()=>{ const all = list.every(r=>libUI.sel.has(r.id)); list.forEach(r=>all ? libUI.sel.delete(r.id) : libUI.sel.add(r.id)); libRender(); };
+  const share = el("button", "btn sm", `📤 Partager la sélection (${libUI.sel.size})`);
+  share.disabled = !libUI.sel.size;
+  share.onclick = ()=>libShare(live.filter(r=>libUI.sel.has(r.id)).sort((a, b)=>a.order - b.order));
+  const save = el("button", "btn sm primary", "💾 Sauvegarder toute la bibliothèque"); save.onclick = libBackup;
+  save.title = "Un seul fichier avec toutes tes fleurs, à garder sur une clé USB (dernière sauvegarde : " + (prefs.lastBackup ? fmtDate(prefs.lastBackup) : "jamais") + ")";
+  const imp = el("button", "btn sm", "📥 Importer des fleurs"); imp.onclick = ()=>$("fileIn").click();
+  const set = el("button", "btn sm", "⚙️ Réglages"); set.onclick = libSettings;
+  [selAll, share, save, imp, set].forEach(b=>b.type = "button");
+  foot.append(selAll, share, el("span", "lib-sp"), imp, save, set);
+  box.append(foot);
+}
+
+function libCard(r, live){
+  const c = el("div", "lcard" + (r.id === curId ? " cur" : "") + (libUI.sel.has(r.id) ? " sel" : ""));
+  c.dataset.id = r.id;
+  const chk = el("input"); chk.type = "checkbox"; chk.checked = libUI.sel.has(r.id); chk.title = "Sélectionner (pour partager)";
+  chk.onchange = ()=>{ if(chk.checked) libUI.sel.add(r.id); else libUI.sel.delete(r.id); libRender(); };
+  const th = el("button", "lthumb"); th.type = "button"; th.title = "Ouvrir cette fleur";
+  if(r.thumb){ const im = el("img"); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(r.thumb); im.alt = ""; im.draggable = false; th.append(im); }
+  else th.append(el("span", "lthumb-ph", "🌼"));
+  th.onclick = ()=>libOpenRec(r);
+  const name = el("div", "lname", recName(r)); name.title = recName(r);
+  const meta = el("div", "lmeta", (r.id === curId ? "● En cours · " : "") + "modifiée le " + fmtDate(r.updated));
+  const tg = el("div", "ltags"); (r.tags || []).forEach(t=>tg.append(el("span", "ltag", t)));
+  const acts = el("div", "lacts");
+  const act = (label, title, fn, cls)=>{ const b = el("button", "ibtn" + (cls ? " " + cls : ""), label); b.type = "button"; b.title = title; b.onclick = fn; acts.append(b); };
+  act("📂", "Ouvrir", ()=>libOpenRec(r));
+  act("✏️", "Renommer", ()=>libRename(r));
+  act("⧉", "Dupliquer", ()=>libDuplicate(r, live));
+  act("🏷️", "Étiquettes", ()=>libTags(r, live));
+  act("📤", "Partager", ()=>libShare([r]));
+  act("🗑️", "Mettre à la corbeille", ()=>libTrash(r), "danger-i");
+  c.append(chk, th, name, meta, tg, acts);
+  // Glisser pour ranger (dans « Mon ordre »)
+  if(libUI.sort === "order"){
+    c.draggable = true;
+    c.ondragstart = e=>{ e.dataTransfer.setData("text/x-gf", r.id); e.dataTransfer.effectAllowed = "move"; c.classList.add("dragging"); };
+    c.ondragend = ()=>c.classList.remove("dragging");
+    c.ondragover = e=>{ if([...e.dataTransfer.types].includes("text/x-gf")){ e.preventDefault(); c.classList.add("dropto"); } };
+    c.ondragleave = ()=>c.classList.remove("dropto");
+    c.ondrop = async e=>{
+      e.preventDefault(); c.classList.remove("dropto");
+      const from = e.dataTransfer.getData("text/x-gf");
+      if(!from || from === r.id) return;
+      const ordered = live.slice().sort((a, b)=>a.order - b.order);
+      const moved = ordered.find(x=>x.id === from); if(!moved) return;
+      const rest = ordered.filter(x=>x.id !== from);
+      const rect = c.getBoundingClientRect(), after = e.clientX > rect.left + rect.width / 2;
+      rest.splice(rest.findIndex(x=>x.id === r.id) + (after ? 1 : 0), 0, moved);
+      for(let k = 0; k < rest.length; k++) if(rest[k].order !== k){ rest[k].order = k; await libPut(rest[k]); }
+      libRender();
+    };
+  }
+  return c;
+}
+
+async function libOpenRec(r){
+  if(r.id === curId){ libClose(); return; }
+  const fresh = await libGet(r.id); if(!fresh) return;
+  await loadFlower(fresh.state, fresh.id, false);
+  libClose();
+  toast("Fleur ouverte : " + recName(fresh));
+}
+async function libRename(r){
+  const v = await modal("✏️ Renommer", `<div class="field"><label class="l">Nom dans la bibliothèque</label><input type="text" id="libNameIn" value="${escapeHtmlAttr(recName(r))}"></div>
+    <p class="small">Le titre écrit sur la fiche ne change pas.</p>`,
+    [{label:"Renommer", value:"ok", primary:true}, {label:"Annuler", value:null}],
+    (b, close)=>{ const i = b.querySelector("input"); setTimeout(()=>{ i.focus(); i.select(); }, 0); i.onkeydown = e=>{ if(e.key === "Enter") close("ok"); }; r._in = i; });
+  if(v !== "ok") return;
+  const fresh = await libGet(r.id); if(!fresh) return;
+  fresh.name = r._in.value.trim(); await libPut(fresh); libRender();
+}
+async function libDuplicate(r, live){
+  const fresh = await libGet(r.id); if(!fresh) return;
+  const ordered = live.slice().sort((a, b)=>a.order - b.order);
+  const k = ordered.findIndex(x=>x.id === r.id);
+  const copy = Object.assign({}, fresh, {id:newLibId(), name:recName(fresh) + " (copie)", created:Date.now(), updated:Date.now(), deleted:0});
+  ordered.splice(k + 1, 0, copy);
+  for(let n = 0; n < ordered.length; n++){ if(ordered[n] === copy || ordered[n].order !== n){ ordered[n].order = n; await libPut(ordered[n]); } }
+  toast("Fleur dupliquée ⧉");
+  libRender();
+}
+async function libTags(r, live){
+  const existing = [...new Set(live.flatMap(x=>x.tags || []))].sort((a, b)=>a.localeCompare(b, "fr"));
+  const v = await modal("🏷️ Étiquettes de « " + escapeHtml(recName(r)) + " »",
+    `<p class="small" style="margin-top:0">Exemples : CP, CE2, Période 2, Sciences, Automne… Sépare les étiquettes par des virgules.</p>
+     <div class="field"><input type="text" id="libTagIn" value="${escapeHtmlAttr((r.tags || []).join(", "))}" placeholder="CE1, Période 3"></div>
+     ${existing.length ? `<p class="small">Clique pour ajouter ou retirer :</p><div id="libTagChips">${existing.map(t=>`<button type="button" class="chip" data-t="${escapeHtmlAttr(t)}">🏷️ ${escapeHtml(t)}</button>`).join("")}</div>` : ""}`,
+    [{label:"Enregistrer", value:"ok", primary:true}, {label:"Annuler", value:null}],
+    (b, close)=>{
+      const i = b.querySelector("input"); r._in = i;
+      i.onkeydown = e=>{ if(e.key === "Enter") close("ok"); };
+      b.querySelectorAll("[data-t]").forEach(ch=>ch.onclick = ()=>{
+        const list = i.value.split(",").map(x=>x.trim()).filter(Boolean);
+        const t = ch.dataset.t, k = list.findIndex(x=>x.toLowerCase() === t.toLowerCase());
+        if(k >= 0) list.splice(k, 1); else list.push(t);
+        i.value = list.join(", ");
+      });
+      setTimeout(()=>i.focus(), 0);
+    });
+  if(v !== "ok") return;
+  const fresh = await libGet(r.id); if(!fresh) return;
+  const seen = new Set();
+  fresh.tags = r._in.value.split(",").map(x=>x.trim().slice(0, 30)).filter(x=>x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase()));
+  await libPut(fresh); libRender();
+}
+async function libTrash(r){
+  const v = await modal("Mettre à la corbeille ?", `<p>« <b>${escapeHtml(recName(r))}</b> » va dans la corbeille. Tu pourras la récupérer pendant 30 jours (onglet 🗑️ Corbeille).</p>`,
+    [{label:"🗑️ Mettre à la corbeille", value:true, danger:true}, {label:"Annuler", value:null}]);
+  if(!v) return;
+  const fresh = await libGet(r.id); if(!fresh) return;
+  fresh.deleted = Date.now(); await libPut(fresh);
+  if(r.id === curId){ setCurId(null); libTouched = false; }
+  libUI.sel.delete(r.id);
+  updateLibBadge(); libRender();
+}
+
+function libRenderTrash(body, trash){
+  body.append(el("p", "small", "Les fleurs supprimées restent ici 30 jours, puis disparaissent pour de bon."));
+  if(!trash.length){ body.append(el("div", "lib-empty", "La corbeille est vide.")); return; }
+  const grid = el("div", "lib-grid");
+  trash.sort((a, b)=>b.deleted - a.deleted).forEach(r=>{
+    const c = el("div", "lcard trashed");
+    const th = el("div", "lthumb");
+    if(r.thumb){ const im = el("img"); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(r.thumb); im.alt = ""; th.append(im); } else th.append(el("span", "lthumb-ph", "🌼"));
+    const left = Math.max(0, 30 - Math.floor((Date.now() - r.deleted) / DAY));
+    c.append(th, el("div", "lname", recName(r)), el("div", "lmeta", `supprimée le ${fmtDate(r.deleted)} · encore ${left} j`));
+    const acts = el("div", "lacts");
+    const rest = el("button", "btn sm", "♻️ Restaurer"); rest.type = "button";
+    rest.onclick = async ()=>{ const f = await libGet(r.id); if(!f) return; f.deleted = 0; await libPut(f); updateLibBadge(); toast("Fleur restaurée ♻️"); libRender(); };
+    const del = el("button", "btn sm danger", "Supprimer pour de bon"); del.type = "button";
+    del.onclick = async ()=>{
+      const v = await modal("Supprimer pour de bon ?", `<p>« <b>${escapeHtml(recName(r))}</b> » sera effacée définitivement.</p>`, [{label:"Supprimer", value:true, danger:true}, {label:"Annuler", value:null}]);
+      if(v){ await libDelete(r.id); libRender(); }
+    };
+    acts.append(rest, del); c.append(acts);
+    grid.append(c);
+  });
+  body.append(grid);
+  const foot = el("div", "lib-foot");
+  const empty = el("button", "btn sm danger", "Vider la corbeille"); empty.type = "button";
+  empty.onclick = async ()=>{
+    const v = await modal("Vider la corbeille ?", `<p>Les ${trash.length} fleur(s) de la corbeille seront effacées définitivement.</p>`, [{label:"Vider", value:true, danger:true}, {label:"Annuler", value:null}]);
+    if(v){ for(const r of trash) await libDelete(r.id); libRender(); }
+  };
+  foot.append(el("span", "lib-sp"), empty);
+  libWin.querySelector(".libwin").append(foot);
+}
+
+async function libSettings(){
+  const d = remindDays();
+  const v = await modal("⚙️ Réglages de la bibliothèque",
+    `<div class="field"><label class="l">Me rappeler de sauvegarder la bibliothèque</label>
+       <select id="libRemind">${[[0, "Jamais"], [7, "Tous les 7 jours"], [15, "Tous les 15 jours"], [30, "Tous les 30 jours"], [60, "Tous les 60 jours"]].map(([k, l])=>`<option value="${k}"${k === d ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+     <p class="small">Dernière sauvegarde : ${prefs.lastBackup ? fmtDate(prefs.lastBackup) : "jamais"}. La bibliothèque est rangée dans ce navigateur, sur cet ordinateur : sauvegarde-la pour la retrouver ailleurs ou après un nettoyage du navigateur.</p>`,
+    [{label:"Enregistrer", value:"ok", primary:true}, {label:"Annuler", value:null}],
+    (b)=>{ libSettings.sel = b.querySelector("select"); });
+  if(v !== "ok") return;
+  prefs.remindDays = Number(libSettings.sel.value); prefs.remindSnooze = 0; savePrefs();
+  toast("Réglage enregistré ✔");
+}
+
+/* =========================================================
+   MODÈLES PRÊTS PAR CYCLE (itération 11)
+   ========================================================= */
+const TEMPLATES = [
+  {cycle:1, title:"Les animaux de la ferme", center:"la ferme", palette:"nature", upper:true,
+   petals:[["La vache","le taureau<br>la vache<br>le veau"], ["Le mouton","le bélier<br>la brebis<br>l'agneau"], ["La poule","le coq<br>la poule<br>le poussin"],
+           ["Le cochon","le verrat<br>la truie<br>le porcelet"], ["Le cheval","l'étalon<br>la jument<br>le poulain"], ["La chèvre","le bouc<br>la chèvre<br>le chevreau"]]},
+  {cycle:1, title:"Les couleurs", center:"les couleurs", palette:"vives", upper:true,
+   colors:["#F28B82","#FDD663","#8AB4F8","#A8DAB5","#FCAD70","#C5A3E8"],
+   petals:[["Rouge","la fraise<br>la tomate<br>la cerise"], ["Jaune","le soleil<br>la banane<br>le citron"], ["Bleu","le ciel<br>la mer<br>la myrtille"],
+           ["Vert","l'herbe<br>la grenouille<br>la salade"], ["Orange","la carotte<br>l'orange<br>la citrouille"], ["Violet","l'aubergine<br>la prune<br>le raisin"]]},
+  {cycle:1, title:"Les saisons", center:"les saisons", palette:"pastel", upper:true,
+   colors:["#F9CB9C","#CFE2F3","#D9EAD3","#FFE599"],
+   petals:[["L'automne","les feuilles mortes<br>les champignons<br>les châtaignes<br>le parapluie"], ["L'hiver","la neige<br>le bonhomme de neige<br>le bonnet<br>les gants"],
+           ["Le printemps","les fleurs<br>les bourgeons<br>les oiseaux<br>la pluie"], ["L'été","le soleil<br>la plage<br>le maillot de bain<br>la glace"]]},
+  {cycle:2, title:"La famille du mot « terre »", center:"terre", palette:"soleil",
+   petals:[["Noms","le terrain<br>le terrier<br>la terrasse<br>le territoire<br>un terrien"], ["Verbes","enterrer<br>déterrer<br>atterrir"],
+           ["Adjectifs","terrestre<br>souterrain<br>terreux"], ["Noms composés","la pomme de terre<br>le ver de terre<br>le tremblement de terre"],
+           ["Expressions","avoir les pieds sur terre<br>remuer ciel et terre"]],
+   defs:[["terrier","trou creusé dans le sol où vit un animal (lapin, renard…)."], ["atterrir","se poser sur le sol, pour un avion ou un oiseau."]]},
+  {cycle:2, title:"Les contraires", center:"les contraires", palette:"pastel",
+   petals:[["La taille","grand / petit<br>long / court"], ["La température","chaud / froid"], ["La vitesse","rapide / lent"],
+           ["La position","dessus / dessous<br>devant / derrière"], ["Les actions","ouvrir / fermer<br>monter / descendre"], ["Les émotions","content / triste<br>calme / agité"]]},
+  {cycle:2, title:"Autour du mot « pluie »", center:"la pluie", palette:"ocean",
+   petals:[["Noms","l'averse<br>la goutte<br>le nuage<br>l'orage<br>la flaque"], ["Verbes","pleuvoir<br>tomber<br>ruisseler<br>mouiller"], ["Adjectifs","pluvieux<br>mouillé<br>trempé"],
+           ["Objets","le parapluie<br>les bottes<br>l'imperméable<br>le ciré"], ["Expressions","il pleut des cordes<br>être trempé jusqu'aux os<br>après la pluie, le beau temps"]]},
+  {cycle:3, title:"Les synonymes de « dire »", center:"dire", palette:"vives",
+   petals:[["Doucement","chuchoter<br>murmurer<br>souffler"], ["Fort","crier<br>hurler<br>s'exclamer"], ["Pour questionner","demander<br>interroger<br>questionner"],
+           ["Pour répondre","répondre<br>répliquer<br>rétorquer"], ["Pour expliquer","expliquer<br>préciser<br>raconter<br>annoncer"], ["Avec émotion","se plaindre<br>gémir<br>ricaner<br>bafouiller"]],
+   defs:[["rétorquer","répondre vivement, en s'opposant à ce qui vient d'être dit."], ["bafouiller","parler de façon confuse, en hésitant."]]},
+  {cycle:3, title:"La famille du mot « monter »", center:"monter", palette:"nature",
+   petals:[["Préfixes","démonter<br>remonter<br>surmonter"], ["Suffixes","la montée<br>le montage<br>la monture<br>le monteur"],
+           ["Même famille","le mont<br>la montagne<br>montagneux<br>le montagnard"], ["Mots composés","le monte-charge<br>le monte-plat"],
+           ["Expressions","monter sur ses grands chevaux<br>monter en flèche<br>monter la garde"]],
+   defs:[["monte-charge","appareil qui sert à monter des objets lourds d'un étage à l'autre."]]},
+  {cycle:3, title:"Le champ lexical de la mer", center:"la mer", palette:"ocean",
+   petals:[["Lieux","la plage<br>le port<br>la côte<br>la falaise<br>l'océan"], ["Animaux","le crabe<br>la méduse<br>la mouette<br>le dauphin<br>la baleine"],
+           ["Bateaux","le voilier<br>le chalutier<br>le paquebot<br>la barque"], ["L'eau qui bouge","la vague<br>la marée<br>le courant<br>l'écume"],
+           ["Métiers","le marin<br>le pêcheur<br>le capitaine<br>le gardien de phare"], ["Expressions","avoir le mal de mer<br>ce n'est pas la mer à boire<br>un loup de mer"]],
+   defs:[["chalutier","bateau de pêche qui tire un grand filet, le chalut."], ["écume","mousse blanche qui se forme sur les vagues."]]}
+];
+const CYCLE_NAMES = {1:"Cycle 1 (maternelle)", 2:"Cycle 2 (CP – CE2)", 3:"Cycle 3 (CM1 – 6e)"};
+function templateState(t){
+  const s = example();
+  const pal = PALETTES[t.palette] || PALETTES.pastel;
+  s.page = "A4P"; s.title = t.title; s.subtitle = ""; s.center.text = t.center;
+  s.style.palette = t.palette; s.center.color = pal.center; s.style.upper = !!t.upper;
+  s.style.border = pal.border || "#ffffff";
+  s.petals = t.petals.map(([title, html], i)=>Object.assign(petalDefaults(), {title, html, color:(t.colors || pal.colors)[i % (t.colors || pal.colors).length]}));
+  s.defs = (t.defs || []).map(([word, def])=>({word, def}));
+  return s;
+}
+function libRenderModels(body){
+  body.append(el("p", "small", "Choisis un modèle : il s'ouvre comme une nouvelle fleur, que tu peux modifier à volonté. Dès ta première modification, il entre dans ta bibliothèque (le modèle d'origine reste intact)."));
+  [1, 2, 3].forEach(cy=>{
+    body.append(el("h3", "lib-cycle", CYCLE_NAMES[cy]));
+    const grid = el("div", "lib-grid models");
+    TEMPLATES.filter(t=>t.cycle === cy).forEach(t=>{
+      const pal = PALETTES[t.palette] || PALETTES.pastel, cols = t.colors || pal.colors;
+      const c = el("button", "mcard"); c.type = "button";
+      const heart = el("div", "mheart", t.center); heart.style.background = pal.center;
+      const pet = el("div", "mpetals");
+      t.petals.forEach(([title], i)=>{ const p = el("span", "", title); p.style.background = cols[i % cols.length]; pet.append(p); });
+      c.append(heart, el("div", "lname", t.title), pet);
+      c.title = "Utiliser ce modèle";
+      c.onclick = async ()=>{
+        await loadFlower(templateState(t), null, false);
+        libClose(); showTab("contenu");
+        toast("Modèle ouvert 🌱 : modifie-le, il sera rangé dans ta bibliothèque");
+      };
+      grid.append(c);
+    });
+    body.append(grid);
+  });
+}
+
+/* =========================================================
+   UTILISER SANS INTERNET (itération 11)
+   a) appli installée (PWA : sw.js garde une copie de l'appli) ;
+   b) fichier HTML autonome (tout dedans : bibliothèques, polices), à ouvrir sans connexion ou depuis une clé USB.
+   ========================================================= */
+const OFFLINE_FILE = typeof window.GF_OFFLINE === "string";   // vrai dans le fichier téléchargé
+let installPrompt = null;
+addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); installPrompt = e; });
+addEventListener("appinstalled", ()=>{ installPrompt = null; toast("GénéraFleur est installée ✔"); });
+if(!PROJ && !OFFLINE_FILE && "serviceWorker" in navigator && location.protocol === "https:"){
+  addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+const ONLINE_URL = "https://fleurlexicale.vercel.app/";
+
+async function installApp(){
+  if(OFFLINE_FILE){ modal("Version fichier", `<p>Tu utilises la version « fichier » de GénéraFleur. Pour installer l'appli, ouvre <b>${ONLINE_URL}</b> dans Chrome ou Edge.</p>`); return; }
+  if(installPrompt){
+    installPrompt.prompt();
+    try { await installPrompt.userChoice; } catch(e){}
+    installPrompt = null;
+    return;
+  }
+  const standalone = matchMedia("(display-mode: standalone)").matches;
+  modal("📲 Installer l'appli", standalone ? "<p>GénéraFleur est déjà installée : tu l'utilises en ce moment dans sa propre fenêtre ✔</p>" :
+    `<p>Une fois installée, GénéraFleur s'ouvre depuis une icône (bureau, menu Démarrer), dans sa propre fenêtre, <b>même sans Internet</b>. Elle se met à jour toute seule quand Internet revient.</p>
+     <p><b>Chrome ou Edge :</b> clique sur l'icône d'installation à droite de la barre d'adresse (un petit écran avec une flèche ⊕), ou menu ⋮ → « Installer GénéraFleur » / « Applications → Installer ce site en tant qu'application ».</p>
+     <p><b>Firefox ou Safari :</b> l'installation n'est pas toujours proposée : utilise plutôt « ⬇️ Télécharger l'appli (1 fichier) ».</p>
+     <p class="small">Important : ouvre l'appli au moins une fois avec Internet après l'installation, pour qu'elle garde tout ce qu'il faut.</p>`);
+}
+
+function b64(buf){
+  const bytes = new Uint8Array(buf); let s = "";
+  for(let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+async function dataUri(url, mime){
+  const r = await fetch(url, {mode:"cors"});
+  if(!r.ok) throw new Error(url);
+  return `data:${mime};base64,` + b64(await r.arrayBuffer());
+}
+async function textOf(url){ const r = await fetch(url, {mode:"cors"}); if(!r.ok) throw new Error(url); return r.text(); }
+
+async function downloadOffline(){
+  if(OFFLINE_FILE){ modal("Version fichier", `<p>Tu utilises déjà la version « fichier ». Pour avoir la dernière version, télécharge-la à nouveau depuis <b>${ONLINE_URL}</b>.</p>`); return; }
+  const wait = el("div", "toast", "⏳ Préparation du fichier (quelques secondes)…"); document.body.append(wait);
+  const missing = [];
+  try {
+    let html = await (await fetch(new URL("index.html", location.href), {cache:"no-cache"})).text();
+    const swap = async (re, make, label)=>{
+      const m = html.match(re); if(!m) return;
+      try { const rep = await make(m); html = html.replace(m[0], ()=>rep); } catch(e){ missing.push(label); }
+    };
+    const inlineScript = t=>"<script>" + t.replace(/<\/script/gi, "<\\/script") + "<\/script>";
+    await swap(/<script src="(https:\/\/cdnjs[^"]+html2canvas[^"]+)"><\/script>/, async m=>inlineScript(await textOf(m[1])), "export PNG/PDF");
+    await swap(/<script src="(https:\/\/cdnjs[^"]+jspdf[^"]+)"><\/script>/, async m=>inlineScript(await textOf(m[1])), "export PDF");
+    // Polices : Marelle (fichiers de l'appli), OpenDyslexic (CDN), Andika (Google Fonts, sous-ensembles latins)
+    for(const f of ["fonts/Marelle-Regular.ttf", "fonts/MarelleBaton-Regular.ttf"]){
+      await swap(new RegExp(`url\\("${f.replace(/[.]/g, "\\.")}"\\)`), async ()=>`url("${await dataUri(new URL(f, location.href), "font/ttf")}")`, "police Marelle");
+    }
+    for(const w of ["400", "700"]){
+      await swap(new RegExp(`url\\("(https://cdn\\.jsdelivr\\.net/fontsource/fonts/opendyslexic[^"]+-${w}-normal\\.woff2)"\\)`), async m=>`url("${await dataUri(m[1], "font/woff2")}")`, "police OpenDyslexic");
+    }
+    await swap(/<link href="(https:\/\/fonts\.googleapis\.com\/css2\?family=Andika[^"]+)" rel="stylesheet">/, async m=>{
+      const css = await textOf(m[1].replace(/&amp;/g, "&"));
+      const blocks = css.split(/(?=\/\*)/).filter(b=>/\/\*\s*latin(-ext)?\s*\*\//.test(b));
+      let out = "";
+      for(const b of (blocks.length ? blocks : [css])){
+        let bb = b;
+        for(const u of [...new Set(b.match(/https:\/\/fonts\.gstatic\.com[^)'"]+/g) || [])]) bb = bb.split(u).join(await dataUri(u, "font/woff2"));
+        out += bb;
+      }
+      return "<style>" + out + "</style>";
+    }, "police Andika");
+    // Liens vers les fichiers du site (licence, ancienne version) : adresses complètes
+    html = html.replace(/href="(fonts\/LICENSE-Marelle\.txt|ancienne\.html)"/g, (x, f)=>`href="${ONLINE_URL}${f}"`);
+    html = html.replace(/<link rel="manifest"[^>]*>\s*/, "");
+    const d = new Date().toLocaleDateString("fr-FR");
+    html = html.replace("<head>", `<head>\n<script>window.GF_OFFLINE = ${JSON.stringify(d)};<\/script>`);
+    download(new Blob([html], {type:"text/html"}), "GenéraFleur-hors-ligne.html".replace("é", "e"));
+    wait.remove();
+    modal("⬇️ Appli téléchargée", `<p>Le fichier <b>GeneraFleur-hors-ligne.html</b> est dans tes téléchargements. Copie-le où tu veux (bureau, clé USB…) et <b>double-clique dessus</b> : GénéraFleur s'ouvre dans le navigateur, <b>sans Internet</b>.</p>
+      <p>⚠️ Sa bibliothèque est séparée de celle du site : pour retrouver tes fleurs, fais <b>📚 → 💾 Sauvegarder toute la bibliothèque</b> ici, puis <b>📥 Importer</b> dans le fichier (et inversement).</p>
+      <p class="small">Sans Internet, la recherche de pictogrammes ARASAAC ne fonctionne pas. Le fichier ne se met pas à jour tout seul : retélécharge-le de temps en temps (sa version est indiquée dans l'aide).</p>
+      ${missing.length ? `<p class="small">⚠️ Éléments qui n'ont pas pu être intégrés (ils marcheront seulement avec Internet) : ${[...new Set(missing)].join(", ")}.</p>` : ""}`);
+  } catch(e){
+    wait.remove();
+    console.warn(e);
+    modal("Téléchargement impossible", "<p>Le fichier n'a pas pu être préparé. Vérifie ta connexion Internet puis réessaie.</p>");
+  }
+}
+
+/* ---------- Fabrication des jeux (code repris tel quel de « Mes dictées projetées ») ---------- */
+function aleatoire(graine) { let a = graine >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function melanger(arr, rnd) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const enCapitales = m => m.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/œ/gi, "OE").replace(/æ/gi, "AE").toUpperCase().replace(/[^A-Z]/g, "");
+const DIRECTIONS = { facile: [[0, 1], [1, 0]], moyen: [[0, 1], [1, 0], [1, 1], [-1, 1]], difficile: [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]] };
+function genererMeles(mots, niveau, tailleChoisie, rnd) {
+  const dirs = DIRECTIONS[niveau] || DIRECTIONS.facile;
+  const lettres = mots.reduce((n, m) => n + m.grille.length, 0);
+  const long = Math.max(...mots.map(m => m.grille.length));
+  let N = Math.max(long, tailleChoisie || Math.max(Math.ceil(Math.sqrt(lettres * 1.9)), 8));
+  for (let essai = 0; essai < 12; essai++, N += essai % 3 === 0 ? 1 : 0) {
+    const g = Array.from({ length: N }, () => Array(N).fill(""));
+    const places = []; let ok = true;
+    const ordreDirs = melanger(dirs, rnd);
+    for (const [k, m] of melanger(mots, rnd).sort((x, y) => y.grille.length - x.grille.length).entries()) {
+      let place = null; const L = m.grille.length;
+      const prefere = ordreDirs[k % ordreDirs.length];
+      for (let t = 0; t < 900 && !place; t++) {
+        const [dr, dc] = t < 500 ? prefere : dirs[Math.floor(rnd() * dirs.length)];
+        const r0 = Math.floor(rnd() * N), c0 = Math.floor(rnd() * N);
+        const r1 = r0 + dr * (L - 1), c1 = c0 + dc * (L - 1);
+        if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N) continue;
+        let bon = true;
+        for (let i = 0; i < L && bon; i++) { const x = g[r0 + dr * i][c0 + dc * i]; if (x && x !== m.grille[i]) bon = false; }
+        if (bon) place = { r0, c0, dr, dc };
+      }
+      if (!place) { ok = false; break; }
+      for (let i = 0; i < L; i++) g[place.r0 + place.dr * i][place.c0 + place.dc * i] = m.grille[i];
+      places.push(Object.assign(place, { mot: m }));
+    }
+    if (!ok) continue;
+    const reserve = mots.map(m => m.grille).join("") + "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!g[r][c]) g[r][c] = reserve[Math.floor(rnd() * reserve.length)];
+    return { N, g, places };
+  }
+  return null;
+}
+function genererCroises(mots, rnd) {
+  let meilleur = null;
+  for (let essai = 0; essai < 40; essai++) {
+    const ordre = essai === 0 ? mots.slice().sort((x, y) => y.grille.length - x.grille.length) : melanger(mots, rnd).sort((x, y) => (y.grille.length - x.grille.length) + (rnd() - 0.5) * 5);
+    const cases = new Map(); const places = [];
+    const lire = (r, c) => cases.get(r + "," + c);
+    const possible = (m, r, c, hz) => {
+      const dr = hz ? 0 : 1, dc = hz ? 1 : 0, L = m.grille.length; let croise = 0;
+      if (lire(r - dr, c - dc) || lire(r + dr * L, c + dc * L)) return -1;
+      for (let i = 0; i < L; i++) {
+        const rr = r + dr * i, cc = c + dc * i, x = lire(rr, cc);
+        if (x) { if (x.l !== m.grille[i] || (hz ? x.h : x.v)) return -1; croise++; }
+        else if (lire(rr + dc, cc + dr) || lire(rr - dc, cc - dr)) return -1;
+      }
+      return croise;
+    };
+    const poser = (m, r, c, hz) => {
+      for (let i = 0; i < m.grille.length; i++) {
+        const k = (r + (hz ? 0 : i)) + "," + (c + (hz ? i : 0));
+        const x = cases.get(k) || { l: m.grille[i], h: false, v: false };
+        if (hz) x.h = true; else x.v = true; cases.set(k, x);
+      }
+      places.push({ mot: m, r, c, h: hz });
+    };
+    const tenter = m => {
+      if (!places.length) { poser(m, 0, 0, true); return true; }
+      let best = null;
+      for (const p of places) for (let i = 0; i < p.mot.grille.length; i++) for (let j = 0; j < m.grille.length; j++) {
+        if (p.mot.grille[i] !== m.grille[j]) continue;
+        const hz = !p.h; const pr = p.r + (p.h ? 0 : i), pc = p.c + (p.h ? i : 0);
+        const r = hz ? pr : pr - j, c = hz ? pc - j : pc;
+        const n = possible(m, r, c, hz);
+        if (n > 0) { const score = n * 10 + rnd(); if (!best || score > best.score) best = { r, c, hz, score }; }
+      }
+      if (best) { poser(m, best.r, best.c, best.hz); return true; }
+      return false;
+    };
+    let restants = ordre.filter(m => !tenter(m));
+    restants = restants.filter(m => !tenter(m));
+    let rmin = Infinity, rmax = -Infinity, cmin = Infinity, cmax = -Infinity;
+    cases.forEach((_, k) => { const [r, c] = k.split(",").map(Number); rmin = Math.min(rmin, r); rmax = Math.max(rmax, r); cmin = Math.min(cmin, c); cmax = Math.max(cmax, c); });
+    const rows = rmax - rmin + 1, cols = cmax - cmin + 1;
+    const score = places.length * 10000 - rows * cols - Math.abs(rows - cols) * 20;
+    if (!meilleur || score > meilleur.score) meilleur = { score, cases, places, restants, rmin, cmin, rows, cols };
+  }
+  const { cases, places, restants, rmin, cmin, rows, cols } = meilleur;
+  const grille = Array.from({ length: rows }, () => Array(cols).fill(null));
+  cases.forEach((x, k) => { const [r, c] = k.split(",").map(Number); grille[r - rmin][c - cmin] = x.l; });
+  places.forEach(p => { p.r -= rmin; p.c -= cmin; });
+  const debuts = [...new Set(places.map(p => p.r * 1000 + p.c))].sort((x, y) => x - y);
+  places.forEach(p => p.num = debuts.indexOf(p.r * 1000 + p.c) + 1);
+  return { rows, cols, grille, places, restants };
+}
+const indiceDe = m => m.indice || `Commence par « ${m.grille[0]} », ${m.grille.length} lettres.`;
+function construireJeuBrut(type, mots, opts) {
+  const titreListe = "";
+  const rnd = aleatoire((opts.graine || 1) * 31 + JEUX.findIndex(([k]) => k === type) * 7919);
+  const u = opts.unite || "mm";
+  const n = mots.length;
+  if (n < 2) return { titre: "", consigne: "", erreur: "Il faut au moins 2 mots (cartes cochées dans l'onglet ⑤ Cartes) pour créer ce jeu.", corps: () => mk("div") };
+  if (type === "meles") {
+    const mystere = opts.mystere ? enCapitales(opts.mystere) : "";
+    let j = null, alerteMystere = "";
+    if (mystere) {
+      const lettres = mots.reduce((t, m) => t + m.grille.length, 0), long = Math.max(...mots.map(m => m.grille.length));
+      const N0 = Math.max(long, opts.taille || 0, Math.ceil(Math.sqrt(lettres * 0.9 + mystere.length)));
+      let best = null;
+      for (let N = N0; N <= N0 + 4 && !(best && best.ecart <= 2); N++) for (let t = 0; t < 25; t++) {
+        const g = genererMeles(mots, opts.niveau, N, rnd); if (!g || g.N !== N) continue;
+        const prises = new Set(); g.places.forEach(p => { for (let i = 0; i < p.mot.grille.length; i++) prises.add((p.r0 + p.dr * i) + "," + (p.c0 + p.dc * i)); });
+        const ecart = N * N - prises.size - mystere.length;
+        if (ecart >= 0 && (!best || ecart < best.ecart)) best = { g, ecart };
+      }
+      if (best) { j = best.g; placerMystere(j, mystere, rnd); } else alerteMystere = "Le mot mystère est trop long pour cette grille : il n'a pas été placé.";
+    }
+    if (!j) j = genererMeles(mots, opts.niveau, opts.taille, rnd);
+    if (!j) return { erreur: "Impossible de placer tous les mots : agrandissez la grille.", corps: () => mk("div") };
+    const avecMystere = !!j.mystereCases;
+    const LL = opts.largeur || 186; const cell = Math.min((LL - 8) / j.N, 13 * LL / 186);
+    const couleurs = ["#ffd54f", "#81d4fa", "#a5d6a7", "#f48fb1", "#ce93d8", "#ffab91", "#80cbc4", "#e6ee9c", "#b0bec5", "#ffcc80", "#9fa8da", "#bcaaa4"];
+    const sens = { facile: "Les mots sont écrits de gauche à droite → et de haut en bas ↓.", moyen: "Les mots sont écrits →, ↓ et en diagonale.", difficile: "Les mots sont écrits dans tous les sens, même à l'envers !" }[opts.niveau] || "";
+    return {
+      titre: "Mots mêlés" + titreListe, consigne: `Retrouve les ${n} mots de la liste dans la grille. ${sens}` + (avecMystere ? " Les lettres qui restent (sans les cases grises), lues de gauche à droite et de haut en bas, forment le mot mystère." : ""),
+      alerte: [j.N > (opts.taille || 0) && opts.taille ? `La grille a été agrandie à ${j.N} × ${j.N} pour que tous les mots tiennent.` : "", alerteMystere].filter(Boolean).join(" "),
+      corps: sol => {
+        const marque = new Map();
+        if (sol) j.places.forEach((p, k) => { for (let i = 0; i < p.mot.grille.length; i++) { const cle = (p.r0 + p.dr * i) + "," + (p.c0 + p.dc * i); if (!marque.has(cle)) marque.set(cle, couleurs[k % couleurs.length]); } });
+        const table = mk("table", { class: "grille-meles", style: `--cell:${cell}${u}` },
+          j.g.map((ligne, r) => mk("tr", null, ligne.map((l, c) => {
+            const k = r + "," + c;
+            if (j.grises && j.grises.has(k)) return mk("td", { class: "grise" });
+            const myst = sol && j.mystereCases && j.mystereCases.has(k);
+            return mk("td", { class: (marque.has(k) ? "trouve" : "") + (myst ? " mystere" : "") || null, style: marque.has(k) ? `background:${marque.get(k)}` : null }, l);
+          }))));
+        const liste = mk("div", { class: "liste-mots-jeu" }, mots.slice().sort((x, y) => x.mot.localeCompare(y.mot, "fr")).map(m => mk("span", null, "☐ " + m.mot)));
+        return mk("div", { class: "jeu-meles" }, table, liste, avecMystere ? mk("p", { class: "ligne-mystere" }, "Mot mystère : ", mk("span", { class: "ligne-ecrire" }, sol ? opts.mystere : "")) : null);
+      }
+    };
+  }
+  if (type === "croises") {
+    const j = genererCroises(mots, rnd);
+    const LL = opts.largeur || 186; const cell = Math.min((LL - 10) / j.cols, (LL * (LL < 186 ? 0.8 : 0.63)) / j.rows, LL < 186 ? 9 : 11);
+    const horiz = j.places.filter(p => p.h).sort((x, y) => x.num - y.num), vert = j.places.filter(p => !p.h).sort((x, y) => x.num - y.num);
+    const nums = new Map(j.places.map(p => [p.r + "," + p.c, p.num]));
+    return {
+      titre: "Mots croisés" + titreListe, consigne: "Lis les indices et écris les mots dans la grille, une lettre par case.",
+      alerte: j.restants.length ? `Mots qui n'ont pas pu être croisés : ${j.restants.map(m => m.mot).join(", ")}. Cliquez sur « Mélanger à nouveau » pour essayer une autre grille.` : "",
+      corps: sol => mk("div", { class: "jeu-croises" },
+        mk("div", { class: "grille-croises", style: `--cell:${cell}${u}; grid-template-columns: repeat(${j.cols}, var(--cell)); grid-template-rows: repeat(${j.rows}, var(--cell));` },
+          j.grille.flatMap((ligne, r) => ligne.map((l, c) => l ? mk("div", { class: "pleine", style: `grid-row:${r + 1}; grid-column:${c + 1}` }, nums.has(r + "," + c) ? mk("span", { class: "gnum" }, nums.get(r + "," + c)) : null, sol ? mk("span", { class: "lettre" }, l) : null) : null).filter(Boolean))),
+        mk("div", { class: "indices-croises" },
+          horiz.length ? mk("div", null, mk("h4", null, "→ Horizontalement"), mk("ol", null, horiz.map(p => mk("li", { value: p.num }, sol ? `${indiceDe(p.mot)} → ${p.mot.mot}` : indiceDe(p.mot))))) : null,
+          vert.length ? mk("div", null, mk("h4", null, "↓ Verticalement"), mk("ol", null, vert.map(p => mk("li", { value: p.num }, sol ? `${indiceDe(p.mot)} → ${p.mot.mot}` : indiceDe(p.mot))))) : null))
+    };
+  }
+  if (type === "alpha") {
+    const melange = melanger(mots, rnd);
+    const tries = mots.slice().sort((x, y) => x.mot.localeCompare(y.mot, "fr", { sensitivity: "base" }));
+    return {
+      titre: "Ordre alphabétique" + titreListe, consigne: `Range les ${n} mots dans l'ordre alphabétique.`,
+      corps: sol => mk("div", { class: "jeu-alpha" },
+        mk("div", { class: "cadre-mots" }, melange.map(m => mk("span", null, m.mot))),
+        mk("ol", { class: "lignes-reponse" }, (sol ? tries : mots).map(m => mk("li", null, sol ? mk("span", { class: "reponse" }, m.mot) : null))))
+    };
+  }
+  if (type === "lettres") {
+    const lignes = mots.map(m => {
+      const lettres = [...m.mot.replace(/[\s'-]/g, "")];
+      const premiere = opts.premiere ? lettres[0] : "";
+      let reste = opts.premiere ? lettres.slice(1) : lettres;
+      let m2 = melanger(reste, rnd); for (let t = 0; t < 8 && m2.join("") === reste.join("") && reste.length > 1; t++) m2 = melanger(reste, rnd);
+      return { m, melange: m2, premiere };
+    });
+    return {
+      titre: "Lettres mélangées" + titreListe, consigne: "Remets les lettres dans l'ordre pour retrouver les mots de la liste." + (opts.premiere ? " La première lettre est donnée." : ""),
+      corps: sol => mk("div", { class: "jeu-lettres" }, melanger(lignes, aleatoire(opts.graine || 1)).map((x, i) => mk("div", { class: "ligne-lettres" },
+        mk("span", null, `${i + 1}.`),
+        mk("span", { class: "lettres-melangees" }, x.melange.join("\u2009/\u2009")),
+        mk("span", { class: "fleche" }, " → "),
+        mk("span", { class: "ligne-ecrire" }, sol ? x.m.mot : x.premiere))))
+    };
+  }
+  return construireJeuE4b(type, opts, mots, rnd, titreListe) || { erreur: "Jeu inconnu.", corps: () => mk("div") };
+}
+const sansAccent = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const HAUTES = new Set("bdfhklt".split("")), BASSES = new Set("gjpqy".split(""));
+function formeLettre(l) {
+  if (/[A-ZÀ-Ý0-9]/.test(l)) return "haute";
+  const b = sansAccent(l).toLowerCase();
+  if (HAUTES.has(b)) return "haute"; if (BASSES.has(b)) return "basse"; return "petite";
+}
+/* Lettres pièges (à cacher en priorité dans « lettres manquantes ») */
+function scoresPieges(mot) {
+  const l = [...mot]; const b = l.map(x => sansAccent(x).toLowerCase());
+  return l.map((x, i) => {
+    if (!/\p{L}/u.test(x)) return -1;
+    let s = 0;
+    if (x !== sansAccent(x)) s += 3;
+    if (b[i] === b[i - 1] || b[i] === b[i + 1]) s += 3;
+    if (b[i] === "h") s += 3;
+    if (b[i] === "u" && (b[i - 1] === "g" || b[i - 1] === "q")) s += 2;
+    if (i === l.length - 1 && "tdsxpe".includes(b[i])) s += 2;
+    if ("cgs".includes(b[i])) s += 1;
+    return s;
+  });
+}
+/* Mauvaises écritures crédibles pour « le bon mot » */
+function variantes(mot) {
+  const v = new Set(); const m = mot;
+  const rem = (a, b) => { if (m.includes(a)) v.add(m.replace(a, b)); };
+  if (m !== sansAccent(m)) v.add(sansAccent(m));
+  [["é", "è"], ["è", "é"], ["ê", "è"], ["â", "a"], ["î", "i"], ["ô", "o"], ["û", "u"]].forEach(([a, b]) => rem(a, b));
+  const doubles = m.match(/([bcdfglmnprst])\1/); if (doubles) v.add(m.replace(doubles[0], doubles[1]));
+  const simple = m.match(/[aeiouéèêâîôû]([lmnprstf])[aeiouéèêâîôûy]/); if (simple && !doubles) v.add(m.replace(simple[1] + simple[0].slice(-1), simple[1] + simple[1] + simple[0].slice(-1)));
+  [["gu", "g"], ["ge", "gue"], ["gi", "gui"], ["qu", "k"], ["ss", "s"], ["eau", "o"], ["au", "o"], ["ai", "è"], ["an", "en"], ["en", "an"], ["ph", "f"], ["ç", "s"], ["ce", "sse"], ["ci", "si"], ["oi", "oa"], ["on", "om"], ["ill", "il"]].forEach(([a, b]) => rem(a, b));
+  const ms = m.match(/[aeiouéèêâîôû]s[aeiouéèêâîôûy]/); if (ms) v.add(m.replace(ms[0], ms[0][0] + "z" + ms[0][2]));
+  if (/[tdsxp]$/.test(m) && m.length > 3) v.add(m.slice(0, -1));
+  if (/e$/.test(m) && m.length > 3) v.add(m.slice(0, -1));
+  v.delete(m);
+  return [...v].filter(x => x.length >= 2);
+}
+/* Bande Seyès (SVG en mm) avec un mot modèle facultatif sur la ligne de base */
+function bandeSeyes(largeur, segments, modeles, u = 2) {
+  const H = u === 2 ? 20 : 8 * u, base = u === 2 ? 12 : 5 * u; const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${largeur} ${H}`); svg.setAttribute("width", largeur + "mm"); svg.setAttribute("height", H + "mm"); svg.setAttribute("class", "bande-seyes");
+  const ligne = (x1, y1, x2, y2, c, e) => { const l = document.createElementNS(ns, "line"); [["x1", x1], ["y1", y1], ["x2", x2], ["y2", y2], ["stroke", c], ["stroke-width", e]].forEach(([k, val]) => l.setAttribute(k, val)); svg.append(l); };
+  const epaisse = y => Math.abs((y - base) / (4 * u) - Math.round((y - base) / (4 * u))) < 1e-6;
+  for (let y = u; y <= H + 1e-6; y += u) ligne(0, y, largeur, y, epaisse(y) ? "#8a80cc" : "#cfc9ef", epaisse(y) ? 0.3 : 0.15);
+  for (let x = 4 * u; x < largeur; x += 4 * u) ligne(x, 0, x, H, "#e2def6", 0.15);
+  const pas = largeur / segments;
+  for (let k = 1; k < segments; k++) ligne(k * pas, 0, k * pas, H, "#999", 0.35);
+  (modeles || []).forEach((m, k) => {
+    if (!m) return;
+    const t = document.createElementNS(ns, "text");
+    t.setAttribute("x", k * pas + 3); t.setAttribute("y", base); t.setAttribute("font-family", "Marelle"); t.setAttribute("font-size", u / (marelleX()));
+    t.setAttribute("fill", m.couleur); t.textContent = m.texte; svg.append(t);
+  });
+  return svg;
+}
+function construireJeuE4b(type, opts, mots, rnd, titreListe) {
+  const n = mots.length;
+  if (type === "boites") {
+    const melange = melanger(mots, rnd); const ordreBoites = melanger(mots, rnd);
+    const dets = new Map(mots.map(m => [m.mot, m]));
+    return {
+      titre: "Mots en boîtes" + titreListe, consigne: "Écris chaque mot dans la boîte qui a la même forme.",
+      corps: sol => mk("div", { class: "jeu-boites" },
+        mk("div", { class: "cadre-mots" }, melange.map(m => mk("span", null, m.mot))),
+        mk("div", { class: "liste-boites" }, ordreBoites.map(m => {
+          const d = dets.get(m.mot) || { det: "", colle: false };
+          return mk("div", { class: "ligne-boite" },
+            d.det ? mk("span", { class: "det-boite" }, d.det + (d.colle ? "" : "")) : null,
+            mk("span", { class: "boite" }, [...m.mot].map(l => l === " " || l === "-" ? mk("span", { class: "espace-boite" }, l === "-" ? "-" : "") : mk("span", { class: "case " + formeLettre(l) }, sol ? l : ""))));
+        })))
+    };
+  }
+  if (type === "manquantes") {
+    const ratio = opts.ratio || 0.34;
+    const lignes = mots.map(m => {
+      const l = [...m.mot]; const sc = scoresPieges(m.mot);
+      const idx = l.map((_, i) => i).filter(i => sc[i] >= 0 && i > 0);
+      const nb = Math.max(1, Math.min(idx.length, Math.round(idx.length * ratio)));
+      const choisis = new Set(idx.map(i => ({ i, k: sc[i] + rnd() * 1.5 })).sort((x, y) => y.k - x.k).slice(0, nb).map(x => x.i));
+      return { m, l, choisis };
+    });
+    return {
+      titre: "Lettres manquantes" + titreListe, consigne: "Complète les mots avec les lettres qui manquent, puis recopie le mot en entier.",
+      corps: sol => mk("div", { class: "jeu-manquantes" }, melanger(lignes, rnd).map((x, k) => mk("div", { class: "ligne-manquante" },
+        mk("span", null, `${k + 1}.`),
+        mk("div", null, mk("span", { class: "lettres-trous" }, x.l.map((c, i) => x.choisis.has(i) ? mk("span", { class: "trou-lettre" }, sol ? c : "") : mk("span", null, c))),
+          x.m.indice ? mk("div", { class: "indice-manquant" }, x.m.indice) : null),
+        mk("span", { class: "fleche" }, "→"),
+        mk("span", { class: "ligne-ecrire" }, sol ? x.m.mot : ""))))
+    };
+  }
+  if (type === "relie") {
+    const avec = mots.filter(m => m.indice);
+    const sans = mots.filter(m => !m.indice);
+    if (avec.length < 2) return { erreur: "Il faut au moins 2 mots avec une définition pour ce jeu (clic droit sur un mot de la fleur → « Ajouter une définition », ou onglet ① Contenu → Définitions).", corps: () => mk("div") };
+    const gauche = melanger(avec, rnd), droite = melanger(avec, rnd);
+    const lettres = "abcdefghijklmnopqrstuvwxyz";
+    return {
+      titre: "Relie le mot à sa définition" + titreListe, consigne: "Relie chaque mot à sa définition.",
+      alerte: sans.length ? `Mots sans définition, absents de ce jeu : ${sans.map(m => m.mot).join(", ")}.` : "",
+      corps: sol => mk("div", { class: "jeu-relie" },
+        mk("div", { class: "col-mots" }, gauche.map((m, i) => mk("div", { class: "item-relie" }, mk("span", null, `${i + 1}. ${m.mot}`), mk("span", { class: "point" }, "●")))),
+        mk("div", { class: "col-indices" }, droite.map((m, i) => mk("div", { class: "item-relie" }, mk("span", { class: "point" }, "●"), mk("span", null, `${lettres[i]}. ${m.indice}`)))),
+        sol ? mk("div", { class: "solution-relie" }, gauche.map((m, i) => mk("span", null, `${i + 1} → ${lettres[droite.indexOf(m)]}`))) : null)
+    };
+  }
+  if (type === "bonmot") {
+    const positions = melanger(mots.map((_, i) => i % 3), rnd);
+    const lignes = mots.map((m, i) => {
+      const v = melanger(variantes(m.mot), rnd).slice(0, 2);
+      const choix = v.slice(); choix.splice(Math.min(positions[i], v.length), 0, m.mot);
+      return { m, choix };
+    }).filter(x => x.choix.length >= 2);
+    const exclus = mots.length - lignes.length;
+    return {
+      titre: "Le bon mot" + titreListe, consigne: "Entoure le mot bien écrit.",
+      alerte: exclus ? `${exclus} mot(s) sans fausse écriture crédible ont été retirés du jeu.` : "",
+      corps: sol => mk("ol", { class: "jeu-bonmot" }, lignes.map(x => mk("li", null,
+        x.choix.flatMap((c, i) => [i ? mk("span", { class: "sep-bonmot" }, " ") : null, mk("span", { class: "choix-bonmot" + (sol && c === x.m.mot ? " juste" : "") }, sol && c === x.m.mot ? mk("span", { class: "cercle" }, c) : c)]))))
+    };
+  }
+  if (type === "script") {
+    const reps = Math.min(3, Math.max(1, opts.repetitions || 2));
+    let lignes = mots.map(m => ({ texte: m.texte.replace(/[’‘]/g, "'") }));
+    if (opts.sousEnsemble) lignes = lignes.slice(opts.sousEnsemble[0], opts.sousEnsemble[1]);
+    return {
+      titre: "Du script au cursif" + titreListe + (opts.partie ? ` (${opts.partie})` : ""), consigne: `Écris chaque mot ${reps === 1 ? "une fois" : reps + " fois"} en lettres attachées, sur les lignes.` + (opts.modele && !opts.solutionSeule ? " Repasse d'abord le modèle gris." : ""),
+      corps: sol => mk("div", { class: "jeu-script" }, lignes.map(x => mk("div", { class: "ligne-script" },
+        mk("span", { class: "mot-script" }, x.texte),
+        bandeSeyes(opts.largeur && opts.largeur < 186 ? opts.largeur - 38 : 124, reps, sol ? [{ texte: x.texte, couleur: "#111" }] : opts.modele ? [{ texte: x.texte, couleur: "#bbb" }] : [], opts.interligne || 2))))
+    };
+  }
+  return null;
+}
+/* Mot mystère : les lettres restantes de la grille de mots mêlés, lues dans l'ordre, forment le mot. */
+function placerMystere(j, mystere, rnd) {
+  const taken = new Set();
+  j.places.forEach(p => { for (let i = 0; i < p.mot.grille.length; i++) taken.add((p.r0 + p.dr * i) + "," + (p.c0 + p.dc * i)); });
+  const libres = [];
+  for (let r = 0; r < j.N; r++) for (let c = 0; c < j.N; c++) if (!taken.has(r + "," + c)) libres.push([r, c]);
+  if (libres.length < mystere.length) return false;
+  const pas = libres.length / mystere.length;
+  const garde = new Set();
+  for (let k = 0; k < mystere.length; k++) { const [r, c] = libres[Math.floor(k * pas)]; j.g[r][c] = mystere[k]; garde.add(r + "," + c); }
+  j.grises = new Set(libres.filter(([r, c]) => !garde.has(r + "," + c)).map(([r, c]) => r + "," + c));
+  j.mystereCases = garde;
+  return true;
+}
+
+function bonhommeDeNeige(etape, max) {
+  const reste = 8 - Math.round(etape * 8 / max);
+  const ns = "http://www.w3.org/2000/svg"; const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 200 260"); svg.setAttribute("class", "neige");
+  const el = (tag, attrs) => { const e = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); svg.append(e); return e; };
+  const fondu = 8 - reste;
+  el("ellipse", { cx: 100, cy: 245, rx: 30 + fondu * 9, ry: 6 + fondu * 1.5, fill: "#bfe3ff" });
+  if (reste >= 1) el("circle", { cx: 100, cy: 200, r: 45, fill: "#fff", stroke: "#9cc", "stroke-width": 3 });
+  if (reste >= 2) el("circle", { cx: 100, cy: 125, r: 34, fill: "#fff", stroke: "#9cc", "stroke-width": 3 });
+  if (reste >= 3) el("circle", { cx: 100, cy: 65, r: 26, fill: "#fff", stroke: "#9cc", "stroke-width": 3 });
+  if (reste >= 4) { el("circle", { cx: 91, cy: 60, r: 3.5, fill: "#222" }); el("circle", { cx: 109, cy: 60, r: 3.5, fill: "#222" }); }
+  if (reste >= 5) el("polygon", { points: "100,66 124,71 100,74", fill: "#ff8f00" });
+  if (reste >= 6) { el("line", { x1: 68, y1: 120, x2: 30, y2: 95, stroke: "#6d4c41", "stroke-width": 4 }); el("line", { x1: 132, y1: 120, x2: 170, y2: 95, stroke: "#6d4c41", "stroke-width": 4 }); }
+  if (reste >= 7) [112, 128, 144].forEach(y => el("circle", { cx: 100, cy: y, r: 3.5, fill: "#222" }));
+  if (reste >= 8) { el("rect", { x: 78, y: 22, width: 44, height: 22, fill: "#c62828" }); el("rect", { x: 70, y: 40, width: 60, height: 6, fill: "#c62828" }); }
+  return svg;
+}
+
+/* =========================================================
+   ⑥ JEUX SUR LES MOTS (itération 11)
+   Repris de l'onglet « Jeux » de l'appli « Mes dictées projetées » (même code de fabrication des grilles).
+   Mots = cartes cochées de l'onglet ⑤ ; indices = définitions (clic droit sur un mot).
+   ========================================================= */
+function mk(tag, props, ...enfants){
+  const e = document.createElement(tag);
+  if(props) for(const [k, v] of Object.entries(props)){
+    if(v === undefined || v === null || v === false) continue;
+    if(k === "class") e.className = v;
+    else if(k === "style") e.style.cssText = v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if(k === "value") e.value = v;
+    else if(k === "checked" || k === "selected" || k === "open") e[k] = !!v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for(const x of enfants.flat()) if(x !== null && x !== undefined && x !== false) e.append(x.nodeType ? x : String(x));
+  return e;
+}
+const JEUX = [["meles", "Mots mêlés"], ["croises", "Mots croisés"], ["alpha", "Ordre alphabétique"], ["lettres", "Lettres mélangées"], ["boites", "Mots en boîtes"],
+              ["manquantes", "Lettres manquantes"], ["relie", "Relie le mot à sa définition"], ["bonmot", "Le bon mot"], ["script", "Du script au cursif"]];
+const JEUX_PROJ = [...JEUX, ["pendu", "⛄ Pendu (bonhomme de neige)"], ["flash", "⚡ Mot flash"]];
+const GAME_KEY = "generafleur.jeu";
+let marelleRatio = 0;
+function marelleX(){
+  if(marelleRatio) return marelleRatio;
+  try {
+    if(document.fonts && document.fonts.check("100px Marelle")){
+      const c = document.createElement("canvas").getContext("2d");
+      c.font = "100px Marelle";
+      const m = c.measureText("x");
+      if(m.actualBoundingBoxAscent > 5) marelleRatio = m.actualBoundingBoxAscent / 100;
+    }
+  } catch(e){}
+  return marelleRatio || 0.3;
+}
+function separerDeterminant(t){
+  t = String(t).replace(/[’‘ʼ]/g, "'").trim();
+  let m = /^(de l'|l'|d')\s*(.+)$/i.exec(t);
+  if(m) return {det:m[1], mot:m[2].trim(), colle:true};
+  m = /^(de la|un|une|le|la|les|des|du|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs|ce|cet|cette|ces|au|aux)\s+(.+)$/i.exec(t);
+  if(m) return {det:m[1], mot:m[2].trim(), colle:false};
+  return {det:"", mot:t, colle:false};
+}
+/* Mots des jeux : les cartes cochées (onglet ⑤), dans l'ordre de la fleur. Les phrases trop longues sont écartées. */
+function gameWords(){
+  const defs = state.defs.filter(d=>d.word.trim() && d.def.trim());
+  const defOf = w=>{ const k = String(w || "").trim().toLowerCase(); const d = k && defs.find(x=>x.word.trim().toLowerCase() === k); return d ? d.def.trim() : ""; };
+  const seen = new Set(), mots = [], longs = [];
+  state.cards.items.filter(c=>c.on).forEach(c=>{
+    const texte = cardText(c).replace(/[’‘ʼ]/g, "'").replace(/\s+/g, " ").trim();
+    if(!texte || texte === "…") return;
+    const d = separerDeterminant(texte);
+    const grille = enCapitales(d.mot);
+    if(grille.length < 2) return;
+    if(grille.length > 18 || d.mot.split(" ").length > 4){ longs.push(texte); return; }
+    if(seen.has(grille)) return;
+    seen.add(grille);
+    mots.push({mot:d.mot, det:d.det, colle:d.colle, texte, grille, indice:defOf(texte) || defOf(d.mot) || defOf(c.word)});
+  });
+  return {mots, longs};
+}
+function gameOpts(){
+  const G = state.games;
+  return {graine:G.graine, niveau:G.niveau, taille:G.taille, premiere:G.premiere, mystere:G.mystere, ratio:G.ratio, repetitions:G.repetitions, modele:G.modele, unite:"mm"};
+}
+function construireJeu(type, mots, opts){
+  const j = construireJeuBrut(type, mots, opts);
+  if(j) j.sousTitre = state.title.trim() || state.center.text.trim();
+  return j;
+}
+function feuilleJeu(jeu, {solution, entete}){
+  return mk("div", {class:"feuille gz" + (solution ? " solution" : "")}, mk("div", {class:"contenu-feuille"},
+    entete ? mk("div", {class:"entete-fiche"}, mk("span", null, "Prénom : ……………………………"), mk("span", null, "Date : ……………………")) : null,
+    mk("h2", {class:"titre-jeu"}, jeu.titre + (solution ? " — solutions" : "")),
+    jeu.sousTitre ? mk("div", {class:"sous-titre-jeu"}, jeu.sousTitre) : null,
+    solution ? null : mk("p", {class:"consigne"}, jeu.consigne),
+    jeu.corps(solution)));
+}
+/* Chaque fiche tient sur sa page : si le contenu dépasse la zone utile, il est réduit d'autant. */
+function ajusterFeuilles(conteneur){
+  conteneur.querySelectorAll(".feuille").forEach(f=>{
+    const c = f.querySelector(":scope > .contenu-feuille"); if(!c) return;
+    const st = getComputedStyle(f);
+    const dispoH = f.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
+    const dispoL = f.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    const tient = k=>{
+      c.style.width = (dispoL / k) + "px"; c.style.zoom = k;
+      const rf = f.getBoundingClientRect(), rc = c.getBoundingClientRect();
+      return rc.height <= rf.height * (dispoH / f.clientHeight) + 0.5 && c.scrollWidth <= c.clientWidth + 1;
+    };
+    if(tient(1)){ c.style.width = ""; c.style.zoom = ""; return; }
+    let bas = 0.3, haut = 1;
+    for(let n = 0; n < 7; n++){ const m = (bas + haut) / 2; if(tient(m)) bas = m; else haut = m; }
+    tient(bas * 0.99);
+  });
+}
+
+/* ---------- Aperçu des fiches (à droite) ---------- */
+let gamesRaf = 0;
+function renderGamesView(){
+  const host = $("gamesView");
+  if(!host || prefs.tab !== "jeux") return;
+  cancelAnimationFrame(gamesRaf);
+  gamesRaf = requestAnimationFrame(()=>{
+    const {mots, longs} = gameWords();
+    // Rien de changé (mots, réglages, titre) : on garde les fiches déjà fabriquées
+    const G = state.games;
+    const sig = JSON.stringify([mots, longs, G.on, G.niveau, G.taille, G.premiere, G.mystere, G.ratio, G.repetitions, G.modele, G.graine, state.title, state.center.text]);
+    if(sig === renderGamesView.sig && host.childElementCount) return;
+    renderGamesView.sig = sig;
+    host.innerHTML = "";
+    const info = mk("div", {class:"gm-info"});
+    host.append(info);
+    if(longs.length) info.append(mk("div", {class:"gm-alert"}, "ℹ️ Trop longs pour les jeux, donc écartés : " + longs.join(" · ")));
+    if(mots.length < 2){
+      info.append(mk("div", {class:"gm-empty"}, mk("div", {style:"font-size:46px"}, "🎲"), mk("p", null, "Il faut au moins 2 mots pour fabriquer des jeux."), mk("p", {class:"small"}, "Les jeux utilisent les mots de la fleur cochés dans l'onglet ⑤ Cartes.")));
+      return;
+    }
+    const keys = JEUX.filter(([k])=>state.games.on[k]).map(([k])=>k);
+    if(!keys.length){ info.append(mk("div", {class:"gm-empty"}, mk("p", null, "Coche au moins un jeu dans le panneau de gauche."))); return; }
+    const jeux = keys.map(k=>construireJeu(k, mots, gameOpts()));
+    jeux.forEach(j=>{ if(j.erreur || j.alerte) info.append(mk("div", {class:"gm-alert"}, "⚠️ " + (j.erreur || j.alerte))); });
+    info.append(mk("p", {class:"small"}, `Aperçu des ${jeux.length} fiche(s) élève, puis des solutions (A4 portrait).`));
+    const pages = mk("div", {class:"gm-pages"}, [...jeux.map(j=>feuilleJeu(j, {entete:true})), ...jeux.map(j=>feuilleJeu(j, {solution:true}))]);
+    host.append(pages);
+    const fit = ()=>ajusterFeuilles(pages);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>requestAnimationFrame(fit)); else fit();
+  });
+}
+function printGames(){
+  const pages = document.querySelector("#gamesView .gm-pages");
+  if(!pages || !pages.children.length){ toast("Aucune fiche à imprimer"); return; }
+  const area = $("printArea");
+  area.innerHTML = "";
+  $("pageStyle").textContent = "@page{size:A4 portrait;margin:12mm}";
+  [...pages.children].forEach(f=>area.append(f.cloneNode(true)));
+  area.classList.add("games");
+  window.print();
+}
+window.addEventListener("afterprint", ()=>$("printArea").classList.remove("games"));
+
+/* ---------- Panneau de l'onglet ⑥ ---------- */
+function buildGamesPane(){
+  const host = $("gamesPane"); if(!host) return;
+  const G = state.games;
+  const set = (fn, rebuild)=>{ fn(G); changed(); if(rebuild) buildGamesPane(); };
+  const {mots} = gameWords();
+  const sel = (label, entries, get, put, cls)=>mk("div", {class:"field" + (cls ? " " + cls : "")}, mk("label", {class:"l"}, label),
+    mk("select", {onchange:e=>set(g=>put(g, e.target.value))}, entries.map(([v, l])=>mk("option", {value:v, selected:String(get()) === String(v)}, l))));
+  host.innerHTML = "";
+  host.append(
+    mk("div", {class:"card"},
+      mk("h3", null, "🎲 Jeux sur les mots ", mk("button", {type:"button", class:"help", onclick:()=>modal("Aide", HELP.games)}, "?")),
+      mk("p", {class:"small", style:"margin:0"}, `${mots.length} mot${mots.length > 1 ? "s" : ""} : ceux de la fleur cochés dans l'onglet ⑤ Cartes. Les définitions (clic droit sur un mot) servent d'indices.`),
+      mots.length ? mk("div", {class:"gm-words"}, mots.map(m=>mk("span", {class:"chip" + (m.indice ? " def" : ""), title:m.indice ? "Définition : " + m.indice : "Pas de définition"}, m.texte))) : null),
+    mk("div", {class:"card"},
+      mk("h3", null, "🖨️ Fiches à imprimer"),
+      mk("div", {class:"gm-checks"}, JEUX.map(([k, l])=>mk("label", {class:"check"}, mk("input", {type:"checkbox", checked:!!G.on[k], onchange:e=>set(g=>g.on[k] = e.target.checked)}), l))),
+      mk("details", {class:"more"}, mk("summary", null, "Réglages des jeux"),
+        mk("div", {class:"grid2"},
+          sel("Mots mêlés : niveau", [["facile", "Facile (→ ↓)"], ["moyen", "Moyen (+ diagonales)"], ["difficile", "Difficile (+ à l'envers)"]], ()=>G.niveau, (g, v)=>g.niveau = v),
+          sel("Mots mêlés : grille", [[0, "Taille automatique"], ...[8, 9, 10, 11, 12, 13, 14, 15].map(n=>[n, `${n} × ${n}`])], ()=>G.taille, (g, v)=>g.taille = Number(v)),
+          sel("Lettres manquantes", [[0.25, "1 lettre sur 4"], [0.34, "1 lettre sur 3"], [0.5, "1 lettre sur 2"]], ()=>G.ratio, (g, v)=>g.ratio = Number(v)),
+          sel("Script → cursif", [[1, "1 fois"], [2, "2 fois"], [3, "3 fois"]], ()=>G.repetitions, (g, v)=>g.repetitions = Number(v))),
+        mk("div", {class:"field", style:"margin-top:8px"}, mk("label", {class:"l"}, "Mots mêlés : mot mystère (facultatif)"),
+          mk("input", {type:"text", value:G.mystere, placeholder:"ex. JARDIN", onchange:e=>set(g=>g.mystere = e.target.value.trim())})),
+        mk("label", {class:"check"}, mk("input", {type:"checkbox", checked:G.premiere, onchange:e=>set(g=>g.premiere = e.target.checked)}), "Lettres mélangées : première lettre donnée"),
+        mk("label", {class:"check"}, mk("input", {type:"checkbox", checked:G.modele, onchange:e=>set(g=>g.modele = e.target.checked)}), "Script → cursif : modèle gris à repasser")),
+      mk("div", {class:"btns", style:"margin-top:10px"},
+        mk("button", {type:"button", class:"btn", onclick:()=>set(g=>g.graine = 1 + Math.floor(Math.random() * 1e6))}, "🔀 Mélanger à nouveau"),
+        mk("button", {type:"button", class:"btn primary", onclick:printGames}, "🖨️ Imprimer / PDF")),
+      mk("p", {class:"small"}, "Pour un PDF : « Imprimer », puis choisis l'imprimante « Enregistrer au format PDF ».")),
+    mk("div", {class:"card"},
+      mk("h3", null, "📽️ Projeter un jeu"),
+      sel("Jeu à projeter", JEUX_PROJ, ()=>G.projeter, (g, v)=>g.projeter = v),
+      G.projeter === "pendu" ? sel("Erreurs permises", [5, 6, 7, 8, 9, 10].map(v=>[v, String(v)]), ()=>G.maxErreurs, (g, v)=>g.maxErreurs = Number(v)) : null,
+      G.projeter === "flash" ? sel("Durée d'affichage du mot", [1, 2, 3, 4, 5, 7, 10].map(v=>[v, v + " s"]), ()=>G.duree, (g, v)=>g.duree = Number(v)) : null,
+      G.projeter === "pendu" || G.projeter === "flash" ? null :
+        mk("label", {class:"check"}, mk("input", {type:"checkbox", checked:G.solutions, onchange:e=>{ set(g=>g.solutions = e.target.checked); const s = readGame(); if(s && s.on && s.type === G.projeter){ s.solutions = G.solutions; writeGame(s); } }}), "Montrer les solutions"),
+      mk("div", {class:"btns"},
+        mk("button", {type:"button", class:"btn primary", onclick:projectGame}, "📽️ Projeter ce jeu"),
+        mk("button", {type:"button", class:"btn", onclick:()=>{ const s = readGame(); if(s){ s.on = false; writeGame(s); } }}, "🌼 Revenir à la fleur")),
+      mk("p", {class:"small", id:"gameStatus"})));
+  host.querySelector("details").open = !!buildGamesPane.open;
+  host.querySelector("details").ontoggle = e=>buildGamesPane.open = e.target.open;
+  updateGameStatus();
+}
+
+/* ---------- Projection d'un jeu (même fenêtre 📽️ que la fleur) ---------- */
+function readGame(){ try { return JSON.parse(localStorage.getItem(GAME_KEY)) || null; } catch(e){ return null; } }
+function writeGame(g){
+  try { localStorage.setItem(GAME_KEY, JSON.stringify(g)); } catch(e){}
+  if(PROJ) drawGameProj(); else updateGameStatus();
+}
+function projectGame(){
+  const G = state.games, {mots} = gameWords();
+  if(mots.length < 2){ toast("Il faut au moins 2 mots (onglet ⑤ Cartes)"); return; }
+  const ordre = melanger([...Array(mots.length).keys()], aleatoire(Date.now() % 1e9));
+  writeGame({on:true, type:G.projeter, solutions:G.solutions, opts:gameOpts(), mots, sousTitre:state.title.trim() || state.center.text.trim(),
+             ordre, index:0, essais:[], maxErreurs:G.maxErreurs, duree:G.duree, debut:Date.now(), phase:"montre"});
+  project(false);
+}
+function updateGameStatus(){
+  const st = $("gameStatus"); if(!st) return;
+  const g = readGame();
+  if(!g || !g.on){ st.textContent = "La fenêtre 📽️ montre la fleur. « Projeter ce jeu » l'affiche à la place."; return; }
+  const name = (JEUX_PROJ.find(([k])=>k === g.type) || [0, "Jeu"])[1];
+  const n = g.ordre.length, i = (g.index % n) + 1;
+  st.innerHTML = `<b>Projeté : ${escapeHtml(name)}</b>` +
+    (g.type === "pendu" ? ` — mot ${i}/${n}. ⌨️ Tape une lettre (ici ou dans la fenêtre de projection) ; E trouve aussi É, È, Ê ; Retour arrière : annuler ; Entrée : mot suivant.` + (g.essais.length ? " Lettres essayées : " + g.essais.join(" ") : "") :
+     g.type === "flash" ? ` — mot ${i}/${n}. ⌨️ Espace : montrer la correction, puis mot suivant ; R : remontrer le mot.` : "");
+}
+function etatPendu(j){
+  const m = j.mots[j.ordre[j.index % j.ordre.length]]; if(!m) return null;
+  const cible = [...m.mot];
+  const base = c=>sansAccent(c).toLowerCase();
+  const trouvee = c=>!/\p{L}/u.test(c) || j.essais.includes(base(c));
+  const fautes = j.essais.filter(e=>!cible.some(c=>base(c) === e));
+  return {m, cible, trouvee, fautes, gagne:cible.every(trouvee), perdu:fautes.length >= j.maxErreurs};
+}
+let flashTimer = 0;
+function drawGameProj(){
+  const g = readGame();
+  const on = !!(g && g.on);
+  document.body.classList.toggle("gamemode", on);
+  const host = $("gameProj");
+  host.innerHTML = "";
+  clearTimeout(flashTimer);
+  if(!on) return;
+  const W = innerWidth, H = innerHeight;
+  if(g.type === "pendu" || g.type === "flash"){
+    const zone = mk("div", {class:"jeu-anime"});
+    if(g.type === "pendu"){
+      const e = etatPendu(g);
+      const motEl = mk("div", {class:"pendu-mot" + (e.gagne ? " gagne" : "") + (e.perdu && !e.gagne ? " perdu" : "")}, e.cible.map(c=>/\p{L}/u.test(c) ? mk("span", {class:"pendu-lettre"}, e.trouvee(c) || e.perdu ? c : " ") : mk("span", {class:"pendu-lettre sep"}, c === " " ? "\u00a0" : c)));
+      zone.append(
+        mk("div", {class:"pendu-haut"}, bonhommeDeNeige(Math.min(e.fautes.length, g.maxErreurs), g.maxErreurs),
+          mk("div", {class:"pendu-info"},
+            mk("div", {class:"pendu-compteur"}, `Mot ${(g.index % g.ordre.length) + 1} / ${g.ordre.length}`),
+            mk("div", null, "Lettres essayées :"),
+            mk("div", {class:"pendu-essais"}, g.essais.map(l=>mk("span", {class:e.fautes.includes(l) ? "faux" : "bon"}, l))),
+            mk("div", {class:"pendu-reste"}, e.gagne ? "🎉 Bravo !" : e.perdu ? "Le bonhomme a fondu…" : `Encore ${g.maxErreurs - e.fautes.length} erreur(s) possible(s)`))),
+        motEl);
+    } else {
+      const m = g.mots[g.ordre[g.index % g.ordre.length]];
+      const restant = g.debut + g.duree * 1000 - Date.now();
+      const compteur = mk("div", {class:"pendu-compteur"}, `Mot ${(g.index % g.ordre.length) + 1} / ${g.ordre.length}`);
+      if(g.phase === "correction") zone.append(compteur, mk("div", {class:"flash-mot correction"}, m.texte));
+      else if(restant > 0){ zone.append(compteur, mk("div", {class:"flash-mot"}, m.texte)); flashTimer = setTimeout(drawGameProj, restant + 30); }
+      else zone.append(compteur, mk("div", {class:"flash-cache"}, "✏️ Écris le mot sur ton ardoise !"));
+    }
+    host.append(zone);
+    return;
+  }
+  const jeu = construireJeuBrut(g.type, g.mots, g.opts);
+  const inner = mk("div", {class:"jeu-projete"},
+    mk("h2", {class:"titre-jeu"}, (jeu.titre || "") + (g.solutions ? " — solutions" : "")),
+    g.sousTitre ? mk("div", {class:"sous-titre-jeu"}, g.sousTitre) : null,
+    g.solutions ? null : mk("p", {class:"consigne"}, jeu.consigne),
+    jeu.erreur ? mk("p", null, jeu.erreur) : jeu.corps(g.solutions));
+  host.append(inner);
+  const k = Math.min((W * 0.94) / inner.offsetWidth, (H * 0.94) / inner.offsetHeight);
+  inner.style.transform = `translate(-50%, -50%) scale(${k})`;
+}
+/* Clavier du pendu et du mot flash (fenêtre de projection, ou onglet ⑥ de la fenêtre principale) */
+function gameKey(e){
+  const j = readGame();
+  if(!j || !j.on || (j.type !== "pendu" && j.type !== "flash") || e.ctrlKey || e.metaKey || e.altKey) return false;
+  const next = ()=>{ j.index++; j.essais = []; j.phase = "montre"; j.debut = Date.now(); writeGame(j); };
+  if(j.type === "pendu"){
+    const st = etatPendu(j);
+    if(e.key === "Enter" || e.key === "ArrowRight"){ next(); return true; }
+    if(e.key === "Backspace"){ j.essais.pop(); writeGame(j); return true; }
+    if(e.key.length === 1 && /\p{L}/u.test(e.key) && !st.gagne && !st.perdu){
+      const l = sansAccent(e.key).toLowerCase();
+      if(!j.essais.includes(l)){ j.essais.push(l); writeGame(j); }
+      return true;
+    }
+    return false;
+  }
+  if(e.key === " " || e.key === "Enter" || e.key === "ArrowRight"){
+    if(j.phase === "correction") next(); else { j.phase = "correction"; writeGame(j); }
+    return true;
+  }
+  if(e.key === "r" || e.key === "R"){ j.phase = "montre"; j.debut = Date.now(); writeGame(j); return true; }
+  return false;
+}
+function initGameProjection(){
+  addEventListener("storage", e=>{ if(e.key === GAME_KEY) drawGameProj(); });
+  addEventListener("resize", ()=>{ if(document.body.classList.contains("gamemode")) drawGameProj(); });
+  document.addEventListener("keydown", e=>{ if(gameKey(e)) e.preventDefault(); });
+  drawGameProj();
+}
+function initGamesMain(){
+  addEventListener("storage", e=>{ if(e.key === GAME_KEY) updateGameStatus(); });
+  document.addEventListener("keydown", e=>{
+    if(prefs.tab !== "jeux" || document.querySelector(".modal-back")) return;
+    const t = e.target;
+    if(t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if(gameKey(e)) e.preventDefault();
+  });
 }
 
 /* =========================================================
@@ -3464,10 +4995,12 @@ if(PROJ){
   bind();
   setMode(prefs.mode);
   setTheme(THEMES[prefs.theme] ? prefs.theme : "auto");
-  showTab(["contenu","apparence","trous","sortie","cartes"].includes(prefs.tab) ? prefs.tab : "contenu");
+  showTab(["contenu","apparence","trous","sortie","cartes","jeux"].includes(prefs.tab) ? prefs.tab : "contenu");
+  initGamesMain();
   buildPetalCards();
   render();
   pushHistory();
+  libInit();
   if(document.fonts){
     document.fonts.ready.then(render);
     document.fonts.addEventListener("loadingdone", ()=>render()); // polices chargées plus tard (ex. Marelle)

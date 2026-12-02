@@ -103,3 +103,15 @@
 ## Itération 10 ter — 02/12/2026
 - Demande : le cadre au clic droit reste « bancal » ; le mot doit s'encadrer **au survol**, pour savoir quand on est dessus avant de cliquer.
 - Fait : le mot sous la souris s'encadre au survol (incliné comme le texte), dans les pétales, le cœur et le titre ; le clic droit agit sur ce mot. Cause du « bancal » trouvée et corrigée : la détection du mot utilisait des boîtes horizontales, fausses dans un pétale incliné → détection lettre par lettre (`caretRangeFromPoint`), testée juste sur tous les mots de l'exemple.
+
+## Itération 11 — étape D — 02/12/2026
+- Demande : étape D (bibliothèque, modèles, partage, hors ligne, jeux) + idées en réserve. Réponses : 1b (tout en une mise en ligne), 2a, 3b (+ réorganiser, supprimer, renommer, dupliquer), 4b, 5b (rappel 15 j réglable), 6a (sélection ⭐ de modèles), 7a, 8c, 9 (tous les jeux, à faire évoluer ensuite), 10a (version douce, légère, harmonie d'abord), 10b, 11a, 12a, 13a, 14a, 15a, 16b, 17a.
+- Fait :
+  - 📚 **Bibliothèque** (barre du haut) : chaque fleur modifiée y est rangée toute seule (miniature, date) ; recherche, étiquettes avec filtre, tri (mon ordre par glisser-déposer / récentes / A→Z), ouvrir, renommer, dupliquer, étiquettes, partager, corbeille (30 jours, restaurer, vider) ; une fleur vide ou jamais modifiée n'y entre pas. 🌼 Nouvelle fleur et ↺ Exemple ne demandent plus de confirmation (rien n'est perdu) ; l'alerte avant de fermer la page n'apparaît plus quand la bibliothèque fonctionne.
+  - 💾 **Sauvegarde de la bibliothèque** en un fichier `.generafleurs`, import sans écrasement ; rappel tous les 15 jours (réglable : 📚 → ⚙️ Réglages).
+  - 🌱 **9 modèles** : ferme, couleurs, saisons (C1, en majuscules) ; famille de « terre », contraires, « pluie » (C2) ; synonymes de « dire », famille de « monter », champ lexical de la mer (C3).
+  - 📤 **Partager** : une fleur (.generafleur) ou une sélection (.generafleurs), avec explications.
+  - 📶 **Sans Internet** (onglet ④) : 📲 Installer l'appli (PWA) et ⬇️ Télécharger l'appli en un seul fichier HTML (~1,6 Mo).
+  - 🌼 **Fleur équilibrée** : les pétales très remplis sont un peu plus grands, les presque vides un peu plus petits ; case « Pétales de taille égale » ; les anciennes fleurs gardent leurs pétales égaux jusqu'au prochain ✨ Tout optimiser.
+  - 🖼️ **PNG 2 fleurs par page**.
+  - 🎲 **Onglet ⑥ Jeux** : 9 fiches (mots mêlés + mot mystère, mots croisés, ordre alphabétique, lettres mélangées, mots en boîtes, lettres manquantes, relie le mot à sa définition, le bon mot, du script au cursif) avec solutions, impression/PDF ; projection dans la fenêtre 📽️ de ces jeux + ⛄ pendu et ⚡ mot flash (clavier dans les deux fenêtres).

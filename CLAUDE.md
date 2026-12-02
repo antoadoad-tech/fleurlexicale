@@ -17,6 +17,9 @@ Faciliter la création de **fleurs lexicales** par les enseignants (cœur = mot/
 - **Usages :** projection, impression fleur complète, fleur à compléter, impression 2 fleurs par page ; contenu texte et images.
 - **Rien n'est figé** dans le code existant.
 - **Refonte complète** décidée (ancienne version gardée à `/ancienne.html`). Plan : `docs/PLAN.md`.
+- **Bibliothèque** (itération 11) : fleurs rangées automatiquement dans le navigateur (IndexedDB) ; rappel de sauvegarde tous les **15 jours** par défaut, réglable ; corbeille 30 jours ; 9 modèles (3 par cycle).
+- **Hors ligne** : appli installable (PWA) **et** fichier HTML unique téléchargeable. Fichiers indispensables en plus d'`index.html` : `sw.js`, `manifest.webmanifest`, `icons/` (cités dans l'`ignoreCommand` de `vercel.json`).
+- **Jeux** (onglet ⑥) : repris de l'appli « Mes-dict-es-projeter » (dépôt `antoadoad-tech/mes-dict-es-projeter`), mots = cartes cochées, indices = définitions ; pas de « phrases à trous ». Les jeux vont évoluer (à discuter).
 
 ## Suivi d'audience (GoatCounter)
 

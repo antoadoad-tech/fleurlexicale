@@ -37,7 +37,11 @@ Décidé le 29/11/2026. Chaque itération : test en ligne → validation → sui
 | **C – En classe** | Fleur à compléter (mots cachés, version élève auto, niveaux, étiquettes à découper) ; projection « révélation ». |
 | **D – Bibliothèque et partage** | Bibliothèque avec miniatures, modèles par cycle, jeux sur les mots (appli de dictées), partage, « Utiliser hors ligne ». |
 
-## État au 02/12/2026 (fin de la 2e conversation Claude Code) — À LIRE POUR REPRENDRE
+## État au 02/12/2026 (soir) — itération 11 = étape D — À LIRE POUR REPRENDRE
+- **En ligne** (version « Itération 11 ») : tout le plan A → D est fait. Onglets ① Contenu ② Apparence ③ À compléter ④ Imprimer ⑤ Cartes ⑥ Jeux ; barre du haut : 📚 💾 📂 🌼 📽️ ↺.
+- **Prochaine étape** : retours de tests de l'itération 11, puis faire évoluer les jeux (A. D'ORIO veut en discuter). Questions d'abord, comme toujours.
+
+## État au 02/12/2026 (fin de la 2e conversation Claude Code)
 - **En ligne** (version affichée « Itération 10 ter ») : refonte (it. 3, 5), étape A (it. 6), A bis (it. 7), **étape B** (it. 8 : images, 2 fleurs par page, exports nets en SVG), **étape C + cartes de vocabulaire + tri en projection** (it. 9), **améliorations après tests** (it. 10 : onglet ③ À compléter en 4 étapes, choix des mots au survol, zoom de la fleur, tri en zones colorées, familles à partir des pétales), it. 10 bis (cadre du clic droit qui tourne avec le texte), it. 10 ter (mot encadré au survol, détection exacte du mot dans un texte incliné). Tous les tests de l'it. 10 sont OK ; le test 8 (cadre du clic droit) est corrigé en 10 bis, à revérifier.
 - Onglets actuels : ① Contenu ② Apparence ③ À compléter ④ Imprimer ⑤ Cartes. Barre du haut : ✨ Tout optimiser, 💾 📂 🌼 📽️ ↺, 👩‍🏫 Complète / ✏️ Élève, Simple / Avancé, annuler/rétablir, thème, aide.
 - **Prochaine conversation = étape D.** Comme toujours : poser d'abord les questions de conception (liste a, b, c avec ⭐), attendre les réponses et le feu vert. Contenu prévu : bibliothèque de fleurs avec miniatures, modèles prêts par cycle, jeux sur les mots repris de l'appli « Mes-dict-es-projeter » (dépôt à demander à A. D'ORIO), partage d'une fleur par fichier, bouton « Utiliser hors ligne » (voir `docs/IDEES.md`).

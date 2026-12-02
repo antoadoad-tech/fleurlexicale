@@ -1,8 +1,9 @@
-# Rapport technique — GénéraFleur (refonte, à jour itération 8)
+# Rapport technique — GénéraFleur (refonte, à jour itération 11)
 
 ## Fichiers
 - `index.html` : appli complète (HTML + CSS + JS). `ancienne.html` : version Cowork d'origine, intacte.
-- `vercel.json` : seule `main` est déployée, et seulement si `index.html` change.
+- `vercel.json` : seule `main` est déployée, et seulement si `index.html`, `sw.js`, `manifest.webmanifest` ou `icons/` changent.
+- `sw.js` (service worker de l'appli installée), `manifest.webmanifest`, `icons/icon-192.png`, `icons/icon-512.png` (itération 11).
 
 ## Bibliothèques (CDN)
 html2canvas 1.4.1 (capture PNG/PDF), jsPDF 2.5.1 (PDF), Google Fonts Andika, OpenDyslexic (jsDelivr fontsource 5.3.0). Marelle et Marelle bâton servies depuis `fonts/` (licence SIL OFL dans `fonts/LICENSE-Marelle.txt`) ; nouveau rendu quand une police finit de charger (`document.fonts` « loadingdone »).
@@ -82,3 +83,12 @@ html2canvas 1.4.1 (capture PNG/PDF), jsPDF 2.5.1 (PDF), Google Fonts Andika, Ope
 - Tri : `sortMode` `"petals" | "columns" | "pcols"` (aussi `state.cards.sortMode`). `drawSectors()` dessine dans `#sortSectors` une part par pétale (bissectrices entre les angles des pétales autour du cœur, rayon = 2 × diagonale) ; `targetAt(x, y)` = part (angle) ou `.scol` (`data-target`). Bac à droite (`--tray: 24vw`), sous `#projBar`. `pale(hex, k)` éclaircit une couleur. `famsFromPetals()`.
 - 10 bis : `flashWord()` entoure le mot d'un `span.wordflash` (via `Range.surroundContents`) au lieu d'un cadre absolu ; `closeMenu()` le déballe.
 - 10 ter : `wordAtPoint()` utilise `caretRangeFromPoint` / `caretPositionFromPoint` (pointer-events rendus « auto » le temps de l'appel), vérifie que la lettre est bien sous la souris, puis étend au mot. `onSheetHover()` (pointermove, requestAnimationFrame) encadre le mot survolé via `flashWord()` ; `clearFlash()` déballe et `normalize()`.
+
+## Étape D (itération 11) — bibliothèque, modèles, partage, hors ligne, jeux
+- **Fleur équilibrée** : `petalWeights()` (racine de la quantité de texte, exposant 0,75, bornes 0,86–1,18) → `layout()` renvoie `L.f` (longueur relative) et `L.g` (largeur, 35 % de l'écart) ; `petalBase()` les applique. `state.style.petalSizes` = `"auto"` | `"equal"` | `"keep"` (anciennes fleurs : taille égale jusqu'au prochain ✨ Tout optimiser, qui passe `keep` → `auto`). Case « Pétales de taille égale » (`#equalChk`). À même plan, les petits pétales sont ajoutés au DOM en dernier (devant) ; avec ≥ 6 pétales en mode auto, le texte est décalé de 20 % vers l'extérieur.
+- **Bibliothèque** : IndexedDB `generafleur-bibliotheque`, magasin `flowers` : `{id, name, tags[], created, updated, order, deleted (0 ou date), state, thumb (SVG en texte)}`. `curId` (dans `prefs.curId`) = fiche de la fleur en cours. `changed()` → `libSchedule()` → `libSaveNow()` 1,5 s après ; brouillon non rangé tant que la fleur n'a pas été modifiée et n'a pas de texte (`libTouched`, `flowerHasText`). `loadFlower(state, id, touched)` charge une fleur et vide l'historique (annuler ne mélange jamais deux fleurs). Miniature `makeThumb()` : SVG reconstruit depuis le DOM de la feuille (formes, couleurs, titres). Corbeille purgée après 30 jours (`libInit`). Rappel de sauvegarde : `prefs.remindDays` (15 par défaut), `prefs.lastBackup`, `prefs.remindSnooze`.
+- **Fichiers** : `.generafleur` = une fleur (inchangé) ; `.generafleurs` = `{app, kind:"bibliotheque", v:1, flowers:[{name, tags, created, updated, state}]}` (sauvegarde ou partage de plusieurs fleurs). 📂 Ouvrir accepte les deux ; l'import ajoute sans jamais écraser.
+- **Modèles** : `TEMPLATES` (9 modèles, 3 par cycle) → `templateState()`.
+- **Hors ligne** : `sw.js` (réseau d'abord pour les fichiers du site, cache d'abord pour les CDN) enregistré seulement en https ; `installApp()` utilise `beforeinstallprompt`. `downloadOffline()` relit `index.html` et y intègre html2canvas, jsPDF, Marelle, OpenDyslexic, Andika (latin, latin-ext) en `data:` ; ajoute `window.GF_OFFLINE = "date"` (constante `OFFLINE_FILE`).
+- **PNG 2 par page** : `exportPNG()` assemble deux captures sur un canevas A4 (même logique que le PDF).
+- **Jeux (onglet ⑥)** : code de fabrication repris tel quel de « Mes dictées projetées » (`genererMeles`, `genererCroises`, `construireJeuBrut`, `construireJeuE4b`, `bandeSeyes`, `bonhommeDeNeige`…), `h()` renommée `mk()`, CSS préfixé `.gz`. Mots = `gameWords()` (cartes cochées, sans les phrases de plus de 18 lettres ou 4 mots ; indice = définition). Réglages dans `state.games`. Aperçu `renderGamesView()` (#gamesView, recalculé seulement si mots/réglages changent) ; impression = copie des fiches ajustées dans `#printArea.games`. Projection : état dans `localStorage["generafleur.jeu"]` (`readGame`/`writeGame`), dessiné par `drawGameProj()` dans `#gameProj` de la fenêtre 📽️ ; clavier du pendu / mot flash dans les deux fenêtres (`gameKey`). Jeu « phrases à trous » non repris (décision 16b).

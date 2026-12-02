@@ -95,3 +95,8 @@
 - 1b (D en une seule mise en ligne, jeux compris), 2a (bouton 📚 dans la barre du haut), 3b (fleur ajoutée et mise à jour automatiquement dans la bibliothèque ; dans la bibliothèque : réorganiser, supprimer, renommer, dupliquer…), 4b (étiquettes libres + filtre), 5b (rappel de sauvegarde, **15 jours par défaut, réglable dans les paramètres**), 6a (Claude propose des idées de modèles), 7a, 8c (fichier HTML téléchargeable **et** appli installable), 9 : dépôt « Mes-dict-es-projeter », **tous les jeux** à reprendre mais ils vont évoluer → à discuter, 10a (à décider sur capture avant/après), 10b oui (PNG 2 par page).
 - Suite des réponses : 13a (version douce, légère, harmonie d'abord), 11a, 12a, 14a, 15a, 16b, 17a ; modèles = sélection ⭐ (a c d e h i j k l). → ✅ faits (itération 11).
 - À discuter : évolution des jeux (A. D'ORIO : « ils vont sûrement évoluer »).
+
+## Retours des tests de l'itération 11 (02/12/2026)
+- Tous les tests OK.
+- Onglet ⑥ Jeux, encart des mots : clic sur un mot = barré en rouge et exclu des jeux (reclic = réintégré), pour ne garder que les mots voulus quand la fleur en a beaucoup.
+- (vu sur capture, Claude) en thème sombre, la barre de défilement de cet encart est blanche : à harmoniser.

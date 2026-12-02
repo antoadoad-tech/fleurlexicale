@@ -101,3 +101,7 @@
 - Tous les tests OK.
 - Onglet ⑥ Jeux, encart des mots : clic sur un mot = barré en rouge et exclu des jeux (reclic = réintégré), pour ne garder que les mots voulus quand la fleur en a beaucoup.
 - (vu sur capture, Claude) en thème sombre, la barre de défilement de cet encart est blanche : à harmoniser.
+
+## Retours des tests de l'itération 11 bis (02/12/2026)
+- Tests OK sauf : 🐞 cliquer sur un mot bas dans la liste (onglet ⑥) fait remonter la liste tout en haut.
+- Bouton « Modifier la liste des mots compris dans les jeux » → fenêtre dédiée, fermée seulement par « Valider » ; les fiches ne sont refabriquées qu'à la validation (ordinateurs lents des collègues).

@@ -501,13 +501,36 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3557c5">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<!-- Icône de l'onglet : gérée depuis l'administration de la vitrine (ne rien modifier ici) -->
+<!-- Icône de l'onglet et signature : gérées depuis l'administration de la vitrine (ne rien modifier ici) -->
 <script>
 (function () {
   var NOM_ICONE = 'fleurlexicale';
   fetch('https://vitrine-d-outils.vercel.app/api/config?icone=' + encodeURIComponent(NOM_ICONE))
     .then(function (r) { return r.json(); })
     .then(function (d) {
+      // Signature : une chaîne vide ou absente = on garde la signature d'origine écrite dans la page
+      try {
+        var sig = d && typeof d.signature === 'string' ? d.signature.trim() : '';
+        if (sig) {
+          var poser = function () {
+            var a = document.querySelector('a[data-lien-vitrine]');
+            if (a && a.textContent !== sig) a.textContent = sig; // texte seulement : lien, bulle et comptage inchangés
+            return !!a;
+          };
+          if (!poser()) {
+            // Signature pas encore affichée (page en cours de chargement) : on attend qu'elle apparaisse
+            var obs = new MutationObserver(function () { if (poser()) obs.disconnect(); });
+            var lancer = function () {
+              if (poser()) return;
+              obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
+              setTimeout(function () { obs.disconnect(); }, 20000);
+            };
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer);
+            else lancer();
+          }
+        }
+      } catch (err) { /* signature d'origine gardée */ }
+      // Icône de l'onglet
       var e = d && typeof d.icone === 'string' ? d.icone.trim() : '';
       if (!e) return; // rien de choisi : l'appli garde son icône d'origine
       e = e.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -517,7 +540,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
       l.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
       document.head.appendChild(l);
     })
-    .catch(function () { /* vitrine indisponible : on garde l'icône d'origine */ });
+    .catch(function () { /* vitrine indisponible : on garde l'icône et la signature d'origine */ });
 })();
 </script>
 </head>
@@ -910,7 +933,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 11 ter – fenêtre des mots des jeux";
+const APP_VERSION = "Itération 12 – signature modifiable depuis la vitrine";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
 const SORT = PROJ && new URLSearchParams(location.search).has("tri"); // fenêtre de tri des cartes

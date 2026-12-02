@@ -8,7 +8,7 @@ Faciliter la création de **fleurs lexicales** par les enseignants (cœur = mot/
 ## Décisions
 - **Support :** ordinateur.
 - **Signature :** « Outil créé par A. D'ORIO, professeur des écoles. »
-- La signature est un **lien vers la vitrine** `https://vitrine-d-outils.vercel.app/` (nouvel onglet ; aspect inchangé au repos, souligné au survol, bulle « Voir tous mes outils ») ; chaque clic est compté dans GoatCounter sous `/vers-vitrine/fleurlexicale` (décidé le 30/11/2026).
+- La signature est un **lien vers la vitrine** `https://vitrine-d-outils.vercel.app/` (nouvel onglet ; aspect inchangé au repos, souligné au survol, bulle « Voir tous mes outils ») ; chaque clic est compté dans GoatCounter sous `/vers-vitrine/fleurlexicale` (décidé le 30/11/2026). Son texte peut être remplacé depuis la vitrine (🔒 Administration → fiche de l'appli → Signature ; vide = signature d'origine ci-dessus, gardée comme signature de secours) (décidé le 02/12/2026).
 - **Polices :** Calibri, Calibri Light, Andika, Marelle (cursive), Marelle bâton (script), Arial, Verdana, OpenDyslexic. Marelle fournie par A. D'ORIO (licence SIL OFL, fichiers dans `fonts/`).
 - **Texte des pétales :** mise en page libre (mots, phrases, « / », listes), mise en forme G / I / S / surligné.
 - **Mode Avancé :** toutes les anciennes fonctions y sont rétablies ; bouton ✨ Optimiser par élément + ✨ Tout optimiser (ne touche jamais police ni mise en forme).

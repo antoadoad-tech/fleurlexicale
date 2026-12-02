@@ -433,9 +433,11 @@ body.gamesmode #sheetWrap{visibility:hidden;position:absolute;left:-30000px;top:
 .gm-empty{text-align:center;color:var(--muted);font-weight:700;padding:40px 10px}
 .gm-pages{display:flex;flex-direction:column;gap:18px;align-items:center}
 .gm-words{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px;max-height:150px;overflow:auto}
-.gm-words .chip{cursor:default;font-size:12px}
+.gm-words{scrollbar-color:var(--border) transparent;scrollbar-width:thin}
+.gm-words .chip{font-size:12px;color:var(--text)}
+.gm-words .chip.off{color:#b42318;text-decoration:line-through 2px;border-color:#b42318;background:var(--danger-bg);opacity:.85}
 .gm-words .chip.def{border-color:#16a34a}
-.gm-words .chip.def::after{content:" 📖";font-size:10px}
+.gm-words .chip.def:not(.off)::after{content:" 📖";font-size:10px}
 .gm-checks{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
 .gm-checks .check{padding:3px 0;font-size:13px}
 #gameProj{display:none}
@@ -905,7 +907,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 11 – bibliothèque, modèles, jeux, hors ligne";
+const APP_VERSION = "Itération 11 bis – choix des mots des jeux";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
 const SORT = PROJ && new URLSearchParams(location.search).has("tri"); // fenêtre de tri des cartes
@@ -998,7 +1000,7 @@ const HELP = {
   sort:`<p>Le tri s'ouvre dans une fenêtre à glisser sur le vidéoprojecteur (ou le tableau interactif).</p>
     <p>Les cartes mélangées sont en bas. On les fait glisser à la souris ou au doigt dans les <b>pétales</b> (seuls les titres sont affichés) ou dans des <b>colonnes</b> (une par famille de couleurs).</p>
     <p>Pendant le tri, les cartes sont blanches. <b>✔ Vérifier</b> montre leurs couleurs et entoure en vert les cartes bien placées, en rouge les autres (qu'on peut redéplacer). <b>🔀 Recommencer</b> remet les cartes en bas.</p>`,
-  games:`<p>Les jeux sont fabriqués avec les <b>mots de la fleur cochés dans l'onglet ⑤ Cartes</b> (décoche une carte pour retirer un mot des jeux). Les phrases trop longues sont écartées. Les <b>définitions</b> (clic droit sur un mot) servent d'indices pour les mots croisés et « Relie le mot à sa définition ».</p>
+  games:`<p>Les jeux sont fabriqués avec les <b>mots de la fleur cochés dans l'onglet ⑤ Cartes</b>. Dans l'onglet ⑥, <b>clique sur un mot</b> pour l'exclure des jeux seulement (il est barré en rouge ; les cartes ne changent pas) ; « ☐ Aucun » puis clic sur les mots voulus pour n'en garder que quelques-uns. Les phrases trop longues sont écartées. Les <b>définitions</b> (clic droit sur un mot) servent d'indices pour les mots croisés et « Relie le mot à sa définition ».</p>
     <p><b>Fiches à imprimer</b> : coche les jeux voulus ; chaque jeu tient sur une page A4, avec « Prénom / Date », et les solutions sont à la fin. « 🔀 Mélanger à nouveau » fabrique d'autres grilles.</p>
     <p><b>Projeter</b> : le jeu s'affiche dans la fenêtre 📽️ (à la place de la fleur). Pour le <b>pendu</b>, tape les lettres au clavier (dans la fenêtre de projection ou ici) ; Entrée = mot suivant. Pour le <b>mot flash</b>, le mot s'affiche quelques secondes ; Espace = correction puis mot suivant. « 🌼 Revenir à la fleur » remet la fleur.</p>
     <p class="small">Jeux repris de l'appli « Mes dictées projetées » (A. D'ORIO).</p>`,
@@ -1052,7 +1054,7 @@ function example(){
     cards:{items:[], fams:[], show:"both", size:"L", order:"flower", copies:"1", colored:true, sortMode:"petals", seed:1},
     games:{on:{meles:true, croises:true, alpha:true, lettres:true, boites:false, manquantes:false, relie:false, bonmot:false, script:false},
            niveau:"facile", taille:0, premiere:false, mystere:"", ratio:0.34, repetitions:2, modele:false, graine:1,
-           projeter:"meles", solutions:false, maxErreurs:8, duree:3}
+           projeter:"meles", solutions:false, maxErreurs:8, duree:3, excl:[]}
   };
 }
 
@@ -1157,6 +1159,7 @@ function normalize(raw){
   if(!["1","2","2mix"].includes(s.perPage)) s.perPage = "1";
   if(!["1","2","3"].includes(s.gap.level)) s.gap.level = "1";
   s.petals.forEach(p=>p.hide = p.hide.filter(w=>typeof w === "string" && w.trim()).map(w=>w.trim()));
+  s.games.excl = s.games.excl.filter(x=>typeof x === "string" && x.trim()).slice(0, 500);
   const C = s.cards;
   if(!["both","word","image"].includes(C.show)) C.show = "both";
   if(!["L","M","S"].includes(C.size)) C.size = "L";
@@ -1842,7 +1845,8 @@ function render(){
     document.querySelectorAll("[data-student]").forEach(b=>b.classList.toggle("on", b.dataset.student === (state.student ? "1" : "0")));
     renderCardsView();
     if(prefs.tab === "jeux"){
-      const sig = JSON.stringify(gameWords().mots.map(m=>[m.texte, m.indice]));
+      const gw = gameWords();
+      const sig = JSON.stringify([gw.all.map(m=>[m.texte, m.indice]), state.games.excl]);
       if(sig !== render.gameSig){ render.gameSig = sig; buildGamesPane(); }
       renderGamesView();
     }
@@ -4729,7 +4733,7 @@ function separerDeterminant(t){
 function gameWords(){
   const defs = state.defs.filter(d=>d.word.trim() && d.def.trim());
   const defOf = w=>{ const k = String(w || "").trim().toLowerCase(); const d = k && defs.find(x=>x.word.trim().toLowerCase() === k); return d ? d.def.trim() : ""; };
-  const seen = new Set(), mots = [], longs = [];
+  const seen = new Set(), all = [], longs = [];
   state.cards.items.filter(c=>c.on).forEach(c=>{
     const texte = cardText(c).replace(/[’‘ʼ]/g, "'").replace(/\s+/g, " ").trim();
     if(!texte || texte === "…") return;
@@ -4739,9 +4743,12 @@ function gameWords(){
     if(grille.length > 18 || d.mot.split(" ").length > 4){ longs.push(texte); return; }
     if(seen.has(grille)) return;
     seen.add(grille);
-    mots.push({mot:d.mot, det:d.det, colle:d.colle, texte, grille, indice:defOf(texte) || defOf(d.mot) || defOf(c.word)});
+    all.push({mot:d.mot, det:d.det, colle:d.colle, texte, grille, indice:defOf(texte) || defOf(d.mot) || defOf(c.word)});
   });
-  return {mots, longs};
+  // Mots barrés dans l'onglet ⑥ : exclus des jeux seulement (les cartes ne changent pas)
+  const excl = new Set(state.games.excl.map(x=>String(x).toLowerCase()));
+  const mots = all.filter(m=>!excl.has(m.texte.toLowerCase()));
+  return {mots, all, longs};
 }
 function gameOpts(){
   const G = state.games;
@@ -4828,15 +4835,21 @@ function buildGamesPane(){
   const host = $("gamesPane"); if(!host) return;
   const G = state.games;
   const set = (fn, rebuild)=>{ fn(G); changed(); if(rebuild) buildGamesPane(); };
-  const {mots} = gameWords();
+  const {mots, all} = gameWords();
+  const isOff = m=>G.excl.some(x=>String(x).toLowerCase() === m.texte.toLowerCase());
+  const toggle = m=>set(g=>{ g.excl = isOff(m) ? g.excl.filter(x=>String(x).toLowerCase() !== m.texte.toLowerCase()) : [...g.excl, m.texte]; }, true);
   const sel = (label, entries, get, put, cls)=>mk("div", {class:"field" + (cls ? " " + cls : "")}, mk("label", {class:"l"}, label),
     mk("select", {onchange:e=>set(g=>put(g, e.target.value))}, entries.map(([v, l])=>mk("option", {value:v, selected:String(get()) === String(v)}, l))));
   host.innerHTML = "";
   host.append(
     mk("div", {class:"card"},
       mk("h3", null, "🎲 Jeux sur les mots ", mk("button", {type:"button", class:"help", onclick:()=>modal("Aide", HELP.games)}, "?")),
-      mk("p", {class:"small", style:"margin:0"}, `${mots.length} mot${mots.length > 1 ? "s" : ""} : ceux de la fleur cochés dans l'onglet ⑤ Cartes. Les définitions (clic droit sur un mot) servent d'indices.`),
-      mots.length ? mk("div", {class:"gm-words"}, mots.map(m=>mk("span", {class:"chip" + (m.indice ? " def" : ""), title:m.indice ? "Définition : " + m.indice : "Pas de définition"}, m.texte))) : null),
+      mk("p", {class:"small", style:"margin:0"}, `${mots.length} mot${mots.length > 1 ? "s" : ""} dans les jeux` + (all.length > mots.length ? ` (sur ${all.length})` : "") + ` : ceux de la fleur cochés dans l'onglet ⑤ Cartes. Clique sur un mot pour l'exclure des jeux (barré en rouge) ou le remettre. Les définitions (clic droit sur un mot de la fleur) servent d'indices.`),
+      all.length ? mk("div", {class:"btns", style:"margin-top:8px"},
+        mk("button", {type:"button", class:"btn sm", onclick:()=>set(g=>g.excl = [], true)}, "☑ Tous"),
+        mk("button", {type:"button", class:"btn sm", onclick:()=>set(g=>g.excl = all.map(m=>m.texte), true)}, "☐ Aucun")) : null,
+      all.length ? mk("div", {class:"gm-words"}, all.map(m=>mk("button", {type:"button", class:"chip" + (m.indice ? " def" : "") + (isOff(m) ? " off" : ""),
+        title:(isOff(m) ? "Exclu des jeux — clic pour le remettre" : "Clic pour l'exclure des jeux") + (m.indice ? "\nDéfinition : " + m.indice : ""), onclick:()=>toggle(m)}, m.texte))) : null),
     mk("div", {class:"card"},
       mk("h3", null, "🖨️ Fiches à imprimer"),
       mk("div", {class:"gm-checks"}, JEUX.map(([k, l])=>mk("label", {class:"check"}, mk("input", {type:"checkbox", checked:!!G.on[k], onchange:e=>set(g=>g.on[k] = e.target.checked)}), l))),

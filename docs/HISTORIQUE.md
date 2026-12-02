@@ -115,3 +115,7 @@
   - 🌼 **Fleur équilibrée** : les pétales très remplis sont un peu plus grands, les presque vides un peu plus petits ; case « Pétales de taille égale » ; les anciennes fleurs gardent leurs pétales égaux jusqu'au prochain ✨ Tout optimiser.
   - 🖼️ **PNG 2 fleurs par page**.
   - 🎲 **Onglet ⑥ Jeux** : 9 fiches (mots mêlés + mot mystère, mots croisés, ordre alphabétique, lettres mélangées, mots en boîtes, lettres manquantes, relie le mot à sa définition, le bon mot, du script au cursif) avec solutions, impression/PDF ; projection dans la fenêtre 📽️ de ces jeux + ⛄ pendu et ⚡ mot flash (clavier dans les deux fenêtres).
+
+## Itération 11 bis — 02/12/2026
+- Demande : tests de l'itération 11 tous OK. Dans l'onglet ⑥, cliquer sur un mot pour le barrer en rouge et l'exclure des jeux (réponses 1a : jeux seulement, cartes inchangées ; 2a : boutons Tous / Aucun ; 3a : tout de suite).
+- Fait : mots cliquables (barré rouge = exclu, reclic = remis), boutons « ☑ Tous » / « ☐ Aucun », compteur « N mots dans les jeux (sur M) », barre de défilement de la liste harmonisée en thème sombre.

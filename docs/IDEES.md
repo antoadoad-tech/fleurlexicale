@@ -90,3 +90,6 @@
 ## Retours des tests de l'itération 10 (02/12/2026)
 - Tous OK sauf le test 8 : le cadre du clic droit restait horizontal (pas tourné avec le texte) et passait sur d'autres mots → ✅ corrigé (itération 10 bis : le cadre est posé dans le texte).
 - Prochaine conversation : étape D (questions à poser d'abord).
+
+## Étape D — réponses du 02/12/2026
+- 1b (D en une seule mise en ligne, jeux compris), 2a (bouton 📚 dans la barre du haut), 3b (fleur ajoutée et mise à jour automatiquement dans la bibliothèque ; dans la bibliothèque : réorganiser, supprimer, renommer, dupliquer…), 4b (étiquettes libres + filtre), 5b (rappel de sauvegarde, **15 jours par défaut, réglable dans les paramètres**), 6a (Claude propose des idées de modèles), 7a, 8c (fichier HTML téléchargeable **et** appli installable), 9 : dépôt « Mes-dict-es-projeter », **tous les jeux** à reprendre mais ils vont évoluer → à discuter, 10a (à décider sur capture avant/après), 10b oui (PNG 2 par page).

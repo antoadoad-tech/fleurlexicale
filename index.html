@@ -269,6 +269,7 @@ body.sortmode{--tray:24vw}
 #sortCols{display:none;position:fixed;left:0;top:0;width:calc(100vw - var(--tray));height:100vh;padding:72px 14px 14px;gap:12px}
 body.sortmode.cols #sortCols{display:flex}
 body.sortmode.cols #sortSectors{display:none}
+.scol.sblank{background:#fff;border:none;border-radius:0}
 .scol.over{border-style:solid;border-color:#f9fafb;filter:brightness(1.15)}
 #projBar{background:rgba(17,24,39,.88);padding:6px;border-radius:12px}
 #projBar select,#projBar label{height:40px;border-radius:10px;border:1px solid #475569;background:#1f2937;color:#f9fafb;padding:0 8px;display:flex;align-items:center;gap:6px;font-weight:700}
@@ -874,7 +875,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
     <div class="card">
       <h3>🧩 Trier en projection <button type="button" class="help" data-help="sort">?</button></h3>
       <div class="field"><label class="l">Trier dans</label>
-        <select data-k="cards.sortMode"><option value="petals">Les pétales de la fleur (titres seulement)</option><option value="columns">Des colonnes = les familles de couleurs</option><option value="pcols">Des colonnes = les titres des pétales</option></select></div>
+        <select data-k="cards.sortMode"><option value="petals">Les pétales de la fleur (titres seulement)</option><option value="columns">Des colonnes = les familles de couleurs</option><option value="pcols">Des colonnes = les titres des pétales</option><option value="blank">Une page blanche (recherche libre avec les élèves)</option></select></div>
       <button type="button" class="btn primary full" id="sortBtn">🧩 Ouvrir le tri (nouvelle fenêtre)</button>
     </div>
 
@@ -918,7 +919,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 <div id="projBar"><span id="projMsg">Glisse cette fenêtre sur le vidéoprojecteur, puis clique sur « Plein écran ». Elle se met à jour toute seule.</span>
   <span id="sortScore"></span>
   <button type="button" class="btn" id="revealBtn" title="Cacher les pétales, puis les révéler un par un en cliquant dessus">🎭 Révélation</button>
-  <select id="sortModeSel" hidden><option value="petals">🌼 Trier dans les pétales</option><option value="columns">▥ Colonnes = familles</option><option value="pcols">▥ Colonnes = pétales</option></select>
+  <select id="sortModeSel" hidden><option value="petals">🌼 Trier dans les pétales</option><option value="columns">▥ Colonnes = familles</option><option value="pcols">▥ Colonnes = pétales</option><option value="blank">⬜ Page blanche</option></select>
   <label id="sortSizeLab" hidden>Cartes <input type="range" id="sortSize" min="50" max="220" value="110"></label>
   <button type="button" class="btn" id="sortResetBtn" hidden>🔀 Recommencer</button>
   <button type="button" class="btn primary" id="sortCheckBtn" hidden>✔ Vérifier</button>
@@ -933,7 +934,7 @@ a[data-lien-vitrine]:hover, a[data-lien-vitrine]:focus-visible { text-decoration
 /* =========================================================
    CONSTANTES
    ========================================================= */
-const APP_VERSION = "Itération 12 – signature modifiable depuis la vitrine";
+const APP_VERSION = "Itération 12 bis – tri en projection sur page blanche";
 const STORE_KEY = "generafleur.v2";
 const PROJ = new URLSearchParams(location.search).has("projection"); // fenêtre de projection
 const SORT = PROJ && new URLSearchParams(location.search).has("tri"); // fenêtre de tri des cartes
@@ -1024,7 +1025,7 @@ const HELP = {
     <p><b>Familles de couleurs</b> : crée-les comme tu veux (noms, verbes, saisons…). Sans famille ni couleur, la carte est blanche.</p>
     <p>Les cartes s'impriment sur des feuilles A4 paysage, bord à bord (un seul coup de ciseaux entre deux cartes). « Exemplaires » répète tout le jeu, chaque jeu commençant sur une nouvelle feuille.</p>`,
   sort:`<p>Le tri s'ouvre dans une fenêtre à glisser sur le vidéoprojecteur (ou le tableau interactif).</p>
-    <p>Les cartes mélangées sont en bas. On les fait glisser à la souris ou au doigt dans les <b>pétales</b> (seuls les titres sont affichés) ou dans des <b>colonnes</b> (une par famille de couleurs).</p>
+    <p>Les cartes mélangées sont en bas. On les fait glisser à la souris ou au doigt dans les <b>pétales</b> (seuls les titres sont affichés) ou dans des <b>colonnes</b> (une par famille de couleurs ou une par pétale), ou sur une <b>page blanche</b> pour une recherche libre avec les élèves (regrouper, classer, discuter ; pas de vérification).</p>
     <p>Pendant le tri, les cartes sont blanches. <b>✔ Vérifier</b> montre leurs couleurs et entoure en vert les cartes bien placées, en rouge les autres (qu'on peut redéplacer). <b>🔀 Recommencer</b> remet les cartes en bas.</p>`,
   games:`<p>Les jeux sont fabriqués avec les <b>mots de la fleur cochés dans l'onglet ⑤ Cartes</b>. Dans l'onglet ⑥, <b>✏️ Modifier la liste des mots</b> ouvre une fenêtre : clique sur un mot pour l'exclure des jeux seulement (barré en rouge ; les cartes ne changent pas) ; « ☐ Aucun » puis clic sur les mots voulus pour n'en garder que quelques-uns ; « ✔ Valider » refait les fiches, « Annuler » ne change rien. Les phrases trop longues sont écartées. Les <b>définitions</b> (clic droit sur un mot) servent d'indices pour les mots croisés et « Relie le mot à sa définition ».</p>
     <p><b>Fiches à imprimer</b> : coche les jeux voulus ; chaque jeu tient sur une page A4, avec « Prénom / Date », et les solutions sont à la fin. « 🔀 Mélanger à nouveau » fabrique d'autres grilles.</p>
@@ -1191,7 +1192,7 @@ function normalize(raw){
   if(!["L","M","S"].includes(C.size)) C.size = "L";
   if(!["flower","alpha","shuffle"].includes(C.order)) C.order = "flower";
   if(!["1","2","3","4","5","6"].includes(C.copies)) C.copies = "1";
-  if(!["petals","columns"].includes(C.sortMode)) C.sortMode = "petals";
+  if(!["petals","columns","pcols","blank"].includes(C.sortMode)) C.sortMode = "petals";
   C.fams = C.fams.filter(f=>f && typeof f === "object").map(f=>merge({id:"", name:"", color:"#BFDBFE"}, f)).filter(f=>f.id);
   C.items = C.items.filter(c=>c && typeof c === "object").map(c=>merge(cardDefaults(), c)).filter(c=>c.id);
   C.items.forEach(c=>{ if(c.src && c.src !== "none" && !validSrc(c.src)) c.src = ""; if(c.fsrc && !validSrc(c.fsrc)) c.fsrc = ""; if(c.fam && !C.fams.some(f=>f.id === c.fam)) c.fam = ""; });
@@ -2739,7 +2740,10 @@ function buildSort(shuffle){
     state.cards.fams.forEach(f=>{ const c = el("div", "scol", f.name || "(sans nom)"); c.dataset.target = f.id; c.style.background = pale(f.color, 0.35); host.append(c); });
   } else if(sortMode === "pcols"){
     state.petals.forEach((p, i)=>{ const c = el("div", "scol", p.title.trim() || "Pétale " + (i + 1)); c.dataset.target = i; c.style.background = pale(p.color, 0.45); host.append(c); });
+  } else if(sortMode === "blank"){
+    host.append(el("div", "scol sblank"));     // page blanche : rangement libre, pas de bonne réponse
   }
+  $("sortCheckBtn").hidden = sortMode === "blank";
   document.querySelectorAll(".scard").forEach(x=>x.remove());
   const list = state.cards.items.filter(c=>c.on);
   if(shuffle) for(let k = list.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [list[k], list[j]] = [list[j], list[k]]; }

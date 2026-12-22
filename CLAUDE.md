@@ -2,6 +2,17 @@
 
 > Méthode de travail : voir `METHODE_DE_TRAVAIL.md`.
 
+## Méthode de travail (résumé)
+
+Le fichier complet `METHODE_DE_TRAVAIL.md` (commun à toutes mes applis) n'est à lire qu'en cas de besoin. L'essentiel pour GénéraFleur :
+- Français simple ; un terme technique est expliqué en une phrase. Options en liste **a), b), c)** avec ⭐ sur celle conseillée (et pourquoi) ; questions numérotées 1, 2, 3.
+- **Aucune décision de conception à ma place** : questions avant chaque étape ; une nouvelle demande est d'abord notée dans `docs/IDEES.md` puis proposée en regroupement, avant de coder. Un feu vert ne vaut que pour l'étape en cours.
+- **Jamais de push d'`index.html` sans mon feu vert** : quand c'est prêt, rappeler ce qui part en ligne puis afficher une **question à boutons** « 🚦🟢 Feu vert : mettre en ligne » / « 🚦🔴 Pas encore » (un feu vert écrit reste valable). Après le feu vert : push de la branche puis `git push origin HEAD:main` (Vercel), `APP_VERSION` à jour ; notes poussées en groupe, sans feu vert (limite Vercel ≈ 100 mises en ligne / 24 h).
+- Ne jamais supprimer une fonction sans prévenir ; fichier toujours complet ; page sans erreur dans la console ; données existantes préservées (migration).
+- Fin de session : résumé court, ce qui reste ; la liste de tests à cases **numérotées**, **seulement après la mise en ligne**.
+- Au début d'un fil, lire seulement ce fichier et `docs/REPRISE.md` (où on en est). Ensuite, au besoin : `docs/RAPPORT_TECHNIQUE.md`, `docs/HISTORIQUE.md`, `docs/IDEES.md` ; une nouvelle décision = une ligne dans `docs/DECISIONS.md` (à créer à la première).
+- Économie de jetons (méthode §8) : `index.html` se lit par passages (recherche d'abord), jamais en entier ; `CLAUDE.md` ≤ 10 Ko ; `docs/REPRISE.md` ≤ 5 Ko (remplacé, pas empilé) ; vieilles étapes dans `docs/archives/`.
+
 ## But
 Faciliter la création de **fleurs lexicales** par les enseignants (cœur = mot/thème central, pétales = familles de mots, synonymes, etc.), à projeter en classe ou à imprimer, éventuellement en version « à compléter » pour les élèves.
 

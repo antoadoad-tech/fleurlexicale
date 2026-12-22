@@ -23,7 +23,7 @@
 - Si une de mes idées risque de casser quelque chose, de faire perdre des données ou de compliquer l'appli inutilement, dis-le moi franchement et propose une alternative.
 - À la fin de chaque session de travail, donne-moi :
   1. un résumé court de ce qui a changé ;
-  2. la liste de ce que je dois tester, sous forme de cases à cocher **numérotées** (1, 2, 3…, pour que je puisse te répondre « 3 ok, 5 non : … ») — **uniquement après mon feu vert 🚦🟢**, une fois la version en ligne (quand je peux réellement tester) ; ne pas la donner avant, cela encombre la conversation ;
+  2. la liste de ce que je dois tester, sous forme de cases à cocher **numérotées** (1, 2, 3…, pour que je puisse te répondre « 3 ok, 5 non : … »), en précisant pour chaque test l'appareil (📱 téléphone ou 💻 ordinateur) et en regroupant tous les tests d'un même appareil (d'abord l'un, puis l'autre) — **uniquement après mon feu vert 🚦🟢**, une fois la version en ligne (quand je peux réellement tester) ; ne pas la donner avant, cela encombre la conversation ;
   3. ce qui reste à faire ou les points en suspens.
 
 ## 3. Règles techniques par défaut
@@ -106,12 +106,12 @@ Le rythme de mise à jour de ces fichiers suit les « Directives d'économie des
       "claude/**": false
     }
   },
-  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- index.html"
+  "ignoreCommand": "if [ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- index.html 2>/dev/null; then exit 0; else exit 1; fi"
 }
 ```
 
   - Seule la branche `main` est mise en ligne ; les branches de travail `claude/...` ne le sont plus.
-  - Un envoi est ignoré si le fichier de l'appli (`index.html`) n'a pas changé depuis la **dernière mise en ligne réussie** (`$VERCEL_GIT_PREVIOUS_SHA`). Ne pas comparer avec le commit précédent (`HEAD^`) : sinon, une version bloquée par la limite ne serait jamais publiée ensuite. Si l'information manque, la mise en ligne a lieu.
+  - Un envoi est ignoré si le fichier de l'appli (`index.html`) n'a pas changé depuis la **dernière mise en ligne réussie** (`$VERCEL_GIT_PREVIOUS_SHA`). Ne pas comparer avec le commit précédent (`HEAD^`) : sinon, une version bloquée par la limite ne serait jamais publiée ensuite. Si l'information manque, ou si ce commit n'existe plus (historique réécrit : `git diff` sort alors avec le code 128, que Vercel traite comme un échec « Build Failed », vu le 16/12/2026 sur ma-compta ; d'où le `if … then exit 0; else exit 1; fi` : seuls 0 = ignorer et 1 = mettre en ligne), la mise en ligne a lieu.
   - Si l'appli a d'autres fichiers indispensables que `index.html` (ex. `sw.js` pour une appli installable), son `CLAUDE.md` les cite et ils sont ajoutés à la fin de l'`ignoreCommand` (ex. `-- index.html sw.js`).
 - **Envois groupés :** les notes (`docs/`, `CLAUDE.md`, `METHODE_DE_TRAVAIL.md`) sont committées tout de suite, mais poussées **en une seule fois** (avec la prochaine mise en ligne de l'appli, ou en fin de session), et plus après chaque petite note.
 - **Numéro de version visible :** l'appli affiche un numéro de version (constante `APP_VERSION`, ex. « itération 13 bis »), visible au survol du titre de l'appli et dans une aide. Il est mis à jour à chaque mise en ligne de l'appli, pour que je puisse vérifier que la bonne version est en ligne.
@@ -119,8 +119,35 @@ Le rythme de mise à jour de ces fichiers suit les « Directives d'économie des
 
 ## 8. Directives d'économie des jetons Claude
 
-- **Mise à jour groupée des docs :** ne mets à jour la documentation (les fichiers de suivi, hors code) qu'une seule fois par grosse session, idéalement juste avant le feu vert final pour pousser sur le `main`. N'effectue pas de micro-corrections permanentes sur ces fichiers après chaque ligne de code.
-  *Seule exception :* une nouvelle demande ou idée est notée tout de suite en une ligne dans `docs/IDEES.md` (voir section 2), pour qu'elle ne soit pas perdue si la session s'interrompt.
-- **Correctifs regroupés avec l'étape suivante :** quand je te signale des défauts ou des ajustements après un test de la version en ligne (après un poussage sur `main`), ne fais pas un petit lot de correctifs à part. Note-les tout de suite dans `docs/IDEES.md`, puis intègre-les à la prochaine vraie étape de codage, avec ses nouveautés. Je préfère avoir plus de choses à vérifier à l'étape suivante plutôt qu'une mise en ligne faite seulement de quelques ajustements. *Exception :* un défaut bloquant (appli inutilisable, perte de données) se corrige tout de suite, après m'avoir prévenu.
-- **Lecture ciblée :** ouvre et lis uniquement les fichiers strictement nécessaires à la tâche en cours. Ne scanne pas le dépôt en continu sans raison précise.
-- **Autonomie de rédaction :** lorsque le moment est venu de mettre à jour la documentation, fais-le de manière autonome sans me demander d'autorisation intermédiaire.
+> Version du 22/12/2026 (référence : dépôt `ma-compta`). Même texte dans tous mes dépôts.
+
+### 8.1 Ce qui est relu à chaque fois : le garder petit
+- **`CLAUDE.md` ≤ 10 Ko** : il est relu à chaque message. Il garde le résumé du cahier des charges et de la méthode ; le détail va dans `docs/CAHIER_DETAILS.md` et `METHODE_DE_TRAVAIL.md`, lus seulement pour le sujet touché.
+- **Point de reprise (`docs/REPRISE.md`) ≤ 5 Ko** : on **remplace** son contenu à la fin de chaque fil, on n'empile pas. Un nouveau fil ne lit que `CLAUDE.md` et ce fichier.
+- **Mémoire de Claude (projet Claude)** : notes courtes, un fichier par sujet ; ce que le dépôt contient déjà n'y est pas recopié.
+
+### 8.2 Les notes qui grossissent : archiver
+- `docs/HISTORIQUE.md`, `docs/RAPPORT_TECHNIQUE.md`, `docs/DECISIONS.md` : au-delà de **30 Ko**, ou à chaque nouvelle version (V1, V2…), les entrées des étapes terminées partent dans `docs/archives/` (même nom de fichier). Le fichier courant garde l'en-tête, les sections encore utiles (structure, fichiers) et les étapes récentes.
+- **Une décision = une ligne courte** (≤ 500 caractères) dans `docs/DECISIONS.md` ; le détail technique va dans le rapport.
+- Ne relis pas `docs/HISTORIQUE.md` ni `docs/RAPPORT_TECHNIQUE.md` pour une tâche de code ; ouvre seulement la fin (`tail`) pour y ajouter une entrée. `docs/DECISIONS.md` se lit seulement pour une décision précise.
+
+### 8.3 Lire peu, et au bon endroit
+- **Lecture ciblée** : ouvre uniquement les fichiers strictement nécessaires à la tâche. Ne scanne pas le dépôt sans raison précise.
+- **Lecture par plages** : pour les gros fichiers (`index.html`, `tests.html`, schéma de base), cherche d'abord le passage (grep), puis lis seulement ces lignes. Ne relis jamais un fichier entier déjà lu dans la session.
+
+### 8.4 Coder et tester sans gaspiller
+- **Outils de test dans le dépôt** (`outils/`) : le banc d'essai de Claude (fausse base, scénarios) est rangé dans le dépôt avec une notice d'une page, pour ne pas le reconstruire à chaque fil. Jamais de vraies données dedans (ni noms, ni montants copiés d'un export).
+- **Tests** : après un échec, relance seulement les tests ratés ; ne relance pas une suite qui a réussi si rien n'a changé.
+- **Étapes regroupées** : quand deux étapes proches touchent le même code, propose de les faire ensemble (on relit le code une seule fois).
+- **Correctifs regroupés avec l'étape suivante** : un défaut signalé après une mise en ligne est noté tout de suite dans `docs/IDEES.md`, puis intégré à la prochaine vraie étape. *Exception :* un défaut bloquant (appli inutilisable, perte de données) se corrige tout de suite, après m'avoir prévenu.
+- **Mise à jour groupée des docs** : une seule fois par grosse session, juste avant le feu vert final. *Seule exception :* une nouvelle idée est notée tout de suite en une ligne dans `docs/IDEES.md`.
+- **Autonomie de rédaction** : la documentation se met à jour sans me demander d'autorisation intermédiaire.
+
+### 8.5 Échanger efficacement
+- **Réponses courtes** : le résultat d'abord ; pas de récapitulatif de ce que j'ai dit. Les questions groupées en une fois, en a), b), c) avec ⭐.
+- **Boutons plutôt que texte** quand l'outil le permet (feu vert, choix a/b/c) : une réponse d'un clic.
+- **Une session = une étape** (E1, E2…) puis fin ; dans un projet Claude, un fil par sujet. Hors projet, conseille-moi `/clear` si la session précédente traitait un autre sujet.
+- **Choix du modèle** : un modèle léger pour les tâches simples (notes, mise en forme, petites corrections) ; le plus capable pour la logique sensible (lecture OCR, sécurité de la base, calculs de totaux). Si une réponse semble fausse sur un point sensible, dis-le-moi plutôt que de corriger en boucle.
+
+### 8.6 Vérifier de temps en temps (audit)
+- À chaque nouvelle version, ou si je le demande : mesure la taille de ce qui est relu à chaque fil (`CLAUDE.md`, reprise, mémoire) et des notes (8.2), compare aux plafonds ci-dessus, puis propose-moi les corrections en a), b), c) **avant** de les appliquer.

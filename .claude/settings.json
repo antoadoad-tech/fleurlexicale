@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./icons/**)",
+      "Read(./.git/**)"
+    ],
+    "ask": [
+      "Read(./docs/HISTORIQUE.md)",
+      "Read(./docs/RAPPORT_TECHNIQUE.md)",
+      "Read(./**/*.png)",
+      "Read(./**/*.jpg)",
+      "Read(./**/*.pdf)"
+    ]
+  }
+}

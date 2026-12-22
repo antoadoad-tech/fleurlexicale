@@ -132,4 +132,4 @@
 ## Notes : économie de jetons (22/12/2026)
 
 **Demande :** réduire la consommation de jetons, de la même façon dans tous mes dépôts (modèle : `ma-compta`).
-**Fait :** résumé de la méthode ajouté dans `CLAUDE.md` ; `docs/REPRISE.md` créé ; `METHODE_DE_TRAVAIL.md` identique à celle de `ma-compta` (§8 réécrite) ; réglages de lecture dans `.claude/settings.json`. Appli non modifiée.
+**Fait :** résumé de la méthode ajouté dans `CLAUDE.md` ; `docs/REPRISE.md` créé ; `METHODE_DE_TRAVAIL.md` identique à celle de `ma-compta` (§8 réécrite) ; réglages de lecture dans `.claude/settings.json` ; `vercel.json` corrigé (une mise en ligne n'échoue plus si l'historique GitHub est réécrit). Appli non modifiée.
